@@ -13,11 +13,11 @@ function App() {
       <Layout>
         <Routes>
           <Route path="/" element={<SolarSystemPage />} />
-          <Route path="/home" element={<Home />} />
+          {/* <Route path="/home" element={<Home />} /> */}
           {/* <Route path="/about" element={<About />} /> */}
           {/* <Route path="/articles" element={<Articles />} /> */}
-          <Route path="/articles/:slug" element={<Article />} />
-          <Route path="/portfolio" element={<Portfolio />} />
+          {/* <Route path="/articles/:slug" element={<Article />} /> */}
+          {/* <Route path="/portfolio" element={<Portfolio />} /> */}
         </Routes>
       </Layout>
     </Router>
