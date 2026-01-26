@@ -16,13 +16,26 @@ const SYSTEM_TYPES = {
   TERTIARY: 'tertiary'
 }
 
-// Static background star
-const Star3D = ({ position, color, size = 0.02 }) => {
+// Small flickering background star
+const Star3D = ({ position, color, size = 0.002 }) => {
+  const starRef = useRef()
+  const timeOffset = useRef(Math.random() * 100)
+  
+  useFrame((state) => {
+    if (starRef.current) {
+      const time = state.clock.getElapsedTime() + timeOffset.current
+      const flicker = Math.sin(time * (0.05 + Math.random() * 0.1)) * 0.5 + 0.5
+      starRef.current.material.opacity = 0.1 + flicker * 0.4
+    }
+  })
+  
   return (
-    <mesh position={position}>
-      <sphereGeometry args={[size, 4, 4]} />
+    <mesh ref={starRef} position={position}>
+      <sphereGeometry args={[size, 3, 3]} />
       <meshBasicMaterial 
         color={color}
+        opacity={0.3}
+        transparent={true}
       />
     </mesh>
   )
@@ -987,7 +1000,8 @@ function SolarSystem({ systemType = null } = {}) {
         }}
       >
         
-        {/* Background stars disabled */}
+        {/* Subtle decorative background stars */}
+        <StarField count={3000} radius={300} />
         
         {/* Lighting - Multiple point lights for multiple stars */}
         <ambientLight intensity={0.15} />
