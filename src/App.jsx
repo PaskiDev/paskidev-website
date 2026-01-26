@@ -1,3 +1,9 @@
+/**
+ * Copyright (c) 2026 PaskiDev
+ * All rights reserved. This code is the proprietary property of PaskiDev.
+ * Unauthorized copying, modification, distribution, or use is strictly prohibited.
+ */
+
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import Layout from './components/Layout'
 import Home from './pages/Home'

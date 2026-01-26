@@ -1,3 +1,9 @@
+/**
+ * Copyright (c) 2026 PaskiDev
+ * All rights reserved. This code is the proprietary property of PaskiDev.
+ * Unauthorized copying, modification, distribution, or use is strictly prohibited.
+ */
+
 import { Canvas, useFrame } from '@react-three/fiber'
 import { OrbitControls, Stars } from '@react-three/drei'
 import { useRef, forwardRef, useMemo, useState, useCallback } from 'react'
@@ -12,6 +18,23 @@ function generateRandomSolarSystem() {
     '#D8CA9D', '#FAD5A5', '#4FD0E7', '#4B70DD', // Jupiter, Saturn, Uranus, Neptune style
     '#FF6B35', '#A8E6CF', '#FFD93D', '#6BCF7F'  // Extra colorful options
   ]
+  
+  // Different sun types with their colors and characteristics
+  const sunTypes = [
+    { color: '#FFFF00', type: 'Yellow Dwarf', intensity: 12 }, // Our Sun type
+    { color: '#FFD700', type: 'Golden Star', intensity: 14 }, // Bright golden
+    { color: '#FFA500', type: 'Orange Giant', intensity: 16 }, // Orange star
+    { color: '#FF4500', type: 'Red Giant', intensity: 10 }, // Red giant
+    { color: '#FF6347', type: 'Red Dwarf', intensity: 8 }, // Small red star
+    { color: '#87CEEB', type: 'Blue Giant', intensity: 20 }, // Hot blue star
+    { color: '#FFFFFF', type: 'White Dwarf', intensity: 18 }, // White hot star
+    { color: '#FFE4B5', type: 'Cream Star', intensity: 12 }, // Warm cream colored
+    { color: '#FF69B4', type: 'Pink Giant', intensity: 15 }, // Exotic pink star
+    { color: '#9370DB', type: 'Purple Star', intensity: 13 }  // Mystical purple star
+  ]
+  
+  // Randomly select sun type
+  const selectedSun = sunTypes[Math.floor(Math.random() * sunTypes.length)]
   
   let currentRadius = 4 + Math.random() * 2 // Start between 4-6 units from sun
   const planetOrbits = [] // Store planet orbital data for collision detection
@@ -117,7 +140,11 @@ function generateRandomSolarSystem() {
     }
   }
   
-  return { planets, asteroidBelt }
+  return {
+    planets,
+    asteroidBelt,
+    sun: selectedSun
+  }
 }
 
 // Elliptical orbit component (offset for sun at focus)
@@ -220,9 +247,19 @@ function PlanetMoon({
 }
 
 // Individual celestial body component
-const CelestialBody = forwardRef(({ position, size, color, isSun = false }, ref) => {
+const CelestialBody = forwardRef(({ position, size, color, isSun = false, sunType = null }, ref) => {
   const internalRef = useRef()
   const meshRef = ref || internalRef
+  const sunGeometry = useRef()
+  const vertexOffsets = useRef([])
+  
+  // Initialize random offsets for each vertex (sun animation)
+  useFrame(() => {
+    if (isSun && sunGeometry.current && vertexOffsets.current.length === 0) {
+      const positionAttribute = sunGeometry.current.attributes.position
+      vertexOffsets.current = Array.from({ length: positionAttribute.count }, () => Math.random() * Math.PI * 2)
+    }
+  })
   
   useFrame((state, delta) => {
     if (meshRef.current) {
@@ -230,55 +267,120 @@ const CelestialBody = forwardRef(({ position, size, color, isSun = false }, ref)
       meshRef.current.rotation.y += delta * 0.5
     }
   })
-
-  // Special sun material with animated color texture
-  if (isSun) {
-    const sunGeometry = useRef()
-    const vertexOffsets = useRef([])
-    
-    useFrame((state) => {
-      if (sunGeometry.current) {
-        const geometry = sunGeometry.current
-        const positionAttribute = geometry.attributes.position
+  
+  useFrame((state) => {
+    if (isSun && meshRef.current && sunGeometry.current && sunType) {
+      const geometry = sunGeometry.current
+      const time = state.clock.getElapsedTime() * 2
+      
+      // Get position and color attributes
+      const positionAttribute = geometry.attributes.position
+      const colorAttribute = geometry.attributes.color
+      
+      if (positionAttribute && colorAttribute) {
+        // Get base color components
+        const baseColor = new THREE.Color(sunType.color)
         
-        // Initialize color attribute and offsets if needed
-        if (!geometry.attributes.color) {
-          const colors = new Float32Array(positionAttribute.count * 3)
-          geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3))
-          
-          // Create random time offsets for each vertex
-          vertexOffsets.current = []
-          for (let i = 0; i < positionAttribute.count; i++) {
-            vertexOffsets.current.push(Math.random() * Math.PI * 2)
+        // Define color variations for different sun types
+        const getColorVariation = (baseColor, wave, sunType) => {
+          switch (sunType.type) {
+            case 'Yellow Dwarf':
+              // Classic red to yellow transition
+              return {
+                r: Math.min(1.0, 0.8 + wave * 0.2),
+                g: Math.min(1.0, 0.3 + wave * 0.7),
+                b: Math.max(0.0, 0.1 - wave * 0.1)
+              }
+            case 'Blue Giant':
+              // Blue to white hot transition
+              return {
+                r: Math.min(1.0, baseColor.r + wave * 0.4),
+                g: Math.min(1.0, baseColor.g + wave * 0.3),
+                b: Math.min(1.0, 0.7 + wave * 0.3)
+              }
+            case 'Red Giant':
+            case 'Red Dwarf':
+              // Deep red to bright orange transition
+              return {
+                r: Math.min(1.0, 0.6 + wave * 0.4),
+                g: Math.min(1.0, wave * 0.5),
+                b: Math.max(0.0, 0.05 - wave * 0.05)
+              }
+            case 'White Dwarf':
+              // White hot to bluish-white transition
+              return {
+                r: Math.min(1.0, 0.9 + wave * 0.1),
+                g: Math.min(1.0, 0.9 + wave * 0.1),
+                b: Math.min(1.0, 0.8 + wave * 0.2)
+              }
+            case 'Orange Giant':
+              // Orange to yellow-orange transition
+              return {
+                r: Math.min(1.0, 0.8 + wave * 0.2),
+                g: Math.min(1.0, 0.4 + wave * 0.4),
+                b: Math.max(0.0, 0.1 - wave * 0.1)
+              }
+            case 'Golden Star':
+              // Golden to bright yellow transition
+              return {
+                r: Math.min(1.0, 0.9 + wave * 0.1),
+                g: Math.min(1.0, 0.6 + wave * 0.4),
+                b: Math.max(0.0, 0.05 + wave * 0.15)
+              }
+            case 'Cream Star':
+              // Cream to warm yellow transition
+              return {
+                r: Math.min(1.0, 0.85 + wave * 0.15),
+                g: Math.min(1.0, 0.75 + wave * 0.25),
+                b: Math.min(1.0, 0.6 + wave * 0.3)
+              }
+            case 'Pink Giant':
+              // Pink to magenta transition
+              return {
+                r: Math.min(1.0, 0.7 + wave * 0.3),
+                g: Math.min(1.0, 0.2 + wave * 0.3),
+                b: Math.min(1.0, 0.5 + wave * 0.3)
+              }
+            case 'Purple Star':
+              // Purple to violet transition
+              return {
+                r: Math.min(1.0, 0.4 + wave * 0.4),
+                g: Math.min(1.0, 0.1 + wave * 0.3),
+                b: Math.min(1.0, 0.6 + wave * 0.4)
+              }
+            default:
+              // Default variation around base color
+              return {
+                r: Math.min(1.0, Math.max(0.0, baseColor.r + (wave - 0.5) * 0.5)),
+                g: Math.min(1.0, Math.max(0.0, baseColor.g + (wave - 0.5) * 0.5)),
+                b: Math.min(1.0, Math.max(0.0, baseColor.b + (wave - 0.5) * 0.5))
+              }
           }
         }
         
-        const colorAttribute = geometry.attributes.color
-        const time = state.clock.elapsedTime
-        
-        // Animate colors for each vertex
+        // Animate colors for each vertex based on sun type
         for (let i = 0; i < positionAttribute.count; i++) {
-          // Create a wave function with different phase for each vertex
-          const wave = Math.sin(time * 0.8 + vertexOffsets.current[i]) * 0.5 + 0.5
+          // Create multiple wave functions for more complex animation
+          const primaryWave = Math.sin(time * 0.8 + vertexOffsets.current[i]) * 0.5 + 0.5
+          const secondaryWave = Math.cos(time * 1.2 + vertexOffsets.current[i] * 0.7) * 0.3 + 0.7
+          const combinedWave = (primaryWave + secondaryWave * 0.3) / 1.3
           
-          // Interpolate from bright red (0) to yellow (1)
-          const red = 1.0
-          const green = 0.0 + wave * 1.0  // From 0.0 (bright red) to 1.0 (yellow)
-          const blue = 0.0
-          
-          colorAttribute.setXYZ(i, red, green, blue)
+          const colorVar = getColorVariation(baseColor, combinedWave, sunType)
+          colorAttribute.setXYZ(i, colorVar.r, colorVar.g, colorVar.b)
         }
         
         colorAttribute.needsUpdate = true
       }
-    })
-    
+    }
+  })
+  
+  if (isSun && sunType) {
     return (
       <mesh ref={meshRef} position={position} castShadow={false}>
         <icosahedronGeometry ref={sunGeometry} args={[size, 2]} />
         <meshStandardMaterial 
           vertexColors={true}
-          emissive="#ff4400"
+          emissive={sunType.color}
           emissiveIntensity={2.0}
           roughness={0.1}
           metalness={0.1}
@@ -295,6 +397,8 @@ const CelestialBody = forwardRef(({ position, size, color, isSun = false }, ref)
         emissive={'#000000'}
         emissiveIntensity={0}
         flatShading={true}
+        roughness={0.9}
+        metalness={0.1}
       />
     </mesh>
   )
@@ -304,7 +408,7 @@ const CelestialBody = forwardRef(({ position, size, color, isSun = false }, ref)
 const Asteroid = forwardRef(({ position, size, color }, ref) => {
   const internalRef = useRef()
   const meshRef = ref || internalRef
-  
+
   useFrame((state, delta) => {
     if (meshRef.current) {
       meshRef.current.rotation.x += delta * (0.3 + Math.random() * 0.4)
@@ -671,8 +775,8 @@ function SolarSystem() {
         <ambientLight intensity={0.2} />
         <pointLight 
           position={[0, 0, 0]} 
-          intensity={12} 
-          color="#ffaa44"
+          intensity={initialSystem.sun.intensity} 
+          color={initialSystem.sun.color}
           castShadow 
           shadow-mapSize-width={2048}
           shadow-mapSize-height={2048}
@@ -687,8 +791,9 @@ function SolarSystem() {
         <CelestialBody 
           position={[0, 0, 0]} 
           size={2} 
-          color="#ffff00" 
+          color={initialSystem.sun.color} 
           isSun={true}
+          sunType={initialSystem.sun}
         />
         
         {/* Dynamic planets with collision detection */}
