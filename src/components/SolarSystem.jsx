@@ -41,6 +41,169 @@ const Star3D = ({ position, color, size = 0.002 }) => {
   )
 }
 
+
+// Comet spawner helper component
+const CometSpawner = ({ onCheck }) => {
+  useFrame(() => {
+    onCheck()
+  })
+  return null
+}
+
+// Particle trail component for comet
+const CometParticle = ({ position, velocity, life, maxLife }) => {
+  const particleRef = useRef()
+  
+  useFrame((state, delta) => {
+    if (particleRef.current) {
+      // Update particle position based on velocity
+      particleRef.current.position.x += velocity[0] * delta
+      particleRef.current.position.y += velocity[1] * delta
+      particleRef.current.position.z += velocity[2] * delta
+      
+      // Fade out based on life remaining
+      const alpha = life / maxLife
+      particleRef.current.material.opacity = alpha * 0.8
+      
+      // Scale down as particle ages
+      const scale = 0.3 + (alpha * 0.7)
+      particleRef.current.scale.set(scale, scale, scale)
+    }
+  })
+  
+  return (
+    <mesh ref={particleRef} position={position}>
+      <sphereGeometry args={[0.01, 4, 4]} />
+      <meshBasicMaterial color={'#87CEEB'} transparent opacity={0.8} />
+    </mesh>
+  )
+}
+
+// Enhanced comet component with particle trail
+const Comet = ({ startPosition, endPosition, duration, onComplete }) => {
+  const cometRef = useRef()
+  const startTime = useRef(null)
+  const [particles, setParticles] = useState([])
+  const particleCounter = useRef(0)
+  const lastParticleTime = useRef(0)
+  
+  useFrame((state, delta) => {
+    if (!startTime.current) {
+      startTime.current = state.clock.getElapsedTime()
+    }
+    
+    const elapsed = state.clock.getElapsedTime() - startTime.current
+    const progress = Math.min(elapsed / duration, 1)
+    
+    if (cometRef.current) {
+      // Interpolate position from start to end
+      const x = startPosition[0] + (endPosition[0] - startPosition[0]) * progress
+      const y = startPosition[1] + (endPosition[1] - startPosition[1]) * progress
+      const z = startPosition[2] + (endPosition[2] - startPosition[2]) * progress
+      
+      const currentPos = [x, y, z]
+      cometRef.current.position.set(x, y, z)
+      
+      // Calculate velocity direction (opposite to movement for trailing effect)
+      const velocity = [
+        (startPosition[0] - endPosition[0]) * 0.5 + (Math.random() - 0.5) * 0.3,
+        (startPosition[1] - endPosition[1]) * 0.5 + (Math.random() - 0.5) * 0.3,
+        (startPosition[2] - endPosition[2]) * 0.5 + (Math.random() - 0.5) * 0.3
+      ]
+      
+      // Spawn new particles every 0.05 seconds
+      if (state.clock.getElapsedTime() - lastParticleTime.current > 0.05) {
+        const newParticle = {
+          id: particleCounter.current++,
+          position: [
+            x + (Math.random() - 0.5) * 0.1,
+            y + (Math.random() - 0.5) * 0.1,
+            z + (Math.random() - 0.5) * 0.1
+          ],
+          velocity,
+          life: 2.0, // 2 seconds life
+          maxLife: 2.0,
+          birthTime: state.clock.getElapsedTime()
+        }
+        
+        setParticles(prev => [...prev, newParticle])
+        lastParticleTime.current = state.clock.getElapsedTime()
+      }
+      
+      // Update particle life and remove dead ones
+      setParticles(prev => prev.map(p => ({
+        ...p,
+        life: p.maxLife - (state.clock.getElapsedTime() - p.birthTime)
+      })).filter(p => p.life > 0))
+      
+      // Fade out comet head as it approaches the end
+      const alpha = progress < 0.8 ? 1 : (1 - progress) / 0.2
+      cometRef.current.material.opacity = alpha
+      
+      // Remove comet when complete
+      if (progress >= 1 && onComplete) {
+        onComplete()
+      }
+    }
+  })
+  
+  return (
+    <group>
+      {/* Comet head with enhanced glow */}
+      <mesh ref={cometRef}>
+        <sphereGeometry args={[0.12, 8, 8]} />
+        <meshBasicMaterial color={'#FFFFFF'} transparent opacity={1} />
+      </mesh>
+      {/* Inner bright core */}
+      <mesh position={cometRef.current?.position || [0, 0, 0]}>
+        <sphereGeometry args={[0.06, 6, 6]} />
+        <meshBasicMaterial color={'#87CEEB'} transparent opacity={0.8} />
+      </mesh>
+      
+      {/* Particle trail */}
+      {particles.map(particle => (
+        <CometParticle
+          key={particle.id}
+          position={particle.position}
+          velocity={particle.velocity}
+          life={particle.life}
+          maxLife={particle.maxLife}
+        />
+      ))}
+    </group>
+  )
+}
+
+// Eclipse detection and effect system
+const EclipseDetector = ({ stars, planets, onEclipse }) => {
+  useFrame(() => {
+    stars.forEach((star, starIndex) => {
+      planets.forEach((planet) => {
+        if (planet.ref?.current) {
+          const starPos = new THREE.Vector3(...star.position)
+          const planetPos = planet.ref.current.position
+          const cameraPos = new THREE.Vector3(20, 15, 20)
+          
+          // Check if planet is between camera and star (eclipse condition)
+          const starToCam = cameraPos.clone().sub(starPos).normalize()
+          const starToPlanet = planetPos.clone().sub(starPos).normalize()
+          
+          const alignment = starToCam.dot(starToPlanet)
+          const distance = planetPos.distanceTo(starPos)
+          const planetSize = planet.size
+          
+          // Eclipse occurs when planet is roughly aligned between star and camera
+          if (alignment > 0.95 && distance > 5 && distance < 30) {
+            const eclipseStrength = Math.max(0, (alignment - 0.95) / 0.05) * (planetSize / 2)
+            onEclipse(starIndex, eclipseStrength)
+          }
+        }
+      })
+    })
+  })
+  return null
+}
+
 // Custom Star Field component
 const StarField = ({ count = 5000, radius = 200 }) => {
   const stars = useMemo(() => {
@@ -451,6 +614,7 @@ const CelestialBody = forwardRef(({ position, size, color, isSun = false, sunTyp
   const meshRef = ref || internalRef
   const sunGeometry = useRef()
   const vertexOffsets = useRef([])
+  const flareRef = useRef({ active: false, intensity: 1.0, nextFlare: Math.random() * 20 })
   
   // Initialize random offsets and vertex colors for sun animation
   useFrame(() => {
@@ -486,6 +650,22 @@ const CelestialBody = forwardRef(({ position, size, color, isSun = false, sunTyp
       const geometry = sunGeometry.current
       const time = state.clock.getElapsedTime() * 2
       
+      // Solar flare event system
+      if (time > flareRef.current.nextFlare) {
+        flareRef.current.active = true
+        flareRef.current.intensity = 1.0
+        flareRef.current.nextFlare = time + 15 + Math.random() * 25 // Next flare in 15-40 seconds
+      }
+      
+      // Update flare intensity (fade out over 3 seconds)
+      if (flareRef.current.active) {
+        flareRef.current.intensity -= 0.008 // Fade out
+        if (flareRef.current.intensity <= 0) {
+          flareRef.current.active = false
+          flareRef.current.intensity = 1.0
+        }
+      }
+      
       // Get position and color attributes
       const positionAttribute = geometry.attributes.position
       const colorAttribute = geometry.attributes.color
@@ -494,18 +674,33 @@ const CelestialBody = forwardRef(({ position, size, color, isSun = false, sunTyp
         // Get base color components
         const baseColor = new THREE.Color(sunType.color)
         
-        // Define brighter color variations for triangular faces
+        // Define brighter color variations for triangular faces with flare effects
         const getColorVariation = (baseColor, wave, sunType) => {
+          // Apply solar flare intensity multiplier
+          const flareMultiplier = flareRef.current.active ? (1.0 + flareRef.current.intensity * 1.5) : 1.0
+          
           // Create dramatic bright color differences
           if (wave > 0.66) {
-            // Bright level - very amplified color
-            return { r: Math.min(1.0, baseColor.r * 2.2), g: Math.min(1.0, baseColor.g * 2.2), b: Math.min(1.0, baseColor.b * 2.2) }
+            // Bright level - very amplified color with flare boost
+            return { 
+              r: Math.min(1.0, baseColor.r * 2.2 * flareMultiplier), 
+              g: Math.min(1.0, baseColor.g * 2.2 * flareMultiplier), 
+              b: Math.min(1.0, baseColor.b * 2.2 * flareMultiplier) 
+            }
           } else if (wave > 0.33) {
-            // Medium level - amplified base color
-            return { r: Math.min(1.0, baseColor.r * 1.4), g: Math.min(1.0, baseColor.g * 1.4), b: Math.min(1.0, baseColor.b * 1.4) }
+            // Medium level - amplified base color with flare boost
+            return { 
+              r: Math.min(1.0, baseColor.r * 1.4 * flareMultiplier), 
+              g: Math.min(1.0, baseColor.g * 1.4 * flareMultiplier), 
+              b: Math.min(1.0, baseColor.b * 1.4 * flareMultiplier) 
+            }
           } else {
-            // Dark level - still bright but dimmer
-            return { r: baseColor.r * 0.7, g: baseColor.g * 0.7, b: baseColor.b * 0.7 }
+            // Dark level - still bright but dimmer, less flare effect
+            return { 
+              r: baseColor.r * 0.7 * (1.0 + flareMultiplier * 0.3), 
+              g: baseColor.g * 0.7 * (1.0 + flareMultiplier * 0.3), 
+              b: baseColor.b * 0.7 * (1.0 + flareMultiplier * 0.3) 
+            }
           }
         }
         
@@ -843,6 +1038,9 @@ function OrbitingPlanet({
 function SolarSystem({ systemType = null } = {}) {
   const [selectedSystemType, setSelectedSystemType] = useState(systemType)
   const [regenerateKey, setRegenerateKey] = useState(0)
+  const [comets, setComets] = useState([])
+  const [eclipseEffects, setEclipseEffects] = useState({})
+  const nextCometTime = useRef(Math.random() * 30) // First comet in 0-30 seconds
   
   // Generate initial random solar system
   const initialSystem = useMemo(() => generateRandomSolarSystem(selectedSystemType), [selectedSystemType, regenerateKey])
@@ -981,6 +1179,66 @@ function SolarSystem({ systemType = null } = {}) {
   const regenerateSystem = () => {
     setRegenerateKey(prev => prev + 1)
   }
+  
+  // Comet spawning system
+  const spawnComet = useCallback(() => {
+    const angle = Math.random() * Math.PI * 2
+    const startRadius = 80
+    const endRadius = 100
+    
+    const startPosition = [
+      Math.cos(angle) * startRadius,
+      (Math.random() - 0.5) * 20,
+      Math.sin(angle) * startRadius
+    ]
+    
+    const endAngle = angle + Math.PI + (Math.random() - 0.5) * 0.8
+    const endPosition = [
+      Math.cos(endAngle) * endRadius,
+      (Math.random() - 0.5) * 20,
+      Math.sin(endAngle) * endRadius
+    ]
+    
+    const newComet = {
+      id: `comet_${Date.now()}_${Math.random()}`,
+      startPosition,
+      endPosition,
+      duration: 12 + Math.random() * 8 // 12-20 seconds to cross
+    }
+    
+    setComets(current => [...current, newComet])
+    nextCometTime.current = Date.now() / 1000 + 45 + Math.random() * 60 // Next comet in 45-105 seconds
+  }, [])
+  
+  // Remove completed comet
+  const removeComet = useCallback((cometId) => {
+    setComets(current => current.filter(c => c.id !== cometId))
+  }, [])
+  
+  // Check for comet spawning
+  const checkCometSpawning = useCallback(() => {
+    const currentTime = Date.now() / 1000
+    if (currentTime >= nextCometTime.current) {
+      spawnComet()
+    }
+  }, [spawnComet])
+  
+  // Handle eclipse events
+  const handleEclipse = useCallback((starIndex, eclipseStrength) => {
+    setEclipseEffects(current => ({
+      ...current,
+      [starIndex]: Math.max(current[starIndex] || 0, eclipseStrength)
+    }))
+    
+    // Fade eclipse effect over time
+    setTimeout(() => {
+      setEclipseEffects(current => ({
+        ...current,
+        [starIndex]: Math.max(0, (current[starIndex] || 0) - 0.1)
+      }))
+    }, 100)
+  }, [])
+  
 
   return (
     <div className="w-full h-screen bg-black relative">
@@ -1002,6 +1260,27 @@ function SolarSystem({ systemType = null } = {}) {
         
         {/* Subtle decorative background stars */}
         <StarField count={3000} radius={300} />
+        
+        {/* Periodic comet system check */}
+        <CometSpawner onCheck={checkCometSpawning} />
+        
+        {/* Render active comets */}
+        {comets.map(comet => (
+          <Comet
+            key={comet.id}
+            startPosition={comet.startPosition}
+            endPosition={comet.endPosition}
+            duration={comet.duration}
+            onComplete={() => removeComet(comet.id)}
+          />
+        ))}
+        
+        {/* Eclipse detection system */}
+        <EclipseDetector 
+          stars={initialSystem.stars} 
+          planets={planets} 
+          onEclipse={handleEclipse} 
+        />
         
         {/* Lighting - Multiple point lights for multiple stars */}
         <ambientLight intensity={0.15} />
