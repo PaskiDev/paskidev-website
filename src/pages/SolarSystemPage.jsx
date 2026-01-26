@@ -5,9 +5,16 @@
  */
 
 import SolarSystem from '../components/SolarSystem'
+import FloatingOverlay from '../components/FloatingOverlay'
+import '../styles/overlay.css'
 
 function SolarSystemPage() {
-  return <SolarSystem />
+  return (
+    <>
+      <SolarSystem />
+      <FloatingOverlay />
+    </>
+  )
 }
 
 export default SolarSystemPage

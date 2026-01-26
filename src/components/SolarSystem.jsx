@@ -618,15 +618,16 @@ const CelestialBody = forwardRef(({ position, size, color, isSun = false, sunTyp
   
   // Initialize random offsets and vertex colors for sun animation
   useFrame(() => {
-    if (isSun && sunGeometry.current && vertexOffsets.current.length === 0) {
+    if (isSun && sunType && sunGeometry.current && vertexOffsets.current.length === 0) {
       const geometry = sunGeometry.current
       const positionAttribute = geometry.attributes.position
-      vertexOffsets.current = Array.from({ length: positionAttribute.count }, () => Math.random() * Math.PI * 2)
       
-      // Initialize vertex colors if not already set
-      if (!geometry.attributes.color) {
+      if (positionAttribute && positionAttribute.count > 0) {
+        vertexOffsets.current = Array.from({ length: positionAttribute.count }, () => Math.random() * Math.PI * 2)
+        
+        // Always initialize vertex colors for suns
         const colors = []
-        const baseColor = new THREE.Color(sunType?.color || '#FFFF00')
+        const baseColor = new THREE.Color(sunType.color)
         
         // Initialize all vertices with base color
         for (let i = 0; i < positionAttribute.count; i++) {
@@ -634,6 +635,7 @@ const CelestialBody = forwardRef(({ position, size, color, isSun = false, sunTyp
         }
         
         geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3))
+        geometry.attributes.color.needsUpdate = true
       }
     }
   })
