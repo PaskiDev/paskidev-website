@@ -5,7 +5,7 @@
  */
 
 import { Canvas, useFrame } from '@react-three/fiber'
-import { OrbitControls, Stars } from '@react-three/drei'
+import { OrbitControls } from '@react-three/drei'
 import { useRef, forwardRef, useMemo, useState, useCallback, useEffect } from 'react'
 import * as THREE from 'three'
 
@@ -14,6 +14,72 @@ const SYSTEM_TYPES = {
   SINGLE: 'single',
   BINARY: 'binary', 
   TERTIARY: 'tertiary'
+}
+
+// Static background star
+const Star3D = ({ position, color, size = 0.02 }) => {
+  return (
+    <mesh position={position}>
+      <sphereGeometry args={[size, 4, 4]} />
+      <meshBasicMaterial 
+        color={color}
+      />
+    </mesh>
+  )
+}
+
+// Custom Star Field component
+const StarField = ({ count = 5000, radius = 200 }) => {
+  const stars = useMemo(() => {
+    const starColors = [
+      '#FFFFFF', // White
+      '#FFFFCC', // Warm white
+      '#FFE4B5', // Light yellow
+      '#87CEEB', // Sky blue
+      '#FFA07A', // Light salmon
+      '#FFB6C1', // Light pink
+      '#E6E6FA', // Lavender
+      '#F0E68C', // Khaki
+      '#DDA0DD', // Plum
+      '#98FB98'  // Pale green
+    ]
+    
+    const starArray = []
+    for (let i = 0; i < count; i++) {
+      // Generate random spherical coordinates
+      const theta = Math.random() * Math.PI * 2
+      const phi = Math.acos(2 * Math.random() - 1)
+      const r = radius * (0.5 + Math.random() * 0.5) // Vary distance
+      
+      const x = r * Math.sin(phi) * Math.cos(theta)
+      const y = r * Math.sin(phi) * Math.sin(theta)
+      const z = r * Math.cos(phi)
+      
+      const size = 0.08 + Math.random() * 0.12 // Random size between 0.08 and 0.20 (even larger for visible faces)
+      const color = starColors[Math.floor(Math.random() * starColors.length)]
+      
+      starArray.push({
+        id: i,
+        position: [x, y, z],
+        color,
+        size
+      })
+    }
+    return starArray
+  }, [count, radius])
+  
+  return (
+    <>
+      {stars.map(star => (
+        <Star3D
+          key={star.id}
+          position={star.position}
+          color={star.color}
+          size={star.size}
+        />
+      ))}
+    </>
+  )
 }
 
 // Calculate safe star sizes to prevent collapse
@@ -83,7 +149,7 @@ function generateRandomSolarSystem(systemType = null) {
           size: starSizes[0],
           position: [-starSeparation/2, 0, 0],
           orbitalRadius: starSeparation/2,
-          orbitalSpeed: 0.1,
+          orbitalSpeed: 0.15,
           id: 'star_primary'
         },
         {
@@ -91,7 +157,7 @@ function generateRandomSolarSystem(systemType = null) {
           size: starSizes[1],
           position: [starSeparation/2, 0, 0],
           orbitalRadius: starSeparation/2,
-          orbitalSpeed: 0.1,
+          orbitalSpeed: 0.15,
           id: 'star_secondary'
         }
       ]
@@ -107,7 +173,7 @@ function generateRandomSolarSystem(systemType = null) {
           size: starSizes[0],
           position: [-binaryDistance/2, 0, 0],
           orbitalRadius: binaryDistance/2,
-          orbitalSpeed: 0.15,
+          orbitalSpeed: 0.2,
           id: 'star_primary'
         },
         {
@@ -115,7 +181,7 @@ function generateRandomSolarSystem(systemType = null) {
           size: starSizes[1],
           position: [binaryDistance/2, 0, 0],
           orbitalRadius: binaryDistance/2,
-          orbitalSpeed: 0.15,
+          orbitalSpeed: 0.2,
           id: 'star_secondary'
         },
         {
@@ -123,7 +189,7 @@ function generateRandomSolarSystem(systemType = null) {
           size: starSizes[2],
           position: [0, 0, tertiaryDistance],
           orbitalRadius: tertiaryDistance,
-          orbitalSpeed: 0.05,
+          orbitalSpeed: 0.15,
           id: 'star_tertiary'
         }
       ]
@@ -221,7 +287,7 @@ function generateRandomSolarSystem(systemType = null) {
         const moonDistance = size * (2 + j * 1.5) // Safe distance from planet
         moons.push({
           distance: moonDistance,
-          speed: 0.5 + Math.random() * 1, // Much slower moon orbital speed
+          speed: 0.8 + Math.random() * 1.0, // Reduced moon orbital speed
           size: size * (0.1 + Math.random() * 0.2), // 10-30% of planet size
           color: ['#CCCCCC', '#AAAAAA', '#DDDDDD'][Math.floor(Math.random() * 3)]
         })
@@ -231,7 +297,7 @@ function generateRandomSolarSystem(systemType = null) {
     planets.push({
       radiusX,
       radiusY,
-      speed: (0.15 - i * 0.015) * (0.5 + Math.random() * 0.5), // Much slower orbital speeds
+      speed: (0.15 - i * 0.015) * (0.8 + Math.random() * 0.4), // Reduced orbital speeds
       size,
       color: colors[Math.floor(Math.random() * colors.length)],
       rings,
@@ -373,11 +439,25 @@ const CelestialBody = forwardRef(({ position, size, color, isSun = false, sunTyp
   const sunGeometry = useRef()
   const vertexOffsets = useRef([])
   
-  // Initialize random offsets for each vertex (sun animation)
+  // Initialize random offsets and vertex colors for sun animation
   useFrame(() => {
     if (isSun && sunGeometry.current && vertexOffsets.current.length === 0) {
-      const positionAttribute = sunGeometry.current.attributes.position
+      const geometry = sunGeometry.current
+      const positionAttribute = geometry.attributes.position
       vertexOffsets.current = Array.from({ length: positionAttribute.count }, () => Math.random() * Math.PI * 2)
+      
+      // Initialize vertex colors if not already set
+      if (!geometry.attributes.color) {
+        const colors = []
+        const baseColor = new THREE.Color(sunType?.color || '#FFFF00')
+        
+        // Initialize all vertices with base color
+        for (let i = 0; i < positionAttribute.count; i++) {
+          colors.push(baseColor.r, baseColor.g, baseColor.b)
+        }
+        
+        geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3))
+      }
     }
   })
   
@@ -401,92 +481,35 @@ const CelestialBody = forwardRef(({ position, size, color, isSun = false, sunTyp
         // Get base color components
         const baseColor = new THREE.Color(sunType.color)
         
-        // Define color variations for different sun types
+        // Define brighter color variations for triangular faces
         const getColorVariation = (baseColor, wave, sunType) => {
-          switch (sunType.type) {
-            case 'Yellow Dwarf':
-              // Classic red to yellow transition
-              return {
-                r: Math.min(1.0, 0.8 + wave * 0.2),
-                g: Math.min(1.0, 0.3 + wave * 0.7),
-                b: Math.max(0.0, 0.1 - wave * 0.1)
-              }
-            case 'Blue Giant':
-              // Blue to white hot transition
-              return {
-                r: Math.min(1.0, baseColor.r + wave * 0.4),
-                g: Math.min(1.0, baseColor.g + wave * 0.3),
-                b: Math.min(1.0, 0.7 + wave * 0.3)
-              }
-            case 'Red Giant':
-            case 'Red Dwarf':
-              // Deep red to bright orange transition
-              return {
-                r: Math.min(1.0, 0.6 + wave * 0.4),
-                g: Math.min(1.0, wave * 0.5),
-                b: Math.max(0.0, 0.05 - wave * 0.05)
-              }
-            case 'White Dwarf':
-              // White hot to bluish-white transition
-              return {
-                r: Math.min(1.0, 0.9 + wave * 0.1),
-                g: Math.min(1.0, 0.9 + wave * 0.1),
-                b: Math.min(1.0, 0.8 + wave * 0.2)
-              }
-            case 'Orange Giant':
-              // Orange to yellow-orange transition
-              return {
-                r: Math.min(1.0, 0.8 + wave * 0.2),
-                g: Math.min(1.0, 0.4 + wave * 0.4),
-                b: Math.max(0.0, 0.1 - wave * 0.1)
-              }
-            case 'Golden Star':
-              // Golden to bright yellow transition
-              return {
-                r: Math.min(1.0, 0.9 + wave * 0.1),
-                g: Math.min(1.0, 0.6 + wave * 0.4),
-                b: Math.max(0.0, 0.05 + wave * 0.15)
-              }
-            case 'Cream Star':
-              // Cream to warm yellow transition
-              return {
-                r: Math.min(1.0, 0.85 + wave * 0.15),
-                g: Math.min(1.0, 0.75 + wave * 0.25),
-                b: Math.min(1.0, 0.6 + wave * 0.3)
-              }
-            case 'Pink Giant':
-              // Pink to magenta transition
-              return {
-                r: Math.min(1.0, 0.7 + wave * 0.3),
-                g: Math.min(1.0, 0.2 + wave * 0.3),
-                b: Math.min(1.0, 0.5 + wave * 0.3)
-              }
-            case 'Purple Star':
-              // Purple to violet transition
-              return {
-                r: Math.min(1.0, 0.4 + wave * 0.4),
-                g: Math.min(1.0, 0.1 + wave * 0.3),
-                b: Math.min(1.0, 0.6 + wave * 0.4)
-              }
-            default:
-              // Default variation around base color
-              return {
-                r: Math.min(1.0, Math.max(0.0, baseColor.r + (wave - 0.5) * 0.5)),
-                g: Math.min(1.0, Math.max(0.0, baseColor.g + (wave - 0.5) * 0.5)),
-                b: Math.min(1.0, Math.max(0.0, baseColor.b + (wave - 0.5) * 0.5))
-              }
+          // Create dramatic bright color differences
+          if (wave > 0.66) {
+            // Bright level - very amplified color
+            return { r: Math.min(1.0, baseColor.r * 2.2), g: Math.min(1.0, baseColor.g * 2.2), b: Math.min(1.0, baseColor.b * 2.2) }
+          } else if (wave > 0.33) {
+            // Medium level - amplified base color
+            return { r: Math.min(1.0, baseColor.r * 1.4), g: Math.min(1.0, baseColor.g * 1.4), b: Math.min(1.0, baseColor.b * 1.4) }
+          } else {
+            // Dark level - still bright but dimmer
+            return { r: baseColor.r * 0.7, g: baseColor.g * 0.7, b: baseColor.b * 0.7 }
           }
         }
         
-        // Animate colors for each vertex based on sun type
-        for (let i = 0; i < positionAttribute.count; i++) {
+        // Animate colors for triangular faces (3 vertices per face)
+        for (let i = 0; i < positionAttribute.count; i += 3) {
           // Create multiple wave functions for more complex animation
-          const primaryWave = Math.sin(time * 0.8 + vertexOffsets.current[i]) * 0.5 + 0.5
-          const secondaryWave = Math.cos(time * 1.2 + vertexOffsets.current[i] * 0.7) * 0.3 + 0.7
+          const faceIndex = Math.floor(i / 3)
+          const primaryWave = Math.sin(time * 0.8 + vertexOffsets.current[faceIndex % vertexOffsets.current.length]) * 0.5 + 0.5
+          const secondaryWave = Math.cos(time * 1.2 + vertexOffsets.current[faceIndex % vertexOffsets.current.length] * 0.7) * 0.3 + 0.7
           const combinedWave = (primaryWave + secondaryWave * 0.3) / 1.3
           
           const colorVar = getColorVariation(baseColor, combinedWave, sunType)
-          colorAttribute.setXYZ(i, colorVar.r, colorVar.g, colorVar.b)
+          
+          // Apply the same color to all 3 vertices of this triangular face
+          for (let j = 0; j < 3; j++) {
+            colorAttribute.setXYZ(i + j, colorVar.r, colorVar.g, colorVar.b)
+          }
         }
         
         colorAttribute.needsUpdate = true
@@ -498,12 +521,9 @@ const CelestialBody = forwardRef(({ position, size, color, isSun = false, sunTyp
     return (
       <mesh ref={meshRef} position={position} castShadow={false}>
         <icosahedronGeometry ref={sunGeometry} args={[size, 0]} />
-        <meshStandardMaterial 
+        <meshBasicMaterial 
           vertexColors={true}
-          emissive={sunType.color}
-          emissiveIntensity={2.0}
-          roughness={0.1}
-          metalness={0.1}
+          flatShading={true}
         />
       </mesh>
     )
@@ -951,63 +971,6 @@ function SolarSystem({ systemType = null } = {}) {
 
   return (
     <div className="w-full h-screen bg-black relative">
-      {/* UI Controls */}
-      <div className="absolute top-4 left-4 z-10 bg-black/70 backdrop-blur-sm rounded-lg p-4 text-white">
-        <h3 className="text-sm font-bold mb-3">Star System Type</h3>
-        <div className="flex flex-col gap-2 mb-4">
-          <button
-            onClick={() => handleSystemTypeChange(SYSTEM_TYPES.SINGLE)}
-            className={`px-3 py-2 text-xs rounded transition-colors ${
-              selectedSystemType === SYSTEM_TYPES.SINGLE
-                ? 'bg-blue-600 text-white'
-                : 'bg-gray-700 hover:bg-gray-600 text-gray-300'
-            }`}
-          >
-            Single Star
-          </button>
-          <button
-            onClick={() => handleSystemTypeChange(SYSTEM_TYPES.BINARY)}
-            className={`px-3 py-2 text-xs rounded transition-colors ${
-              selectedSystemType === SYSTEM_TYPES.BINARY
-                ? 'bg-blue-600 text-white'
-                : 'bg-gray-700 hover:bg-gray-600 text-gray-300'
-            }`}
-          >
-            Binary System
-          </button>
-          <button
-            onClick={() => handleSystemTypeChange(SYSTEM_TYPES.TERTIARY)}
-            className={`px-3 py-2 text-xs rounded transition-colors ${
-              selectedSystemType === SYSTEM_TYPES.TERTIARY
-                ? 'bg-blue-600 text-white'
-                : 'bg-gray-700 hover:bg-gray-600 text-gray-300'
-            }`}
-          >
-            Tertiary System
-          </button>
-          <button
-            onClick={() => handleSystemTypeChange(null)}
-            className={`px-3 py-2 text-xs rounded transition-colors ${
-              selectedSystemType === null
-                ? 'bg-blue-600 text-white'
-                : 'bg-gray-700 hover:bg-gray-600 text-gray-300'
-            }`}
-          >
-            Random
-          </button>
-        </div>
-        <button
-          onClick={regenerateSystem}
-          className="w-full px-3 py-2 text-xs bg-green-600 hover:bg-green-500 text-white rounded transition-colors"
-        >
-          Generate New System
-        </button>
-        <div className="mt-3 text-xs text-gray-400">
-          <div>Current: {initialSystem.systemType}</div>
-          <div>Stars: {initialSystem.stars.length}</div>
-          <div>Planets: {planets.length}</div>
-        </div>
-      </div>
       <Canvas
         orthographic
         shadows
@@ -1024,8 +987,7 @@ function SolarSystem({ systemType = null } = {}) {
         }}
       >
         
-        {/* Background stars */}
-        <Stars radius={300} depth={60} count={20000} factor={7} saturation={0} />
+        {/* Background stars disabled */}
         
         {/* Lighting - Multiple point lights for multiple stars */}
         <ambientLight intensity={0.15} />
