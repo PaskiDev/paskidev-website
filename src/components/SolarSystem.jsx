@@ -1103,7 +1103,7 @@ function SolarSystem({ systemType = null } = {}) {
         <OrbitControls 
           target={cameraTarget}
           enablePan={false}
-          enableZoom={true}
+          enableZoom={false}
           enableRotate={false}
           minDistance={15}
           maxDistance={80}
