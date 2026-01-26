@@ -6,11 +6,48 @@
 
 import { Canvas, useFrame } from '@react-three/fiber'
 import { OrbitControls, Stars } from '@react-three/drei'
-import { useRef, forwardRef, useMemo, useState, useCallback } from 'react'
+import { useRef, forwardRef, useMemo, useState, useCallback, useEffect } from 'react'
 import * as THREE from 'three'
 
-// Random solar system generator
-function generateRandomSolarSystem() {
+// Star system types
+const SYSTEM_TYPES = {
+  SINGLE: 'single',
+  BINARY: 'binary', 
+  TERTIARY: 'tertiary'
+}
+
+// Calculate safe star sizes to prevent collapse
+function calculateSafeSizes(systemType, separation = 8) {
+  const maxTotalSize = separation * 0.3 // Maximum 30% of separation distance
+  
+  switch (systemType) {
+    case SYSTEM_TYPES.BINARY:
+      // Binary: two stars of similar or different sizes
+      const primaryRatio = 0.6 + Math.random() * 0.3 // 60-90% for primary
+      const primary = maxTotalSize * primaryRatio
+      const secondary = maxTotalSize * (1 - primaryRatio)
+      return [Math.max(1.2, primary), Math.max(0.8, secondary)]
+      
+    case SYSTEM_TYPES.TERTIARY:
+      // Tertiary: three stars with controlled sizes
+      const sizes = [0.4, 0.35, 0.25].map(ratio => maxTotalSize * ratio)
+      return sizes.map(size => Math.max(0.6, size))
+      
+    default: // SINGLE
+      return [2] // Default single star size
+  }
+}
+
+// Random solar system generator with multi-star support
+function generateRandomSolarSystem(systemType = null) {
+  // Randomly choose system type if not specified
+  if (!systemType) {
+    const rand = Math.random()
+    if (rand < 0.5) systemType = SYSTEM_TYPES.SINGLE
+    else if (rand < 0.8) systemType = SYSTEM_TYPES.BINARY
+    else systemType = SYSTEM_TYPES.TERTIARY
+  }
+  
   const planetCount = 5 + Math.floor(Math.random() * 6) // 5-10 planets
   const planets = []
   const colors = [
@@ -33,10 +70,90 @@ function generateRandomSolarSystem() {
     { color: '#9370DB', type: 'Purple Star', intensity: 13 }  // Mystical purple star
   ]
   
-  // Randomly select sun type
-  const selectedSun = sunTypes[Math.floor(Math.random() * sunTypes.length)]
+  // Generate star system configuration
+  let stars = []
+  const starSeparation = 8 // Distance between binary/tertiary stars
+  const starSizes = calculateSafeSizes(systemType, starSeparation)
   
-  let currentRadius = 4 + Math.random() * 2 // Start between 4-6 units from sun
+  switch (systemType) {
+    case SYSTEM_TYPES.BINARY:
+      stars = [
+        {
+          ...sunTypes[Math.floor(Math.random() * sunTypes.length)],
+          size: starSizes[0],
+          position: [-starSeparation/2, 0, 0],
+          orbitalRadius: starSeparation/2,
+          orbitalSpeed: 0.1,
+          id: 'star_primary'
+        },
+        {
+          ...sunTypes[Math.floor(Math.random() * sunTypes.length)],
+          size: starSizes[1],
+          position: [starSeparation/2, 0, 0],
+          orbitalRadius: starSeparation/2,
+          orbitalSpeed: 0.1,
+          id: 'star_secondary'
+        }
+      ]
+      break
+      
+    case SYSTEM_TYPES.TERTIARY:
+      // Stable hierarchical triple: close binary + distant third star
+      const binaryDistance = 4
+      const tertiaryDistance = 12
+      stars = [
+        {
+          ...sunTypes[Math.floor(Math.random() * sunTypes.length)],
+          size: starSizes[0],
+          position: [-binaryDistance/2, 0, 0],
+          orbitalRadius: binaryDistance/2,
+          orbitalSpeed: 0.15,
+          id: 'star_primary'
+        },
+        {
+          ...sunTypes[Math.floor(Math.random() * sunTypes.length)],
+          size: starSizes[1],
+          position: [binaryDistance/2, 0, 0],
+          orbitalRadius: binaryDistance/2,
+          orbitalSpeed: 0.15,
+          id: 'star_secondary'
+        },
+        {
+          ...sunTypes[Math.floor(Math.random() * sunTypes.length)],
+          size: starSizes[2],
+          position: [0, 0, tertiaryDistance],
+          orbitalRadius: tertiaryDistance,
+          orbitalSpeed: 0.05,
+          id: 'star_tertiary'
+        }
+      ]
+      break
+      
+    default: // SINGLE
+      stars = [{
+        ...sunTypes[Math.floor(Math.random() * sunTypes.length)],
+        size: starSizes[0],
+        position: [0, 0, 0],
+        orbitalRadius: 0,
+        orbitalSpeed: 0,
+        id: 'star_primary'
+      }]
+  }
+  
+  // Calculate system center and minimum planet distance based on star configuration
+  let systemRadius = systemType === SYSTEM_TYPES.SINGLE ? 0 : 
+                    systemType === SYSTEM_TYPES.BINARY ? starSeparation :
+                    Math.max(starSeparation, 12) // For tertiary
+  
+  // Ensure planets start at safe distances: 
+  // - Single: Traditional 4-6 units from star
+  // - Binary: Beyond both stars' influence zones
+  // - Tertiary: Beyond the entire hierarchical system
+  const minSafeDistance = systemType === SYSTEM_TYPES.SINGLE ? 4 : 
+                         systemType === SYSTEM_TYPES.BINARY ? starSeparation * 1.5 :
+                         16 // For tertiary, stay well clear of the entire system
+  
+  let currentRadius = Math.max(minSafeDistance, systemRadius + 3) + Math.random() * 2
   const planetOrbits = [] // Store planet orbital data for collision detection
   
   for (let i = 0; i < planetCount; i++) {
@@ -143,19 +260,22 @@ function generateRandomSolarSystem() {
   return {
     planets,
     asteroidBelt,
-    sun: selectedSun
+    stars,
+    systemType,
+    systemRadius
   }
 }
 
-// Elliptical orbit component (offset for sun at focus)
-function EllipticalOrbit({ radiusX, radiusY }) {
-  const focusOffset = Math.sqrt(Math.abs(radiusX * radiusX - radiusY * radiusY))
+// Elliptical orbit component (centered around barycenter for multi-star systems)
+function EllipticalOrbit({ radiusX, radiusY, systemType = 'single', barycenter = [0, 0, 0] }) {
+  // For single stars, use traditional focus offset. For multi-star, orbit around barycenter
+  const focusOffset = systemType === 'single' ? Math.sqrt(Math.abs(radiusX * radiusX - radiusY * radiusY)) : 0
   
   return (
     <mesh 
       rotation={[-Math.PI / 2, 0, 0]} 
       scale={[radiusX, radiusY, 1]} 
-      position={[-focusOffset, 0, 0]}
+      position={[barycenter[0] - focusOffset, barycenter[1], barycenter[2]]}
       receiveShadow
     >
       <ringGeometry args={[0.998, 1.002, 64]} />
@@ -377,7 +497,7 @@ const CelestialBody = forwardRef(({ position, size, color, isSun = false, sunTyp
   if (isSun && sunType) {
     return (
       <mesh ref={meshRef} position={position} castShadow={false}>
-        <icosahedronGeometry ref={sunGeometry} args={[size, 2]} />
+        <icosahedronGeometry ref={sunGeometry} args={[size, 0]} />
         <meshStandardMaterial 
           vertexColors={true}
           emissive={sunType.color}
@@ -430,21 +550,58 @@ const Asteroid = forwardRef(({ position, size, color }, ref) => {
   )
 })
 
-// Individual orbiting asteroid component (sun at focus)
-function OrbitingAsteroid({ radiusX, radiusY, speed, size, color, startAngle = 0 }) {
+// Orbital star component for binary/tertiary systems
+function OrbitalStar({ star, barycenter = [0, 0, 0], angleOffset = 0 }) {
+  const starRef = useRef()
+  const angleRef = useRef(angleOffset)
+  
+  useFrame((state, delta) => {
+    if (starRef.current && star.orbitalRadius > 0) {
+      angleRef.current += delta * star.orbitalSpeed
+      
+      // Orbit around barycenter
+      const x = barycenter[0] + Math.cos(angleRef.current) * star.orbitalRadius
+      const z = barycenter[2] + Math.sin(angleRef.current) * star.orbitalRadius
+      const y = barycenter[1]
+      
+      starRef.current.position.set(x, y, z)
+    }
+  })
+  
+  return (
+    <CelestialBody 
+      ref={starRef}
+      position={star.position} 
+      size={star.size} 
+      color={star.color} 
+      isSun={true}
+      sunType={star}
+    />
+  )
+}
+
+// Individual orbiting asteroid component (barycenter-aware)
+function OrbitingAsteroid({ radiusX, radiusY, speed, size, color, startAngle = 0, systemType = 'single', barycenter = [0, 0, 0] }) {
   const asteroidRef = useRef()
   const angleRef = useRef(startAngle)
-  
-  // Calculate focus offset for realistic elliptical orbit
-  const focusOffset = Math.sqrt(Math.abs(radiusX * radiusX - radiusY * radiusY))
   
   useFrame((state, delta) => {
     angleRef.current += delta * speed
     if (asteroidRef.current) {
-      // Orbit with sun at one focus (offset ellipse center)
-      const x = radiusX * Math.cos(angleRef.current) - focusOffset
-      const z = radiusY * Math.sin(angleRef.current)
-      asteroidRef.current.position.set(x, 0, z)
+      let x, z
+      
+      if (systemType === 'single') {
+        // Traditional single-star orbit with focus offset
+        const focusOffset = Math.sqrt(Math.abs(radiusX * radiusX - radiusY * radiusY))
+        x = radiusX * Math.cos(angleRef.current) - focusOffset
+        z = radiusY * Math.sin(angleRef.current)
+      } else {
+        // Multi-star system: orbit around barycenter
+        x = barycenter[0] + radiusX * Math.cos(angleRef.current)
+        z = barycenter[2] + radiusY * Math.sin(angleRef.current)
+      }
+      
+      asteroidRef.current.position.set(x, barycenter[1], z)
     }
   })
   
@@ -458,8 +615,8 @@ function OrbitingAsteroid({ radiusX, radiusY, speed, size, color, startAngle = 0
   )
 }
 
-// Asteroid belt component with individual orbiting asteroids
-function AsteroidBelt({ radiusX, radiusY, speed = 0.25, count = 50 }) {
+// Asteroid belt component with individual orbiting asteroids (barycenter-aware)
+function AsteroidBelt({ radiusX, radiusY, speed = 0.25, count = 50, systemType = 'single', barycenter = [0, 0, 0] }) {
   const asteroids = []
   
   for (let i = 0; i < count; i++) {
@@ -479,6 +636,8 @@ function AsteroidBelt({ radiusX, radiusY, speed = 0.25, count = 50 }) {
         size={size}
         color={color}
         startAngle={startAngle}
+        systemType={systemType}
+        barycenter={barycenter}
       />
     )
   }
@@ -545,7 +704,7 @@ function CollisionEffect({ position, onComplete }) {
   )
 }
 
-// Orbiting planet component with collision detection
+// Orbiting planet component with collision detection and multi-star support
 function OrbitingPlanet({ 
   radiusX, 
   radiusY, 
@@ -558,24 +717,33 @@ function OrbitingPlanet({
   colliding = false,
   onCollision,
   onMoonCollision,
-  otherPlanets = []
+  otherPlanets = [],
+  systemType = 'single',
+  barycenter = [0, 0, 0]
 }) {
   const planetRef = useRef()
   const angleRef = useRef(Math.random() * Math.PI * 2) // Random starting angle
   const [isColliding, setIsColliding] = useState(colliding)
-  
-  // Calculate focus offset for realistic elliptical orbit
-  const focusOffset = Math.sqrt(Math.abs(radiusX * radiusX - radiusY * radiusY))
   
   useFrame((state, delta) => {
     if (isColliding) return // Don't move if colliding
     
     angleRef.current += delta * speed
     if (planetRef.current) {
-      // Orbit with sun at one focus (offset ellipse center)
-      const x = radiusX * Math.cos(angleRef.current) - focusOffset
-      const z = radiusY * Math.sin(angleRef.current)
-      planetRef.current.position.set(x, 0, z)
+      let x, z
+      
+      if (systemType === 'single') {
+        // Traditional single-star orbit with focus offset
+        const focusOffset = Math.sqrt(Math.abs(radiusX * radiusX - radiusY * radiusY))
+        x = radiusX * Math.cos(angleRef.current) - focusOffset
+        z = radiusY * Math.sin(angleRef.current)
+      } else {
+        // Multi-star system: orbit around barycenter
+        x = barycenter[0] + radiusX * Math.cos(angleRef.current)
+        z = barycenter[2] + radiusY * Math.sin(angleRef.current)
+      }
+      
+      planetRef.current.position.set(x, barycenter[1], z)
       
       // Check for collisions with other planets
       if (onCollision) {
@@ -596,7 +764,12 @@ function OrbitingPlanet({
 
   return (
     <>
-      <EllipticalOrbit radiusX={radiusX} radiusY={radiusY} />
+      <EllipticalOrbit 
+        radiusX={radiusX} 
+        radiusY={radiusY} 
+        systemType={systemType}
+        barycenter={barycenter}
+      />
       <CelestialBody 
         ref={planetRef}
         position={[radiusX, 0, 0]} 
@@ -634,9 +807,12 @@ function OrbitingPlanet({
 }
 
 
-function SolarSystem() {
+function SolarSystem({ systemType = null } = {}) {
+  const [selectedSystemType, setSelectedSystemType] = useState(systemType)
+  const [regenerateKey, setRegenerateKey] = useState(0)
+  
   // Generate initial random solar system
-  const initialSystem = useMemo(() => generateRandomSolarSystem(), [])
+  const initialSystem = useMemo(() => generateRandomSolarSystem(selectedSystemType), [selectedSystemType, regenerateKey])
   
   // Dynamic planets state for collision management
   const [planets, setPlanets] = useState(() => 
@@ -648,14 +824,26 @@ function SolarSystem() {
     }))
   )
   
+  // Update planets when system regenerates
+  useEffect(() => {
+    setPlanets(initialSystem.planets.map((planet, index) => ({
+      ...planet,
+      id: `planet_${index}`,
+      colliding: false,
+      ref: null
+    })))
+    setCollisionEffects([]) // Clear collision effects on regenerate
+  }, [initialSystem])
+  
   const [collisionEffects, setCollisionEffects] = useState([])
   
-  // Calculate camera target based on system extent
+  // Calculate camera target based on system extent and type
   const cameraTarget = useMemo(() => {
-    if (planets.length === 0) return [-5, 0, 0]
+    if (planets.length === 0) return [0, 0, 0]
     const maxRadius = Math.max(...planets.map(p => p.radiusX))
-    return [-(maxRadius * 0.3), 0, 0]
-  }, [planets])
+    const systemCenter = initialSystem.systemType === 'single' ? [0, 0, 0] : [0, 0, 0]
+    return [systemCenter[0] - (maxRadius * 0.1), systemCenter[1], systemCenter[2]]
+  }, [planets, initialSystem.systemType])
   
   // Handle planet collisions
   const handleCollision = useCallback((planetId1, planetId2, collisionPosition) => {
@@ -749,9 +937,77 @@ function SolarSystem() {
       })
     })
   }, [])
+  
+  // Handle system type change
+  const handleSystemTypeChange = (newType) => {
+    setSelectedSystemType(newType)
+    setRegenerateKey(prev => prev + 1)
+  }
+  
+  // Handle regenerate system
+  const regenerateSystem = () => {
+    setRegenerateKey(prev => prev + 1)
+  }
 
   return (
-    <div className="w-full h-screen bg-black">
+    <div className="w-full h-screen bg-black relative">
+      {/* UI Controls */}
+      <div className="absolute top-4 left-4 z-10 bg-black/70 backdrop-blur-sm rounded-lg p-4 text-white">
+        <h3 className="text-sm font-bold mb-3">Star System Type</h3>
+        <div className="flex flex-col gap-2 mb-4">
+          <button
+            onClick={() => handleSystemTypeChange(SYSTEM_TYPES.SINGLE)}
+            className={`px-3 py-2 text-xs rounded transition-colors ${
+              selectedSystemType === SYSTEM_TYPES.SINGLE
+                ? 'bg-blue-600 text-white'
+                : 'bg-gray-700 hover:bg-gray-600 text-gray-300'
+            }`}
+          >
+            Single Star
+          </button>
+          <button
+            onClick={() => handleSystemTypeChange(SYSTEM_TYPES.BINARY)}
+            className={`px-3 py-2 text-xs rounded transition-colors ${
+              selectedSystemType === SYSTEM_TYPES.BINARY
+                ? 'bg-blue-600 text-white'
+                : 'bg-gray-700 hover:bg-gray-600 text-gray-300'
+            }`}
+          >
+            Binary System
+          </button>
+          <button
+            onClick={() => handleSystemTypeChange(SYSTEM_TYPES.TERTIARY)}
+            className={`px-3 py-2 text-xs rounded transition-colors ${
+              selectedSystemType === SYSTEM_TYPES.TERTIARY
+                ? 'bg-blue-600 text-white'
+                : 'bg-gray-700 hover:bg-gray-600 text-gray-300'
+            }`}
+          >
+            Tertiary System
+          </button>
+          <button
+            onClick={() => handleSystemTypeChange(null)}
+            className={`px-3 py-2 text-xs rounded transition-colors ${
+              selectedSystemType === null
+                ? 'bg-blue-600 text-white'
+                : 'bg-gray-700 hover:bg-gray-600 text-gray-300'
+            }`}
+          >
+            Random
+          </button>
+        </div>
+        <button
+          onClick={regenerateSystem}
+          className="w-full px-3 py-2 text-xs bg-green-600 hover:bg-green-500 text-white rounded transition-colors"
+        >
+          Generate New System
+        </button>
+        <div className="mt-3 text-xs text-gray-400">
+          <div>Current: {initialSystem.systemType}</div>
+          <div>Stars: {initialSystem.stars.length}</div>
+          <div>Planets: {planets.length}</div>
+        </div>
+      </div>
       <Canvas
         orthographic
         shadows
@@ -771,30 +1027,51 @@ function SolarSystem() {
         {/* Background stars */}
         <Stars radius={300} depth={60} count={20000} factor={7} saturation={0} />
         
-        {/* Lighting */}
-        <ambientLight intensity={0.2} />
-        <pointLight 
-          position={[0, 0, 0]} 
-          intensity={initialSystem.sun.intensity} 
-          color={initialSystem.sun.color}
-          castShadow 
-          shadow-mapSize-width={2048}
-          shadow-mapSize-height={2048}
-          shadow-camera-near={0.1}
-          shadow-camera-far={100}
-          shadow-bias={-0.0005}
-          decay={0}
-          distance={0}
-        />
+        {/* Lighting - Multiple point lights for multiple stars */}
+        <ambientLight intensity={0.15} />
+        {initialSystem.stars.map((star, index) => (
+          <pointLight 
+            key={star.id}
+            position={star.position} 
+            intensity={star.intensity * 0.8} // Reduce individual intensity for multiple stars
+            color={star.color}
+            castShadow={index === 0} // Only primary star casts shadows for performance
+            shadow-mapSize-width={2048}
+            shadow-mapSize-height={2048}
+            shadow-camera-near={0.1}
+            shadow-camera-far={150}
+            shadow-bias={-0.0005}
+            decay={0}
+            distance={0}
+          />
+        ))}
         
-        {/* Sun - at the center */}
-        <CelestialBody 
-          position={[0, 0, 0]} 
-          size={2} 
-          color={initialSystem.sun.color} 
-          isSun={true}
-          sunType={initialSystem.sun}
-        />
+        {/* Stars - Single, Binary, or Tertiary */}
+        {initialSystem.stars.map((star, index) => {
+          if (star.orbitalRadius === 0) {
+            // Static star (single system or system center)
+            return (
+              <CelestialBody 
+                key={star.id}
+                position={star.position} 
+                size={star.size} 
+                color={star.color} 
+                isSun={true}
+                sunType={star}
+              />
+            )
+          } else {
+            // Orbital star (binary/tertiary system)
+            return (
+              <OrbitalStar 
+                key={star.id}
+                star={star}
+                barycenter={[0, 0, 0]}
+                angleOffset={index * Math.PI} // Offset stars by 180 degrees for binary
+              />
+            )
+          }
+        })}
         
         {/* Dynamic planets with collision detection */}
         {planets.map((planet) => (
@@ -812,6 +1089,8 @@ function SolarSystem() {
             onCollision={handleCollision}
             onMoonCollision={handleMoonCollision}
             otherPlanets={planets.filter(p => p.id !== planet.id)}
+            systemType={initialSystem.systemType}
+            barycenter={[0, 0, 0]} // System barycenter at origin
           />
         ))}
         
@@ -829,13 +1108,17 @@ function SolarSystem() {
           <>
             <EllipticalOrbit 
               radiusX={initialSystem.asteroidBelt.radiusX} 
-              radiusY={initialSystem.asteroidBelt.radiusY} 
+              radiusY={initialSystem.asteroidBelt.radiusY}
+              systemType={initialSystem.systemType}
+              barycenter={[0, 0, 0]}
             />
             <AsteroidBelt 
               radiusX={initialSystem.asteroidBelt.radiusX} 
               radiusY={initialSystem.asteroidBelt.radiusY} 
               speed={initialSystem.asteroidBelt.speed} 
-              count={initialSystem.asteroidBelt.count} 
+              count={initialSystem.asteroidBelt.count}
+              systemType={initialSystem.systemType}
+              barycenter={[0, 0, 0]}
             />
           </>
         )}
@@ -844,10 +1127,11 @@ function SolarSystem() {
         <OrbitControls 
           target={cameraTarget}
           enablePan={false}
-          enableZoom={false}
+          enableZoom={true}
           enableRotate={false}
-          minDistance={5}
-          maxDistance={50}
+          minDistance={15}
+          maxDistance={80}
+          zoomSpeed={0.5}
         />
       </Canvas>
     </div>
