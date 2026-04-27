@@ -4,15 +4,16 @@
  * Unauthorized copying, modification, distribution, or use is strictly prohibited.
  */
 
+import { useState } from 'react'
 import SolarSystem from '../components/SolarSystem'
-import FloatingOverlay from '../components/FloatingOverlay'
-import '../styles/overlay.css'
+import Console from '../components/Console'
 
 function SolarSystemPage() {
+  const [api, setApi] = useState(null)
   return (
     <>
-      <SolarSystem />
-      <FloatingOverlay />
+      <SolarSystem onReady={setApi} />
+      <Console api={api} />
     </>
   )
 }
