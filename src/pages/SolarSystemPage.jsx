@@ -11,6 +11,8 @@ import Menu from '../components/Menu'
 import Logo from '../components/Logo'
 import Stack from '../components/Stack'
 import LangSwitcher from '../components/LangSwitcher'
+import Copyright from '../components/Copyright'
+import CookieNotice from '../components/CookieNotice'
 
 function SolarSystemPage() {
   const [api, setApi] = useState(null)
@@ -22,6 +24,8 @@ function SolarSystemPage() {
       <Console api={api} />
       <Menu />
       <Stack />
+      <Copyright />
+      <CookieNotice />
     </>
   )
 }
