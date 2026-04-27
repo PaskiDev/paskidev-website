@@ -5,20 +5,25 @@
  */
 
 import { useState, useEffect, useRef, useCallback } from 'react'
+import { useTranslation } from 'react-i18next'
+import { SUPPORTED_LANGS } from '../i18n'
 
 const PROMPT = '> '
 const HISTORY_LIMIT = 200
 
 const Console = ({ api }) => {
+  const { t, i18n } = useTranslation()
   const [open, setOpen] = useState(false)
   const [input, setInput] = useState('')
-  const [lines, setLines] = useState(() => [
-    { kind: 'sys', text: 'paskidev console — type "help" for commands' }
-  ])
+  const [lines, setLines] = useState([])
   const [history, setHistory] = useState([])
   const [historyIdx, setHistoryIdx] = useState(-1)
   const inputRef = useRef(null)
   const logRef = useRef(null)
+
+  // Show welcome line if the user hasn't typed anything yet (derived, no effect)
+  const welcomeLine = { kind: 'sys', text: t('console.welcome') }
+  const displayLines = lines.length === 0 ? [welcomeLine] : lines
 
   const append = useCallback((kind, text) => {
     setLines(prev => {
@@ -36,15 +41,11 @@ const Console = ({ api }) => {
 
     const [name, ...args] = cmd.split(/\s+/)
     switch (name.toLowerCase()) {
-      case 'help':
-        append('out', 'commands:')
-        append('out', '  help               show this list')
-        append('out', '  clear              clear log')
-        append('out', '  regenerate | new   new random system')
-        append('out', '  system <type>      single | binary | tertiary | random')
-        append('out', '  comet              spawn comet now')
-        append('out', '  status             current system info')
+      case 'help': {
+        const lines = t('console.help', { returnObjects: true })
+        if (Array.isArray(lines)) lines.forEach(l => append('out', l))
         break
+      }
       case 'clear':
         setLines([])
         break
@@ -52,35 +53,45 @@ const Console = ({ api }) => {
       case 'new':
         if (api?.regenerate) {
           api.regenerate()
-          append('out', 'system regenerated')
-        } else append('err', 'api unavailable')
+          append('out', t('console.regenerated'))
+        } else append('err', t('console.apiUnavailable'))
         break
       case 'system': {
         const type = (args[0] || '').toLowerCase()
         const target = type === 'random' || type === '' ? null : type
         if (api?.setSystemType) {
           const ok = api.setSystemType(target)
-          if (ok) append('out', `system type → ${target ?? 'random'}`)
-          else append('err', `unknown type: ${type} (use single|binary|tertiary|random)`)
-        } else append('err', 'api unavailable')
+          if (ok) append('out', t('console.systemSet', { type: target ?? 'random' }))
+          else append('err', t('console.systemUnknown', { type }))
+        } else append('err', t('console.apiUnavailable'))
         break
       }
       case 'comet':
         if (api?.spawnComet) {
           api.spawnComet()
-          append('out', 'comet incoming')
-        } else append('err', 'api unavailable')
+          append('out', t('console.cometIncoming'))
+        } else append('err', t('console.apiUnavailable'))
         break
+      case 'lang': {
+        const code = (args[0] || '').toLowerCase()
+        if (SUPPORTED_LANGS.includes(code)) {
+          i18n.changeLanguage(code)
+          append('out', t('console.langSet', { lang: code }))
+        } else {
+          append('err', t('console.langUnknown', { code }))
+        }
+        break
+      }
       case 'status':
         if (api) {
-          append('out', `system: ${api.getSystemType?.() ?? 'random'}`)
-          append('out', `planets: ${api.getPlanetCount?.() ?? '?'}`)
-        } else append('err', 'api unavailable')
+          append('out', t('console.statusSystem', { type: api.getSystemType?.() ?? 'random' }))
+          append('out', t('console.statusPlanets', { count: api.getPlanetCount?.() ?? '?' }))
+        } else append('err', t('console.apiUnavailable'))
         break
       default:
-        append('err', `unknown command: ${name}. type "help".`)
+        append('err', t('console.unknownCommand', { name }))
     }
-  }, [api, append])
+  }, [api, append, t, i18n])
 
   useEffect(() => {
     const onKey = (e) => {
@@ -174,7 +185,7 @@ const Console = ({ api }) => {
           userSelect: 'none'
         }}
       >
-        open console (º / `)
+        {t('console.openButton')}
       </button>
     )
   }
@@ -212,15 +223,15 @@ const Console = ({ api }) => {
             width: 8, height: 8, borderRadius: '50%',
             background: 'rgba(255,255,255,0.5)'
           }} />
-          <span style={{ color: 'rgba(255,255,255,0.85)', fontSize: 12, letterSpacing: 1 }}>console</span>
+          <span style={{ color: 'rgba(255,255,255,0.85)', fontSize: 12, letterSpacing: 1 }}>{t('console.title')}</span>
         </div>
         <div style={{ fontSize: 10, color: 'rgba(255,255,255,0.45)' }}>
-          º / ` toggle  ·  esc close
+          {t('console.toggleHint')}
         </div>
       </div>
 
       <div ref={logRef} style={{ flex: 1, overflowY: 'auto', padding: '8px 16px' }}>
-        {lines.map((line, i) => {
+        {displayLines.map((line, i) => {
           const color =
             line.kind === 'cmd' ? '#fff'
             : line.kind === 'err' ? '#f87171'
@@ -251,7 +262,7 @@ const Console = ({ api }) => {
           onKeyDown={onKeyDown}
           spellCheck={false}
           autoComplete="off"
-          placeholder="type command…"
+          placeholder={t('console.placeholder')}
           style={{
             flex: 1,
             background: 'transparent',

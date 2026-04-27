@@ -4,9 +4,13 @@
  * Unauthorized copying, modification, distribution, or use is strictly prohibited.
  */
 
+import { useTranslation } from 'react-i18next'
+
 const ITEMS = ['react', 'three.js', 'r3f', 'vite', 'bun', 'tailwind']
 
-const Stack = () => (
+const Stack = () => {
+  const { t } = useTranslation()
+  return (
   <div
     style={{
       position: 'fixed',
@@ -30,7 +34,7 @@ const Stack = () => (
       pointerEvents: 'none'
     }}
   >
-    <span style={{ color: 'rgba(255,255,255,0.45)' }}>built with</span>
+    <span style={{ color: 'rgba(255,255,255,0.45)' }}>{t('stack.builtWith')}</span>
     {ITEMS.map(item => (
       <span key={item} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
         <span style={{ opacity: 0.4 }}>·</span>
@@ -38,6 +42,7 @@ const Stack = () => (
       </span>
     ))}
   </div>
-)
+  )
+}
 
 export default Stack

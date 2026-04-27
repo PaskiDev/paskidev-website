@@ -10,6 +10,7 @@ import Console from '../components/Console'
 import Menu from '../components/Menu'
 import Logo from '../components/Logo'
 import Stack from '../components/Stack'
+import LangSwitcher from '../components/LangSwitcher'
 
 function SolarSystemPage() {
   const [api, setApi] = useState(null)
@@ -17,6 +18,7 @@ function SolarSystemPage() {
     <>
       <SolarSystem onReady={setApi} />
       <Logo />
+      <LangSwitcher />
       <Console api={api} />
       <Menu />
       <Stack />

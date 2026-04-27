@@ -1,0 +1,152 @@
+export const ja = {
+  console: {
+    openButton: 'コンソールを開く (º / `)',
+    title: 'コンソール',
+    toggleHint: 'º / ` 切替  ·  esc 閉じる',
+    placeholder: 'コマンドを入力…',
+    welcome: 'paskidev コンソール — "help" でコマンド一覧',
+    help: [
+      'コマンド:',
+      '  help               このリストを表示',
+      '  clear              ログをクリア',
+      '  regenerate | new   新しいランダムシステム',
+      '  system <type>      single | binary | tertiary | random',
+      '  comet              彗星をいま召喚',
+      '  lang <code>        en | es | ja | ca',
+      '  status             現在のシステム情報'
+    ],
+    apiUnavailable: 'api が利用できません',
+    regenerated: 'システムを再生成しました',
+    systemSet: 'システム種別 → {{type}}',
+    systemUnknown: '不明な種別: {{type}} (single|binary|tertiary|random を使用)',
+    cometIncoming: '彗星が接近中',
+    statusSystem: 'システム: {{type}}',
+    statusPlanets: '惑星: {{count}}',
+    unknownCommand: '不明なコマンド: {{name}}。"help" を入力。',
+    langSet: '言語 → {{lang}}',
+    langUnknown: '不明な言語: {{code}} (en|es|ja|ca を使用)'
+  },
+  stack: {
+    builtWith: '使用技術'
+  },
+  nav: {
+    about: '私について',
+    devlog: '開発ログ',
+    projects: 'プロジェクト',
+    backToDevlog: '← 開発ログに戻る',
+    close: '閉じる'
+  },
+  about: {
+    body: [
+      { kind: 'h', text: 'Pasqual Peñalver Collado' },
+      { kind: 'p', text: 'バルセロナ拠点のリード・フルスタック・デベロッパー。約5年間、高性能ウェブアプリ、分散バックエンド、ブロックチェーンシステム、AI支援の開発フローを構築してきました。' },
+      { kind: 'p', text: 'メタルに近いところで作業するのが好きです — Rust、Go、Elixir — そして生きているように感じるインターフェースを届けること。最近はプロダクトエンジニアリングのリードと、自分の働き方を形作る開発者向けツールを書くことに時間を分けています。' },
+      { kind: 'h', text: '経歴' },
+      { kind: 'list', items: [
+        'Toucan.ink — リード・フルスタック・デベロッパー (2022–2026)',
+        'Biorem — フルスタック・デベロッパー兼システム管理者 (2024–2025)',
+        'Ingelan — IAM エンジニア (2023)',
+        'Eurona Istar — フルスタック・デベロッパー (2022)',
+        'Pukkas — ウェブ・デベロッパー (2021–2022)'
+      ] },
+      { kind: 'h', text: 'フロントエンド' },
+      { kind: 'list', items: ['React, Next.js, Astro', 'TypeScript / JavaScript', 'TailwindCSS, Three.js, R3F'] },
+      { kind: 'h', text: 'バックエンド' },
+      { kind: 'list', items: ['Go, Rust, Elixir / Phoenix', 'Python / FastAPI, Node.js', 'C / C++ / C# / .NET'] },
+      { kind: 'h', text: 'データ & インフラ' },
+      { kind: 'list', items: ['PostgreSQL, MongoDB, SQL/PLSQL', 'Docker, AWS, GCP, CI/CD', 'PayloadCMS, Directus, Figma', 'REST · SOAP · WebSocket'] },
+      { kind: 'h', text: 'ai' },
+      { kind: 'list', items: ['Claude API, Claude Code, Ollama', 'プロンプトエンジニアリング、エージェントワークフロー'] },
+      { kind: 'h', text: '言語' },
+      { kind: 'list', items: ['カタルーニャ語 (C2)', 'スペイン語 (C2)', '英語 (B1)'] },
+      { kind: 'h', text: 'リンク' },
+      { kind: 'list', items: [
+        { label: 'github.com/PaskiDev', href: 'https://github.com/PaskiDev' },
+        { label: 'gitlab.com/PaskiDev', href: 'https://gitlab.com/PaskiDev' },
+        { label: 'linkedin.com/in/pasqual-penalver', href: 'https://www.linkedin.com/in/pasqual-penalver/' },
+        { label: 'paski@paski.dev', href: 'mailto:paski@paski.dev' }
+      ] }
+    ]
+  },
+  projects: {
+    empty: 'まだプロジェクトはありません。',
+    items: [
+      {
+        id: 'gitorii',
+        title: 'Gitorii',
+        description: 'Rust で書かれた人間中心の Git クライアント。簡素化されたコマンド、コミット前のシークレットスキャナ、ローカルスナップショット、マルチプラットフォームミラーリング、フルTUI。現在 v0.3.1。',
+        tags: ['rust', 'cli', 'tui', 'git']
+      },
+      {
+        id: 'gate',
+        title: 'Gate',
+        description: 'バージョン管理ワークフロー自動化のための DSL。Makefile や CI/CD YAML を読みやすい構文で置き換え。並列実行とマルチチャネル通知に対応。v0.1.0。',
+        tags: ['rust', 'dsl', 'ci/cd']
+      },
+      {
+        id: 'paskidev',
+        title: 'paskidev.com',
+        description: 'このサイト。話しかけられる3D太陽系。手続き的に生成されるシステム、ガラスのコンソール、すりガラスのサイドドロワー — 一度もリロードしない単一ページに。',
+        tags: ['react', 'three.js', 'r3f', 'vite']
+      }
+    ]
+  },
+  devlog: {
+    empty: 'まだ記録はありません。',
+    entries: [
+      {
+        id: 'building-paskidev',
+        title: 'paskidev.com を作る',
+        excerpt: '宇宙のふりをするランディングページ。ルーティングなし、スクロールなし、ページなし — ただ話しかけられる一枚のキャンバス。',
+        body: [
+          { kind: 'p', text: 'ふつうのポートフォリオは欲しくありませんでした。「ここをクリックしてプロフィール、あそこをクリックしてプロジェクト」という発想は、誰も頼んでいない小さな博物館のように感じます。だから逆をやりました — 一ページ、一つの宇宙、ナビゲーションなし。' },
+          { kind: 'p', text: '到着するのは手続き的に生成された太陽系。単独星、連星、三重星 — ときには中性子星が粒子ジェットを噴き、ときには星雲が背景に漂います。リロードのたびに違う空。それがすべての要点です。サイトそのものがプロジェクトです。' },
+          { kind: 'h', text: 'コンソール' },
+          { kind: 'p', text: '宇宙の下にはガラスブラーのコンソールがあります。キーを押し「system tertiary」「comet」「regenerate」と打てば — 世界が再構成されます。小さな宇宙に話しかけているような感覚。これを作った瞬間、サイトは「ウェブサイト」であることをやめ、自分が本当に使いたい何かになりました。' },
+          { kind: 'h', text: 'ドロワー' },
+          { kind: 'p', text: '私について、プロジェクト、開発ログ — すりガラスのドロワーとして右からスライドして入ってきます。ページを離れず、ルーターも、ルート遷移も、ローディング状態もありません。読んでいる間も宇宙はずっと回り続けています。' },
+          { kind: 'h', text: 'なぜ' },
+          { kind: 'p', text: 'ほとんどの個人サイトは名前だけ差し替えたテンプレートだからです。これは場所です。ここに来てくれたなら、覚えていてほしいのは空とコマンドを打つ感覚 — パララックス写真のヒーローセクションではなく。' }
+        ]
+      },
+      {
+        id: 'gitorii',
+        title: 'Gitorii — 人間中心の Git クライアント',
+        excerpt: '簡素化された動詞、組み込みのシークレットスキャナ、スナップショット、マルチプラットフォームミラーリングを備えた Rust 製 Git クライアント。',
+        body: [
+          { kind: 'p', text: 'Git は素晴らしくて残酷です。データモデルは優雅ですが、ポーセリンは化石博物館です: 30年分の蓄積されたコマンド、その半分はシステムの間違ったレイヤーから命名されています。Gitorii はそのすべての前にまともなフロントエンドを置こうとする試みで、Rust で書かれ、実際に使う動詞に焦点を当てています。' },
+          { kind: 'h', text: '簡素化されたコマンド' },
+          { kind: 'p', text: 'ほとんどのワークフローは少数の意図に集約されます — save、sync、scan、snapshot。Gitorii はそれらをファーストクラスのコマンド (「torii save -am」「torii sync --push」) として公開し、残りは必要なときだけ見えるサブコマンドに押し込みます。CLI は人がやることを中心に設計されており、内部配管の名前を中心にはしていません。' },
+          { kind: 'h', text: 'コミット前シークレットスキャナ' },
+          { kind: 'p', text: 'すべての save の前に staged ファイルのスキャナが走ります。明らかなリーク — API キー、JWT、秘密鍵ブロック — を高速なパターンセットで、誤検知をほとんど出さずに捕まえます。「torii scan」で必要に応じて手動実行もでき、CI のスモークテストとして使っています。' },
+          { kind: 'h', text: 'スナップショット' },
+          { kind: 'p', text: 'ローカルスナップショットはインデックスにもリモートにも触れない作業中の保存です。リベース中の状態をブックマークしたり、破壊的操作の前に印を付けたりするのに便利です。復元は単一コマンドで、コミット履歴を汚しません。' },
+          { kind: 'h', text: 'マルチプラットフォームミラーリング' },
+          { kind: 'p', text: '単一の「torii mirror」で GitHub、GitLab、Codeberg、任意のプライベートリモートに同時にプッシュできます。私はオープンソースを複数プラットフォームで公開するのがデフォルトで、これですべてのリポジトリで同じシェルスクリプトを書かずに済みました。' },
+          { kind: 'h', text: 'tui' },
+          { kind: 'p', text: '対話的なトリアージのための ratatui ベースのフル TUI (「torii tui」) もあります — ステージング、ログ走査、diff の検査、ブランチ操作 — すべてのフラグをタイプするのが意味をなさなくなったときに。' },
+          { kind: 'h', text: '今後の方向' },
+          { kind: 'p', text: '現在 v0.3.1。次のマイルストーンは、より豊かな履歴書き換えツール、エディタ向けの LSP スタイル統合、そしてシークレットスキャナ周りのより良いフックでチームがフォークなしにルールセットを拡張できるようにすることです。' }
+        ]
+      },
+      {
+        id: 'gate',
+        title: 'Gate — VCS ワークフロー自動化のための DSL',
+        excerpt: 'タスク、依存関係、並列実行を中心に組まれた小さく読みやすい言語で Makefile と CI/CD YAML を置き換える。',
+        body: [
+          { kind: 'p', text: '私が触るプロジェクトはどれも結局、Makefile、justfile、いくつかのシェルスクリプト、CI YAML を生やし、すべてが異なる方言でほぼ同じことをしています。Gate は、これらのワークフローをローカルでも CI でも同じ構文で一度だけ記述することだけを仕事にする小さな DSL です。' },
+          { kind: 'h', text: 'スクリプトではなくタスクグラフ' },
+          { kind: 'p', text: 'Gate ファイルはタスクを明示的な入力、出力、依存関係とともに宣言します。ランタイムは DAG を構築して実行 — つまり独立したタスクは自動的に並列で走り、ひとつの失敗が成功するはずだった作業を巻き込みません。Make 風の脆いタイムスタンプの魔法はなし。依存グラフはデータです。' },
+          { kind: 'h', text: 'デフォルトで並列' },
+          { kind: 'p', text: '依存を共有しないタスクは並行に実行されます。スケジューラは設定可能な並列数の上限を尊重し、出力をタスクごとにプレフィックス付き・色付きでストリームするので、並列ビルドでもターミナル上では上から下に読めます。' },
+          { kind: 'h', text: 'マルチチャネル通知' },
+          { kind: 'p', text: '「on success」と「on failure」のフックが Slack、Discord、メール、カスタム webhook を発火できます。長時間のリリースパイプラインを正しいチャネルに表示し続けるのに使っており、もう一つの notify.sh を書く必要はありません。' },
+          { kind: 'h', text: 'なぜ DSL で yaml ではないか' },
+          { kind: 'p', text: 'YAML は嘘をつきます — 条件、ループ、式が必要になるまでは構造化されているように見えます。そして文字列の中にテンプレートを書くことになります。本物の式、型、そしてまともなエラーを返すパーサを持つ DSL は、私の経験ではトータルでコードが少なく、デバッグが劇的に楽です。' },
+          { kind: 'h', text: 'ステータス' },
+          { kind: 'p', text: 'crates.io 上の v0.1.0、名前は「gate-lang」。コアスケジューラは安定。タスクと CI 統合の標準ライブラリはまだ拡大中。Gitorii と自然に組み合わさりますが、どんなリポジトリでも動きます。' }
+        ]
+      }
+    ]
+  }
+}
