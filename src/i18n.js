@@ -4,9 +4,12 @@ import { en } from './i18n/en'
 import { es } from './i18n/es'
 import { ja } from './i18n/ja'
 import { ca } from './i18n/ca'
+import { zh } from './i18n/zh'
+import { ar } from './i18n/ar'
 
 const COOKIE_KEY = 'paskidev_lang'
-const SUPPORTED = ['en', 'es', 'ja', 'ca']
+const SUPPORTED = ['en', 'es', 'ja', 'ca', 'zh', 'ar']
+const RTL_LANGS = ['ar']
 
 const readCookie = (key) => {
   if (typeof document === 'undefined') return null
@@ -40,7 +43,9 @@ i18n
       en: { translation: en },
       es: { translation: es },
       ja: { translation: ja },
-      ca: { translation: ca }
+      ca: { translation: ca },
+      zh: { translation: zh },
+      ar: { translation: ar }
     },
     lng: initialLang,
     fallbackLng: 'en',
@@ -48,8 +53,18 @@ i18n
     returnObjects: true
   })
 
+const applyDir = (lng) => {
+  if (typeof document === 'undefined') return
+  const dir = RTL_LANGS.includes(lng) ? 'rtl' : 'ltr'
+  document.documentElement.setAttribute('dir', dir)
+  document.documentElement.setAttribute('lang', lng)
+}
+
+applyDir(initialLang)
+
 i18n.on('languageChanged', (lng) => {
   if (SUPPORTED.includes(lng)) writeCookie(COOKIE_KEY, lng)
+  applyDir(lng)
 })
 
 export const SUPPORTED_LANGS = SUPPORTED

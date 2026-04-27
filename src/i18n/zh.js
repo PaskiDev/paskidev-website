@@ -1,0 +1,156 @@
+export const zh = {
+  console: {
+    openButton: '打开控制台 (º / `)',
+    title: '控制台',
+    toggleHint: 'º / ` 切换  ·  esc 关闭',
+    placeholder: '输入命令…',
+    welcome: 'paskidev 控制台 — 输入 "help" 查看命令',
+    help: [
+      '命令:',
+      '  help               显示此列表',
+      '  clear              清空日志',
+      '  regenerate | new   生成新随机系统',
+      '  system <type>      single | binary | tertiary | random',
+      '  comet              立即召唤彗星',
+      '  lang <code>        en | es | ja | ca | zh | ar',
+      '  status             当前系统信息'
+    ],
+    apiUnavailable: 'api 不可用',
+    regenerated: '系统已重新生成',
+    systemSet: '系统类型 → {{type}}',
+    systemUnknown: '未知类型: {{type}} (请使用 single|binary|tertiary|random)',
+    cometIncoming: '彗星来袭',
+    statusSystem: '系统: {{type}}',
+    statusPlanets: '行星: {{count}}',
+    unknownCommand: '未知命令: {{name}}。输入 "help"。',
+    langSet: '语言 → {{lang}}',
+    langUnknown: '未知语言: {{code}} (请使用 en|es|ja|ca|zh|ar)'
+  },
+  stack: {
+    builtWith: '技术栈'
+  },
+  cookies: {
+    message: '我们使用一个小 cookie 来记住您的语言偏好。仅此而已,无追踪。',
+    accept: 'ok'
+  },
+  nav: {
+    about: '关于我',
+    devlog: '开发日志',
+    projects: '项目',
+    backToDevlog: '← 返回开发日志',
+    close: '关闭'
+  },
+  about: {
+    body: [
+      { kind: 'h', text: 'Pasqual Peñalver Collado' },
+      { kind: 'p', text: '常驻巴塞罗那的全栈技术主管。约 5 年经验,专注于高性能 Web 应用、分布式后端、区块链系统以及 AI 驱动的开发流程。' },
+      { kind: 'p', text: '我喜欢贴近底层工作 — Rust、Go、Elixir — 并交付有生命力的界面。最近我把时间分给了带领产品工程团队和编写塑造我工作方式的开发者工具。' },
+      { kind: 'h', text: '工作经历' },
+      { kind: 'list', items: [
+        'Toucan.ink — 全栈技术主管 (2022–2026)',
+        'Biorem — 全栈开发者 & 系统管理员 (2024–2025)',
+        'Ingelan — IAM 工程师 (2023)',
+        'Eurona Istar — 全栈开发者 (2022)',
+        'Pukkas — Web 开发者 (2021–2022)'
+      ] },
+      { kind: 'h', text: '前端' },
+      { kind: 'list', items: ['React, Next.js, Astro', 'TypeScript / JavaScript', 'TailwindCSS, Three.js, R3F'] },
+      { kind: 'h', text: '后端' },
+      { kind: 'list', items: ['Go, Rust, Elixir / Phoenix', 'Python / FastAPI, Node.js', 'C / C++ / C# / .NET'] },
+      { kind: 'h', text: '数据 & 基础设施' },
+      { kind: 'list', items: ['PostgreSQL, MongoDB, SQL/PLSQL', 'Docker, AWS, GCP, CI/CD', 'PayloadCMS, Directus, Figma', 'REST · SOAP · WebSocket'] },
+      { kind: 'h', text: 'ai' },
+      { kind: 'list', items: ['Claude API, Claude Code, Ollama', 'Prompt 工程,Agent 工作流'] },
+      { kind: 'h', text: '语言' },
+      { kind: 'list', items: ['加泰罗尼亚语 (C2)', '西班牙语 (C2)', '英语 (B1)'] },
+      { kind: 'h', text: '链接' },
+      { kind: 'list', items: [
+        { label: 'github.com/PaskiDev', href: 'https://github.com/PaskiDev' },
+        { label: 'gitlab.com/PaskiDev', href: 'https://gitlab.com/PaskiDev' },
+        { label: 'linkedin.com/in/pasqual-penalver', href: 'https://www.linkedin.com/in/pasqual-penalver/' },
+        { label: 'paski@paski.dev', href: 'mailto:paski@paski.dev' }
+      ] }
+    ]
+  },
+  projects: {
+    empty: '暂无项目。',
+    items: [
+      {
+        id: 'gitorii',
+        title: 'Gitorii',
+        description: '一款用 Rust 编写的以人为本的 Git 客户端。简化命令、预提交密钥扫描、本地快照、多平台镜像和完整 TUI。当前 v0.3.1。',
+        tags: ['rust', 'cli', 'tui', 'git']
+      },
+      {
+        id: 'gate',
+        title: 'Gate',
+        description: '用于版本控制工作流自动化的 DSL。以可读的语法替代 Makefile 和 CI/CD YAML。支持并行执行和多渠道通知。v0.1.0。',
+        tags: ['rust', 'dsl', 'ci/cd']
+      },
+      {
+        id: 'paskidev',
+        title: 'paskidev.com',
+        description: '本站。一个可以与之对话的 3D 太阳系。程序化生成的星系、玻璃质感控制台、磨砂侧边抽屉 — 全部集中在一个永不重新加载的页面里。',
+        tags: ['react', 'three.js', 'r3f', 'vite']
+      }
+    ]
+  },
+  devlog: {
+    empty: '尚无记录。',
+    entries: [
+      {
+        id: 'building-paskidev',
+        title: '构建 paskidev.com',
+        excerpt: '一个伪装成宇宙的着陆页。无路由、无滚动、无页面 — 只有一个可以与之对话的画布。',
+        body: [
+          { kind: 'p', text: '我从来不想要一个普通的作品集。「点这里看简介,点那里看项目」的设计让我感觉像没人要求的小博物馆。所以我做了相反的事 — 一个页面、一个宇宙、没有导航。' },
+          { kind: 'p', text: '你降落在一个程序化生成的太阳系。单星、双星、三星 — 有时是一颗喷射粒子流的中性子星,有时是飘在背景中的星云。每次刷新都是不同的天空。这就是全部的意义。网站本身就是这个项目。' },
+          { kind: 'h', text: '控制台' },
+          { kind: 'p', text: '宇宙下方有一个玻璃模糊的控制台。按一个键,输入 "system tertiary"、"comet"、"regenerate" — 世界就会重组。感觉像在与一个微型宇宙对话。把它做出来的那一刻,这个网站不再是「一个网站」,而成了我真正想用的东西。' },
+          { kind: 'h', text: '抽屉' },
+          { kind: 'p', text: '关于我、项目、开发日志 — 它们以磨砂玻璃抽屉的形式从右侧滑入,从不离开页面。没有路由,没有路由间过渡,没有加载状态。无论你在读什么,宇宙都在身后继续转动。' },
+          { kind: 'h', text: '为什么这么做' },
+          { kind: 'p', text: '因为大多数个人网站都是改了名字的模板。这个是一个地方。如果你来到这里,我希望你记住的是天空和打字这件事 — 而不是带视差照片的英雄区。' }
+        ]
+      },
+      {
+        id: 'gitorii',
+        title: 'Gitorii — 以人为本的 Git 客户端',
+        excerpt: '一款用 Rust 编写的 Git 客户端,具有简化的动词、内置密钥扫描器、快照和多平台镜像。',
+        body: [
+          { kind: 'p', text: 'Git 既出色又残酷。数据模型很优雅,但其上层界面是一座化石博物馆:三十年累积的命令,一半都按错误的系统层命名。Gitorii 是我尝试在所有这一切前面放一个清醒前端的努力,用 Rust 编写,聚焦在你真正会用到的动词上。' },
+          { kind: 'h', text: '简化命令' },
+          { kind: 'p', text: '大多数工作流可以归结为少数几个意图 — save、sync、scan、snapshot。Gitorii 把它们作为一等公民命令暴露 ("torii save -am"、"torii sync --push"),其余部分则推到只在需要时才会看到的子命令里。CLI 围绕人们的实际行为设计,而不是围绕底层管道恰好怎么命名。' },
+          { kind: 'h', text: '预提交密钥扫描' },
+          { kind: 'p', text: '每次 save 之前会运行一个 staged 文件扫描器。它使用一组快速、误报极低的模式捕获明显的泄露 — API 密钥、JWT、私钥块。也可以通过 "torii scan" 按需运行,我把它当作 CI 的烟雾测试。' },
+          { kind: 'h', text: '快照' },
+          { kind: 'p', text: '本地快照是不会触碰索引或远端的进行中保存。在 rebase 中或破坏性操作前想标记一个状态时很有用。恢复只需一条命令,且不会污染提交历史。' },
+          { kind: 'h', text: '多平台镜像' },
+          { kind: 'p', text: '一条 "torii mirror" 同时推送到 GitHub、GitLab、Codeberg 以及任何私有远端。我默认在多个平台开源,这让我不必在每个仓库里都写同一段 shell 脚本。' },
+          { kind: 'h', text: 'tui' },
+          { kind: 'p', text: '还有一个完整的基于 ratatui 的 TUI ("torii tui") 用于交互式整理 — 暂存、日志浏览、diff 检查、分支操作 — 当一个一个敲 flag 已经没有意义时。' },
+          { kind: 'h', text: '未来方向' },
+          { kind: 'p', text: '当前 v0.3.1。下一里程碑是更丰富的历史重写工具、面向编辑器的 LSP 风格集成,以及围绕密钥扫描器的更好钩子,让团队无需 fork 就能扩展规则集。' }
+        ]
+      },
+      {
+        id: 'gate',
+        title: 'Gate — 用于 VCS 工作流自动化的 DSL',
+        excerpt: '用一种围绕任务、依赖和并行执行构建的小型可读语言替代 Makefile 和 CI/CD YAML。',
+        body: [
+          { kind: 'p', text: '我接触的每个项目最终都会长出一个 Makefile、一个 justfile、几个 shell 脚本和一份 CI YAML,它们都在用不同方言做大致相同的事。Gate 是一个小型 DSL,它的唯一任务就是用同一种语法在本地和 CI 中只描述一次这些工作流。' },
+          { kind: 'h', text: '任务图,而非脚本' },
+          { kind: 'p', text: '一个 Gate 文件用显式的输入、输出和依赖声明任务。运行时会构建一个 DAG 并执行它 — 因此独立任务自动并行运行,而单个失败不会拖垮本应成功的工作。没有 Make 风格脆弱的时间戳魔法;依赖图就是数据。' },
+          { kind: 'h', text: '默认并行' },
+          { kind: 'p', text: '没有共享依赖的任务会并发运行。调度器尊重可配置的并发上限,并按任务流式输出,带前缀和颜色,这样并行构建在你的终端里仍然可以从上到下阅读。' },
+          { kind: 'h', text: '多渠道通知' },
+          { kind: 'p', text: '"on success" 和 "on failure" 钩子可以触发到 Slack、Discord、邮件或自定义 webhook。我用它把长时间运行的发布流水线在正确的频道里持续可见,而不必再写一个 notify.sh。' },
+          { kind: 'h', text: '为什么是 DSL 而不是 yaml' },
+          { kind: 'p', text: 'YAML 在说谎 — 它看起来是结构化的,直到你需要条件、循环或表达式。然后你就会在字符串里写模板。一个具有真正表达式、类型,并且解析器会给出像样错误的 DSL,以我的经验来说,总体代码更少,调试也明显更轻松。' },
+          { kind: 'h', text: '状态' },
+          { kind: 'p', text: '在 crates.io 上以 "gate-lang" 名称发布 v0.1.0。核心调度器已经稳定;任务和 CI 集成的标准库还在扩展中。它与 Gitorii 自然契合,但适用于任何仓库。' }
+        ]
+      }
+    ]
+  }
+}
