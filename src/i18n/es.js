@@ -12,7 +12,7 @@ export const es = {
       '  regenerate | new   nuevo sistema aleatorio',
       '  system <type>      single | binary | tertiary | random',
       '  comet              lanza un cometa ahora',
-      '  lang <code>        en | es | ja | ca',
+      '  lang <code>        en | es | ja | ca | zh | ar',
       '  status             información del sistema actual'
     ],
     apiUnavailable: 'api no disponible',
@@ -24,10 +24,14 @@ export const es = {
     statusPlanets: 'planetas: {{count}}',
     unknownCommand: 'comando desconocido: {{name}}. escribe "help".',
     langSet: 'idioma → {{lang}}',
-    langUnknown: 'idioma desconocido: {{code}} (usa en|es|ja|ca)'
+    langUnknown: 'idioma desconocido: {{code}} (usa en|es|ja|ca|zh|ar)'
   },
   stack: {
     builtWith: 'hecho con'
+  },
+  cookies: {
+    message: 'usamos una pequeña cookie para recordar tu idioma. nada más, sin tracking.',
+    accept: 'ok'
   },
   nav: {
     about: 'sobre mí',
