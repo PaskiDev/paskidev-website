@@ -159,16 +159,17 @@ const Console = ({ api }) => {
         style={{
           position: 'fixed',
           bottom: 12,
-          right: 12,
+          left: 12,
           zIndex: 999999,
           padding: '6px 12px',
           borderRadius: 6,
           fontSize: 12,
           fontFamily: 'monospace',
-          color: '#fff',
-          background: 'rgba(16, 185, 129, 0.85)',
-          border: '1px solid rgba(110, 231, 183, 0.5)',
-          boxShadow: '0 4px 12px rgba(0,0,0,0.4)',
+          color: 'rgba(255,255,255,0.85)',
+          background: 'rgba(255,255,255,0.06)',
+          backdropFilter: 'blur(10px)',
+          WebkitBackdropFilter: 'blur(10px)',
+          border: '1px solid rgba(255,255,255,0.18)',
           cursor: 'pointer',
           userSelect: 'none'
         }}
@@ -191,11 +192,11 @@ const Console = ({ api }) => {
         zIndex: 999999,
         display: 'flex',
         flexDirection: 'column',
-        background: 'rgba(10, 12, 20, 0.55)',
-        backdropFilter: 'blur(14px) saturate(140%)',
-        WebkitBackdropFilter: 'blur(14px) saturate(140%)',
-        borderTop: '2px solid rgba(52, 211, 153, 0.6)',
-        boxShadow: '0 -8px 32px rgba(0,0,0,0.45)',
+        background: 'rgba(10, 12, 20, 0.25)',
+        backdropFilter: 'blur(18px) saturate(150%)',
+        WebkitBackdropFilter: 'blur(18px) saturate(150%)',
+        borderTop: '1px solid rgba(255,255,255,0.18)',
+        boxShadow: '0 -12px 40px rgba(0,0,0,0.5)',
         ...baseText
       }}
     >
@@ -209,7 +210,7 @@ const Console = ({ api }) => {
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <span style={{
             width: 8, height: 8, borderRadius: '50%',
-            background: '#34d399', boxShadow: '0 0 6px #34d399'
+            background: 'rgba(255,255,255,0.5)'
           }} />
           <span style={{ color: 'rgba(255,255,255,0.85)', fontSize: 12, letterSpacing: 1 }}>console</span>
         </div>
@@ -242,7 +243,7 @@ const Console = ({ api }) => {
           borderTop: '1px solid rgba(255,255,255,0.1)'
         }}
       >
-        <span style={{ color: '#34d399', marginRight: 8, userSelect: 'none' }}>{PROMPT}</span>
+        <span style={{ color: 'rgba(255,255,255,0.85)', marginRight: 8, userSelect: 'none' }}>{PROMPT}</span>
         <input
           ref={inputRef}
           value={input}
@@ -259,7 +260,7 @@ const Console = ({ api }) => {
             color: '#fff',
             fontFamily: 'monospace',
             fontSize: 13,
-            caretColor: '#34d399'
+            caretColor: 'rgba(255,255,255,0.85)'
           }}
         />
       </form>

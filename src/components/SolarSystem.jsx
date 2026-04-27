@@ -1286,7 +1286,7 @@ function SolarSystem({ systemType = null, onReady } = {}) {
     const extent = Math.max(maxPlanet, beltOuter, 10) * 1.25
     // viewport unit-width ≈ canvasWidth / zoom; pick zoom so extent*2 fits a 1280-wide canvas
     const zoom = Math.max(8, Math.min(28, 700 / extent))
-    return { position: [20, 15, 20], zoom }
+    return { position: [20, 15, 20], zoom, extent }
   }, [initialSystem])
 
   const baseIntensities = useMemo(
@@ -1420,19 +1420,22 @@ function SolarSystem({ systemType = null, onReady } = {}) {
   // Comet spawning system — uses scene clock, not Date.now
   const spawnComet = useCallback(() => {
     const angle = Math.random() * Math.PI * 2
-    const startRadius = 80
-    const endRadius = 100
+    // Scale spawn radii to the visible system extent so comets always cross the viewport
+    const ext = cameraSettings.extent
+    const startRadius = ext * 1.4
+    const endRadius = ext * 1.6
+    const yJitter = ext * 0.4
 
     const startPosition = [
       Math.cos(angle) * startRadius,
-      (Math.random() - 0.5) * 20,
+      (Math.random() - 0.5) * yJitter,
       Math.sin(angle) * startRadius
     ]
 
     const endAngle = angle + Math.PI + (Math.random() - 0.5) * 0.8
     const endPosition = [
       Math.cos(endAngle) * endRadius,
-      (Math.random() - 0.5) * 20,
+      (Math.random() - 0.5) * yJitter,
       Math.sin(endAngle) * endRadius
     ]
 
@@ -1442,7 +1445,7 @@ function SolarSystem({ systemType = null, onReady } = {}) {
       endPosition,
       duration: 12 + Math.random() * 8
     }])
-  }, [])
+  }, [cameraSettings.extent])
 
   const removeComet = useCallback((cometId) => {
     setComets(current => current.filter(c => c.id !== cometId))

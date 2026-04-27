@@ -7,13 +7,19 @@
 import { useState } from 'react'
 import SolarSystem from '../components/SolarSystem'
 import Console from '../components/Console'
+import Menu from '../components/Menu'
+import Logo from '../components/Logo'
+import Stack from '../components/Stack'
 
 function SolarSystemPage() {
   const [api, setApi] = useState(null)
   return (
     <>
       <SolarSystem onReady={setApi} />
+      <Logo />
       <Console api={api} />
+      <Menu />
+      <Stack />
     </>
   )
 }
