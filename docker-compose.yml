@@ -1,0 +1,10 @@
+services:
+  paskidev-website:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: paskidev-website:latest
+    container_name: paskidev-website
+    restart: unless-stopped
+    ports:
+      - "8080:80"
