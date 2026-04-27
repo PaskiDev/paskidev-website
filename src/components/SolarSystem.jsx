@@ -15,7 +15,7 @@ import * as THREE from 'three'
 // Star system types
 const SYSTEM_TYPES = {
   SINGLE: 'single',
-  BINARY: 'binary', 
+  BINARY: 'binary',
   TERTIARY: 'tertiary'
 }
 
@@ -168,6 +168,7 @@ const Comet = ({ startPosition, endPosition, duration, onComplete }) => {
   )
 }
 
+
 // Eclipse detection — no allocations, dims point lights directly via ref map (no React state)
 const buildEclipseScratch = (starsLength) => ({
   starPos: new THREE.Vector3(),
@@ -302,6 +303,74 @@ const StarField = ({ count = 5000, radius = 200 }) => {
   )
 }
 
+// Nebula — soft Points cloud, slow rotation around barycenter
+const buildNebula = (config) => {
+  const { palette, pointCount, radius, thickness, offset } = config
+  const positions = new Float32Array(pointCount * 3)
+  const colors = new Float32Array(pointCount * 3)
+  const colorObjs = palette.map(c => new THREE.Color(c))
+
+  for (let i = 0; i < pointCount; i++) {
+    // Gaussian-ish disk distribution
+    const r = radius * Math.pow(Math.random(), 0.6)
+    const theta = Math.random() * Math.PI * 2
+    const y = (Math.random() - 0.5) * thickness * (1 - r / radius)
+    positions[i * 3] = offset[0] + Math.cos(theta) * r
+    positions[i * 3 + 1] = offset[1] + y
+    positions[i * 3 + 2] = offset[2] + Math.sin(theta) * r
+
+    // Blend two random palette colors
+    const c1 = colorObjs[Math.floor(Math.random() * colorObjs.length)]
+    const c2 = colorObjs[Math.floor(Math.random() * colorObjs.length)]
+    const t = Math.random()
+    const rr = c1.r * (1 - t) + c2.r * t
+    const gg = c1.g * (1 - t) + c2.g * t
+    const bb = c1.b * (1 - t) + c2.b * t
+    const fade = 0.3 + Math.random() * 0.7
+    colors[i * 3] = rr * fade
+    colors[i * 3 + 1] = gg * fade
+    colors[i * 3 + 2] = bb * fade
+  }
+
+  const geo = new THREE.BufferGeometry()
+  geo.setAttribute('position', new THREE.BufferAttribute(positions, 3))
+  geo.setAttribute('color', new THREE.BufferAttribute(colors, 3))
+  return geo
+}
+
+const Nebula = ({ config }) => {
+  const groupRef = useRef()
+  const geoRef = useRef(null)
+  if (geoRef.current === null) geoRef.current = buildNebula(config)
+
+  useEffect(() => {
+    const geo = geoRef.current
+    return () => geo?.dispose()
+  }, [])
+
+  useFrame((state, delta) => {
+    if (groupRef.current) {
+      groupRef.current.rotation.y += delta * config.rotationSpeed
+    }
+  })
+
+  return (
+    <group ref={groupRef}>
+      <points geometry={geoRef.current}>
+        <pointsMaterial
+          size={0.7}
+          vertexColors
+          transparent
+          opacity={0.55}
+          sizeAttenuation
+          depthWrite={false}
+          blending={THREE.AdditiveBlending}
+        />
+      </points>
+    </group>
+  )
+}
+
 // Calculate safe star sizes to prevent collapse
 function calculateSafeSizes(systemType, separation = 8) {
   const maxTotalSize = separation * 0.3 // Maximum 30% of separation distance
@@ -342,99 +411,60 @@ function generateRandomSolarSystem(systemType = null) {
   
   // Different sun types with their colors and characteristics
   const sunTypes = [
-    { color: '#FFFF00', type: 'Yellow Dwarf', intensity: 12 }, // Our Sun type
-    { color: '#FFD700', type: 'Golden Star', intensity: 14 }, // Bright golden
-    { color: '#FFA500', type: 'Orange Giant', intensity: 16 }, // Orange star
-    { color: '#FF4500', type: 'Red Giant', intensity: 10 }, // Red giant
-    { color: '#FF6347', type: 'Red Dwarf', intensity: 8 }, // Small red star
-    { color: '#87CEEB', type: 'Blue Giant', intensity: 20 }, // Hot blue star
-    { color: '#FFFFFF', type: 'White Dwarf', intensity: 18 }, // White hot star
-    { color: '#FFE4B5', type: 'Cream Star', intensity: 12 }, // Warm cream colored
-    { color: '#FF69B4', type: 'Pink Giant', intensity: 15 }, // Exotic pink star
-    { color: '#9370DB', type: 'Purple Star', intensity: 13 }  // Mystical purple star
+    { color: '#FFFF00', type: 'Yellow Dwarf', intensity: 12 },
+    { color: '#FFD700', type: 'Golden Star', intensity: 14 },
+    { color: '#FFA500', type: 'Orange Giant', intensity: 16 },
+    { color: '#FF4500', type: 'Red Giant', intensity: 10 },
+    { color: '#FF6347', type: 'Red Dwarf', intensity: 8 },
+    { color: '#87CEEB', type: 'Blue Giant', intensity: 20 },
+    { color: '#FFFFFF', type: 'White Dwarf', intensity: 18 },
+    { color: '#FFE4B5', type: 'Cream Star', intensity: 12 },
+    { color: '#FF69B4', type: 'Pink Giant', intensity: 15 },
+    { color: '#9370DB', type: 'Purple Star', intensity: 13 },
+    { color: '#E0FFFF', type: 'Neutron Star', intensity: 22, neutron: true, sizeScale: 0.45, rotationMul: 20 }
   ]
   
   // Generate star system configuration
   let stars = []
-  const starSeparation = 8 // Distance between binary/tertiary stars
+  const starSeparation = 8
   const starSizes = calculateSafeSizes(systemType, starSeparation)
-  
+
+  const buildStar = (baseSize, position, orbitalRadius, orbitalSpeed, id) => {
+    const t = sunTypes[Math.floor(Math.random() * sunTypes.length)]
+    const size = t.sizeScale ? baseSize * t.sizeScale : baseSize
+    return { ...t, size, position, orbitalRadius, orbitalSpeed, id }
+  }
+
   switch (systemType) {
     case SYSTEM_TYPES.BINARY:
       stars = [
-        {
-          ...sunTypes[Math.floor(Math.random() * sunTypes.length)],
-          size: starSizes[0],
-          position: [-starSeparation/2, 0, 0],
-          orbitalRadius: starSeparation/2,
-          orbitalSpeed: 0.15,
-          id: 'star_primary'
-        },
-        {
-          ...sunTypes[Math.floor(Math.random() * sunTypes.length)],
-          size: starSizes[1],
-          position: [starSeparation/2, 0, 0],
-          orbitalRadius: starSeparation/2,
-          orbitalSpeed: 0.15,
-          id: 'star_secondary'
-        }
+        buildStar(starSizes[0], [-starSeparation/2, 0, 0], starSeparation/2, 0.15, 'star_primary'),
+        buildStar(starSizes[1], [starSeparation/2, 0, 0], starSeparation/2, 0.15, 'star_secondary')
       ]
       break
-      
+
     case SYSTEM_TYPES.TERTIARY: {
       const binaryDistance = 4
       const tertiaryDistance = 12
       stars = [
-        {
-          ...sunTypes[Math.floor(Math.random() * sunTypes.length)],
-          size: starSizes[0],
-          position: [-binaryDistance/2, 0, 0],
-          orbitalRadius: binaryDistance/2,
-          orbitalSpeed: 0.2,
-          id: 'star_primary'
-        },
-        {
-          ...sunTypes[Math.floor(Math.random() * sunTypes.length)],
-          size: starSizes[1],
-          position: [binaryDistance/2, 0, 0],
-          orbitalRadius: binaryDistance/2,
-          orbitalSpeed: 0.2,
-          id: 'star_secondary'
-        },
-        {
-          ...sunTypes[Math.floor(Math.random() * sunTypes.length)],
-          size: starSizes[2],
-          position: [0, 0, tertiaryDistance],
-          orbitalRadius: tertiaryDistance,
-          orbitalSpeed: 0.15,
-          id: 'star_tertiary'
-        }
+        buildStar(starSizes[0], [-binaryDistance/2, 0, 0], binaryDistance/2, 0.2, 'star_primary'),
+        buildStar(starSizes[1], [binaryDistance/2, 0, 0], binaryDistance/2, 0.2, 'star_secondary'),
+        buildStar(starSizes[2], [0, 0, tertiaryDistance], tertiaryDistance, 0.15, 'star_tertiary')
       ]
       break
     }
-    default: // SINGLE
-      stars = [{
-        ...sunTypes[Math.floor(Math.random() * sunTypes.length)],
-        size: starSizes[0],
-        position: [0, 0, 0],
-        orbitalRadius: 0,
-        orbitalSpeed: 0,
-        id: 'star_primary'
-      }]
+    default:
+      stars = [buildStar(starSizes[0], [0, 0, 0], 0, 0, 'star_primary')]
   }
-  
+
   // Calculate system center and minimum planet distance based on star configuration
-  let systemRadius = systemType === SYSTEM_TYPES.SINGLE ? 0 : 
+  let systemRadius = systemType === SYSTEM_TYPES.SINGLE ? 0 :
                     systemType === SYSTEM_TYPES.BINARY ? starSeparation :
-                    Math.max(starSeparation, 12) // For tertiary
-  
-  // Ensure planets start at safe distances: 
-  // - Single: Traditional 4-6 units from star
-  // - Binary: Beyond both stars' influence zones
-  // - Tertiary: Beyond the entire hierarchical system
-  const minSafeDistance = systemType === SYSTEM_TYPES.SINGLE ? 4 : 
+                    Math.max(starSeparation, 12)
+
+  const minSafeDistance = systemType === SYSTEM_TYPES.SINGLE ? 4 :
                          systemType === SYSTEM_TYPES.BINARY ? starSeparation * 1.5 :
-                         16 // For tertiary, stay well clear of the entire system
+                         16
   
   let currentRadius = Math.max(minSafeDistance, systemRadius + 3) + Math.random() * 2
   const planetOrbits = [] // Store planet orbital data for collision detection
@@ -539,9 +569,34 @@ function generateRandomSolarSystem(systemType = null) {
     }
   }
   
+  // Random nebula (~30% chance)
+  let nebula = null
+  if (Math.random() < 0.3) {
+    const palettes = [
+      ['#ff8fbc', '#a37dff', '#5acdff'], // pink/violet/cyan
+      ['#7fffd4', '#3fa9f5', '#9d50ff'], // teal/blue/purple
+      ['#ffb86b', '#ff5e7e', '#ffd166'], // orange/coral/yellow
+      ['#7fff8f', '#3fffc8', '#a3ffd4']  // greens
+    ]
+    const palette = palettes[Math.floor(Math.random() * palettes.length)]
+    nebula = {
+      palette,
+      pointCount: 600,
+      radius: 30 + Math.random() * 25,
+      thickness: 6 + Math.random() * 6,
+      offset: [
+        (Math.random() - 0.5) * 20,
+        (Math.random() - 0.5) * 6,
+        (Math.random() - 0.5) * 20
+      ],
+      rotationSpeed: 0.01 + Math.random() * 0.015
+    }
+  }
+
   return {
     planets,
     asteroidBelt,
+    nebula,
     stars,
     systemType,
     systemRadius
@@ -649,10 +704,127 @@ function PlanetMoon({
   )
 }
 
+// Neutron-star polar particle jets — two ring-buffer Points streams, additive blending
+const NEUTRON_PARTICLES_PER_JET = 80
+const NEUTRON_PARTICLE_LIFE = 1.4
+const NEUTRON_SPAWN_INTERVAL = 0.025
+
+const buildNeutronJet = () => {
+  const positions = new Float32Array(NEUTRON_PARTICLES_PER_JET * 3)
+  const colors = new Float32Array(NEUTRON_PARTICLES_PER_JET * 3)
+  const geo = new THREE.BufferGeometry()
+  geo.setAttribute('position', new THREE.BufferAttribute(positions, 3))
+  geo.setAttribute('color', new THREE.BufferAttribute(colors, 3))
+  geo.setDrawRange(0, 0)
+  return {
+    geometry: geo,
+    positions,
+    colors,
+    velocities: new Float32Array(NEUTRON_PARTICLES_PER_JET * 3),
+    birthTimes: new Float32Array(NEUTRON_PARTICLES_PER_JET),
+    alive: new Uint8Array(NEUTRON_PARTICLES_PER_JET),
+    nextSlot: 0
+  }
+}
+
+const NeutronJets = ({ size }) => {
+  const jetUp = useRef(null)
+  const jetDown = useRef(null)
+  if (jetUp.current === null) jetUp.current = buildNeutronJet()
+  if (jetDown.current === null) jetDown.current = buildNeutronJet()
+  const lastSpawn = useRef(0)
+
+  useEffect(() => () => {
+    jetUp.current?.geometry.dispose()
+    jetDown.current?.geometry.dispose()
+  }, [])
+
+  useFrame((state, delta) => {
+    const now = state.clock.getElapsedTime()
+    const baseSpeed = 6 + size * 4
+
+    const updateJet = (jet) => {
+      let aliveMax = 0
+      for (let i = 0; i < NEUTRON_PARTICLES_PER_JET; i++) {
+        if (!jet.alive[i]) continue
+        const age = now - jet.birthTimes[i]
+        const i3 = i * 3
+        if (age >= NEUTRON_PARTICLE_LIFE) {
+          jet.alive[i] = 0
+          jet.colors[i3] = 0; jet.colors[i3 + 1] = 0; jet.colors[i3 + 2] = 0
+          continue
+        }
+        jet.positions[i3] += jet.velocities[i3] * delta
+        jet.positions[i3 + 1] += jet.velocities[i3 + 1] * delta
+        jet.positions[i3 + 2] += jet.velocities[i3 + 2] * delta
+        // hot core (white) → cyan as it ages
+        const t = age / NEUTRON_PARTICLE_LIFE
+        const fade = 1 - t
+        jet.colors[i3] = (0.5 + (1 - t) * 0.5) * fade       // r: white → 0.5
+        jet.colors[i3 + 1] = (0.85 + (1 - t) * 0.15) * fade // g: white → 0.85
+        jet.colors[i3 + 2] = fade                            // b: stays bright
+        if (i + 1 > aliveMax) aliveMax = i + 1
+      }
+      jet.geometry.attributes.position.needsUpdate = true
+      jet.geometry.attributes.color.needsUpdate = true
+      jet.geometry.setDrawRange(0, aliveMax)
+    }
+
+    updateJet(jetUp.current)
+    updateJet(jetDown.current)
+
+    if (now - lastSpawn.current > NEUTRON_SPAWN_INTERVAL) {
+      const spawn = (jet, dirY) => {
+        const slot = jet.nextSlot
+        const i3 = slot * 3
+        const jitter = size * 0.18
+        jet.positions[i3] = (Math.random() - 0.5) * jitter
+        jet.positions[i3 + 1] = dirY * size * 0.95
+        jet.positions[i3 + 2] = (Math.random() - 0.5) * jitter
+        jet.velocities[i3] = (Math.random() - 0.5) * 0.6
+        jet.velocities[i3 + 1] = dirY * (baseSpeed + Math.random() * 1.5)
+        jet.velocities[i3 + 2] = (Math.random() - 0.5) * 0.6
+        jet.birthTimes[slot] = now
+        jet.alive[slot] = 1
+        jet.nextSlot = (slot + 1) % NEUTRON_PARTICLES_PER_JET
+      }
+      spawn(jetUp.current, 1)
+      spawn(jetDown.current, -1)
+      lastSpawn.current = now
+    }
+  })
+
+  return (
+    <>
+      <points geometry={jetUp.current.geometry}>
+        <pointsMaterial
+          size={size * 0.55}
+          vertexColors
+          transparent
+          sizeAttenuation
+          depthWrite={false}
+          blending={THREE.AdditiveBlending}
+        />
+      </points>
+      <points geometry={jetDown.current.geometry}>
+        <pointsMaterial
+          size={size * 0.55}
+          vertexColors
+          transparent
+          sizeAttenuation
+          depthWrite={false}
+          blending={THREE.AdditiveBlending}
+        />
+      </points>
+    </>
+  )
+}
+
 // Individual celestial body component
 const CelestialBody = forwardRef(({ position, size, color, isSun = false, sunType = null }, ref) => {
   const internalRef = useRef()
   const meshRef = ref || internalRef
+  const spinRef = useRef()
   const sunGeometry = useRef()
   const vertexOffsets = useRef(null)
   const baseColorRef = useRef(null)
@@ -684,9 +856,12 @@ const CelestialBody = forwardRef(({ position, size, color, isSun = false, sunTyp
   }, [isSun, sunType])
 
   useFrame((state, delta) => {
-    if (meshRef.current) {
-      meshRef.current.rotation.x += delta * 0.5
-      meshRef.current.rotation.y += delta * 0.5
+    // For neutron stars rotate the inner mesh (spinRef) so jets stay axis-aligned
+    const target = sunType?.neutron ? spinRef.current : meshRef.current
+    if (target) {
+      const rotMul = sunType?.rotationMul ?? 1
+      target.rotation.x += delta * 0.5 * rotMul
+      target.rotation.y += delta * 0.5 * rotMul
     }
   })
 
@@ -751,13 +926,22 @@ const CelestialBody = forwardRef(({ position, size, color, isSun = false, sunTyp
   })
 
   if (isSun && sunType) {
+    if (sunType.neutron) {
+      // Group ref forwarded to OrbitalStar; inner mesh spins; jets stream from poles as particles
+      return (
+        <group ref={meshRef} position={position}>
+          <mesh ref={spinRef} castShadow={false}>
+            <icosahedronGeometry ref={initSunGeometry} args={[size, 0]} />
+            <meshBasicMaterial vertexColors={true} flatShading={true} />
+          </mesh>
+          <NeutronJets size={size} />
+        </group>
+      )
+    }
     return (
       <mesh ref={meshRef} position={position} castShadow={false}>
         <icosahedronGeometry ref={initSunGeometry} args={[size, 0]} />
-        <meshBasicMaterial
-          vertexColors={true}
-          flatShading={true}
-        />
+        <meshBasicMaterial vertexColors={true} flatShading={true} />
       </mesh>
     )
   }
@@ -980,14 +1164,14 @@ function CollisionEffect({ position, onComplete }) {
 }
 
 // Orbiting planet component with collision detection and multi-star support
-function OrbitingPlanet({ 
-  radiusX, 
-  radiusY, 
-  speed, 
-  size, 
-  color, 
-  rings = null, 
-  moons = [], 
+function OrbitingPlanet({
+  radiusX,
+  radiusY,
+  speed,
+  size,
+  color,
+  rings = null,
+  moons = [],
   id,
   colliding = false,
   onCollision,
@@ -1000,25 +1184,22 @@ function OrbitingPlanet({
   const angleRef = useRef(null)
   if (angleRef.current === null) angleRef.current = Math.random() * Math.PI * 2
   const [isColliding, setIsColliding] = useState(colliding)
-  
+
   useFrame((state, delta) => {
-    if (isColliding) return // Don't move if colliding
-    
+    if (isColliding) return
+
     angleRef.current += delta * speed
     if (planetRef.current) {
       let x, z
-      
       if (systemType === 'single') {
-        // Traditional single-star orbit with focus offset
         const focusOffset = Math.sqrt(Math.abs(radiusX * radiusX - radiusY * radiusY))
         x = radiusX * Math.cos(angleRef.current) - focusOffset
         z = radiusY * Math.sin(angleRef.current)
       } else {
-        // Multi-star system: orbit around barycenter
         x = barycenter[0] + radiusX * Math.cos(angleRef.current)
         z = barycenter[2] + radiusY * Math.sin(angleRef.current)
       }
-      
+
       planetRef.current.position.set(x, barycenter[1], z)
       
       // Check for collisions with other planets
@@ -1125,7 +1306,7 @@ function SolarSystem({ systemType = null, onReady } = {}) {
 
   const [collisionEffects, setCollisionEffects] = useState([])
 
-  // Update planets when system regenerates; clear pending merge timeouts
+  // Update planets when system regenerates; clear pending merge timeouts and blackhole
   useEffect(() => {
     const timeouts = collisionTimeouts.current
     timeouts.forEach(t => clearTimeout(t))
@@ -1324,7 +1505,12 @@ function SolarSystem({ systemType = null, onReady } = {}) {
         
         {/* Subtle decorative background stars */}
         <StarField count={3000} radius={300} />
-        
+
+        {/* Nebula (random ~30% chance) */}
+        {initialSystem.nebula && (
+          <Nebula key={`nebula_${regenerateKey}`} config={initialSystem.nebula} />
+        )}
+
         {/* Periodic comet system check */}
         <CometSpawner onCheck={checkCometSpawning} />
         
@@ -1338,7 +1524,7 @@ function SolarSystem({ systemType = null, onReady } = {}) {
             onComplete={() => removeComet(comet.id)}
           />
         ))}
-        
+
         {/* Eclipse detection — dims lights via ref */}
         <EclipseDetector
           stars={initialSystem.stars}
