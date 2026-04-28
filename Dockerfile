@@ -1,30 +1,17 @@
-# syntax=docker/dockerfile:1.7
-
-# ──────────────────────────────────────────────────────────
-# Build stage — Node + npm (bun was unstable in this container env)
-# ──────────────────────────────────────────────────────────
-FROM node:22-alpine AS builder
-
-WORKDIR /app
-
-COPY package.json package-lock.json ./
-RUN npm ci --no-audit --no-fund
-
+# syntax=docker/dockerfile:1
+FROM oven/bun:1-alpine AS builder
+WORKDIR /src
+COPY package.json bun.lock bunfig.toml ./
+RUN bun install --frozen-lockfile
 COPY . .
-RUN npm run build
+RUN bun run build
 
-# ──────────────────────────────────────────────────────────
-# Runtime stage — Nginx serving the static dist/
-# ──────────────────────────────────────────────────────────
-FROM nginx:1.27-alpine AS runtime
-
-# Replace default config with the SPA-aware one
-RUN rm /etc/nginx/conf.d/default.conf
-COPY nginx.conf /etc/nginx/conf.d/default.conf
-
-# Copy built artifacts
-COPY --from=builder /app/dist /usr/share/nginx/html
-
-EXPOSE 80
-
-# Default nginx CMD already runs in foreground
+FROM oven/bun:1-alpine AS runner
+WORKDIR /app
+ENV NODE_ENV=production
+ENV HOST=0.0.0.0
+ENV PORT=3001
+COPY --from=builder /src/dist ./dist
+COPY --from=builder /src/server.js ./server.js
+EXPOSE 3001
+CMD ["bun", "run", "server.js"]
