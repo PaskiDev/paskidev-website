@@ -34,8 +34,9 @@ const Visitors = () => {
     <div
       style={{
         position: 'fixed',
-        bottom: isMobile ? 12 : 56,
-        right: 12,
+        bottom: isMobile ? 56 : 56,
+        left: isMobile ? 12 : undefined,
+        right: isMobile ? undefined : 12,
         zIndex: 999985,
         height: 32,
         display: 'inline-flex',

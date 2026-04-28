@@ -220,7 +220,8 @@ const Console = ({ api }) => {
         alignItems: 'center',
         justifyContent: 'space-between',
         padding: '8px 16px',
-        borderBottom: '1px solid rgba(255,255,255,0.1)'
+        borderBottom: '1px solid rgba(255,255,255,0.1)',
+        gap: 8
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <span style={{
@@ -229,8 +230,26 @@ const Console = ({ api }) => {
           }} />
           <span style={{ color: 'rgba(255,255,255,0.85)', fontSize: 12, letterSpacing: 1 }}>{t('console.title')}</span>
         </div>
-        <div style={{ fontSize: 10, color: 'rgba(255,255,255,0.45)' }}>
-          {t('console.toggleHint')}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div style={{ fontSize: 10, color: 'rgba(255,255,255,0.45)' }}>
+            {t('console.toggleHint')}
+          </div>
+          <button
+            onClick={() => setOpen(false)}
+            aria-label="close"
+            style={{
+              background: 'transparent',
+              border: 'none',
+              color: 'rgba(255,255,255,0.6)',
+              fontSize: 20,
+              lineHeight: 1,
+              cursor: 'pointer',
+              padding: '0 4px',
+              fontFamily: 'inherit'
+            }}
+          >
+            ×
+          </button>
         </div>
       </div>
 
