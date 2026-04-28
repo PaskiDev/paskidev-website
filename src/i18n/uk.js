@@ -29,6 +29,11 @@ export const uk = {
   stack: {
     builtWith: 'зроблено з'
   },
+  visitors: {
+    label: 'відвідувачі',
+    total: 'всього',
+    today: 'сьогодні'
+  },
   cookies: {
     message: 'ми використовуємо невелику cookie, щоб запам\'ятати ваш вибір мови. нічого більше, без трекінгу.',
     accept: 'ok'

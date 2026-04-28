@@ -29,6 +29,11 @@ export const ca = {
   stack: {
     builtWith: 'fet amb'
   },
+  visitors: {
+    label: 'visites',
+    total: 'total',
+    today: 'avui'
+  },
   cookies: {
     message: 'fem servir una petita cookie per recordar el teu idioma. res més, sense tracking.',
     accept: 'ok'

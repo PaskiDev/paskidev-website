@@ -24,13 +24,18 @@ WORKDIR /app
 
 ENV NODE_ENV=production \
     HOST=0.0.0.0 \
-    PORT=3001
+    PORT=3001 \
+    DATA_DIR=/app/data
 
 # Drop privileges
 RUN addgroup -S app && adduser -S -G app app
 
 COPY --from=builder --chown=app:app /src/dist ./dist
 COPY --from=builder --chown=app:app /src/server.js ./server.js
+
+# Pre-create writable data dir for sqlite persistence (mounted as volume in compose)
+RUN mkdir -p /app/data && chown -R app:app /app/data
+VOLUME ["/app/data"]
 
 USER app
 

@@ -29,6 +29,11 @@ export const es = {
   stack: {
     builtWith: 'hecho con'
   },
+  visitors: {
+    label: 'visitas',
+    total: 'total',
+    today: 'hoy'
+  },
   cookies: {
     message: 'usamos una pequeña cookie para recordar tu idioma. nada más, sin tracking.',
     accept: 'ok'

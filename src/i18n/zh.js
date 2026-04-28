@@ -29,6 +29,11 @@ export const zh = {
   stack: {
     builtWith: '技术栈'
   },
+  visitors: {
+    label: '访客',
+    total: '总计',
+    today: '今日'
+  },
   cookies: {
     message: '我们使用一个小 cookie 来记住您的语言偏好。仅此而已,无追踪。',
     accept: 'ok'

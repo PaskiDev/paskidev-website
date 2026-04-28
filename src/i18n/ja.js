@@ -29,6 +29,11 @@ export const ja = {
   stack: {
     builtWith: '使用技術'
   },
+  visitors: {
+    label: '訪問者',
+    total: '合計',
+    today: '本日'
+  },
   cookies: {
     message: '言語設定を覚えておくために小さなクッキーを使用しています。それだけで、トラッキングはしません。',
     accept: 'ok'

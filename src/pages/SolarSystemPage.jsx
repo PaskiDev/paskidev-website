@@ -13,6 +13,7 @@ import Stack from '../components/Stack'
 import LangSwitcher from '../components/LangSwitcher'
 import Copyright from '../components/Copyright'
 import CookieNotice from '../components/CookieNotice'
+import Visitors from '../components/Visitors'
 
 function SolarSystemPage() {
   const [api, setApi] = useState(null)
@@ -23,6 +24,7 @@ function SolarSystemPage() {
       <LangSwitcher />
       <Console api={api} />
       <Menu />
+      <Visitors />
       <Stack />
       <Copyright />
       <CookieNotice />

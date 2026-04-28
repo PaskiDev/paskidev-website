@@ -29,6 +29,11 @@ export const ar = {
   stack: {
     builtWith: 'بُني بـ'
   },
+  visitors: {
+    label: 'الزوار',
+    total: 'الإجمالي',
+    today: 'اليوم'
+  },
   cookies: {
     message: 'نستخدم ملف تعريف ارتباط صغيراً لتذكّر تفضيل لغتك. لا شيء آخر، ولا تتبّع.',
     accept: 'حسناً'
