@@ -98,12 +98,40 @@ export const ca = {
         title: 'paskidev.com',
         description: 'Aquesta web. Un sistema solar 3D amb el qual pots parlar. Sistemes procedurals, una consola de vidre i drawers laterals esmerilats — tot en una pàgina que mai recarrega.',
         tags: ['react', 'three.js', 'r3f', 'vite']
+      },
+      {
+        id: 'cv-generator',
+        title: 'CV Generator',
+        description: 'Editor de CVs amb preview en viu, gestió multi-CV, paletes neumòrfiques, layout dinàmic narrow/wide/full, drag-and-drop i exportació PDF amb Chromium headless. Frontend React + Vite, backend FastAPI + SQLite.',
+        tags: ['react', 'fastapi', 'sqlite', 'pdf']
       }
     ]
   },
   devlog: {
     empty: 'encara no hi ha entrades.',
     entries: [
+      {
+        id: 'cv-generator',
+        title: 'CV Generator — preview en viu, neumòrfic, multi-CV',
+        excerpt: 'Un editor de CVs en React + FastAPI amb drag-and-drop, paletes neumòrfiques, layout dinàmic narrow/wide/full, plantilles multi-CV i exportació PDF amb Chromium headless.',
+        body: [
+          { kind: 'p', text: 'Necessitava un CV que pogués iterar com itero codi: preview en viu, versionat, layout com a dades. Els generadors existents t\'engabien en una plantilla, amaguen l\'estructura darrere de drop-zones, o no et deixen mantenir diversos CVs en paral·lel. Així que vaig escriure el meu.' },
+          { kind: 'h', text: 'stack' },
+          { kind: 'p', text: 'React + Vite per a l\'editor (dnd-kit per al drag-and-drop). FastAPI + SQLAlchemy + SQLite al backend. Pyppeteer manejant Chromium headless per al PDF. El frontend parla amb el backend a través d\'un proxy /api a vite.config.' },
+          { kind: 'h', text: 'multi-cv' },
+          { kind: 'p', text: 'Cada CV és una fila a SQLite amb les seves seccions (personal, contacte, idiomes, aptituds, experiències amb bullets, formació, certificats, projectes) en taules separades amb FK, i tres columnes JSON: layout, palette, typography. El selector dalt permet crear, duplicar, desar i eliminar; l\'auto-save salta dos segons després de l\'últim canvi.' },
+          { kind: 'h', text: 'layout dinàmic' },
+          { kind: 'p', text: 'Cada secció declara la seva amplada — narrow (230px), wide (1fr) o full — i el renderer aparella seccions adjacents automàticament: narrow + wide forma un grid de 2 columnes; dos wides van en files separades; full ocupa tota l\'amplada. Flags per secció ("alone", "align", "shadow") donen escapes sense trencar l\'auto-pairing.' },
+          { kind: 'h', text: 'paleta neumòrfica' },
+          { kind: 'p', text: 'L\'editor de paleta exposa sis colors (fons, tres nivells de text, accent, dates) i deriva les ombres inset/outset des de la lluminositat del fons. Resultat: un look suau i lleugerament tàctil que encara imprimeix net en PDF.' },
+          { kind: 'h', text: 'export pdf' },
+          { kind: 'p', text: 'El frontend té una ruta /print que llegeix el CV actual des de window.__CV_PRINT__. El backend obre aquesta ruta en Chromium headless, espera al paint i retorna un PDF A4 binari. Mateix DOM que veu l\'usuari, sense motor de plantilles a part.' },
+          { kind: 'h', text: 'undo/redo + json io' },
+          { kind: 'p', text: 'Ctrl+Z / Ctrl+Shift+Z recorren un historial en memòria de 50 passos que es reseteja en canviar de CV. L\'import/export JSON és un dump net (sense ids de DB), així pots editar un CV a qualsevol editor de text i carregar-lo de tornada.' },
+          { kind: 'h', text: 'cap on va' },
+          { kind: 'p', text: 'Següent: marketplace de plantilles real, format de dates localitzat, bullets assistits per Claude API, i export a LaTeX per als que insisteixen.' }
+        ]
+      },
       {
         id: 'building-paskidev',
         title: 'Construint paskidev.com',

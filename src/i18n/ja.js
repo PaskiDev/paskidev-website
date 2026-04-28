@@ -98,12 +98,40 @@ export const ja = {
         title: 'paskidev.com',
         description: 'このサイト。話しかけられる3D太陽系。手続き的に生成されるシステム、ガラスのコンソール、すりガラスのサイドドロワー — 一度もリロードしない単一ページに。',
         tags: ['react', 'three.js', 'r3f', 'vite']
+      },
+      {
+        id: 'cv-generator',
+        title: 'CV Generator',
+        description: 'ライブプレビュー、マルチCV管理、ニューモーフィックパレット、動的な narrow/wide/full レイアウト、ドラッグ&ドロップ、Chromium ヘッドレス PDF 出力を備えた CV エディタ。フロント React + Vite、バック FastAPI + SQLite。',
+        tags: ['react', 'fastapi', 'sqlite', 'pdf']
       }
     ]
   },
   devlog: {
     empty: 'まだ記録はありません。',
     entries: [
+      {
+        id: 'cv-generator',
+        title: 'CV Generator — ライブプレビュー、ニューモーフィック、マルチCV',
+        excerpt: 'React + FastAPI で書いた CV エディタ。ドラッグ&ドロップ、ニューモーフィックパレット、動的な narrow/wide/full レイアウト、マルチCVテンプレート、Chromium ヘッドレス PDF 出力。',
+        body: [
+          { kind: 'p', text: 'コードと同じように反復できる CV が欲しかった: ライブプレビュー、バージョン管理、データとしてのレイアウト。既存のジェネレータはテンプレートに閉じ込めるか、構造をドロップゾーンの裏に隠すか、複数の CV を並行して持たせてくれない。だから自分で書いた。' },
+          { kind: 'h', text: 'スタック' },
+          { kind: 'p', text: 'エディタは React + Vite (dnd-kit でドラッグ&ドロップ)。バックエンドは FastAPI + SQLAlchemy + SQLite。Pyppeteer がヘッドレス Chromium を駆動して PDF を生成。フロントは vite.config の薄い /api プロキシ経由でバックと話す。' },
+          { kind: 'h', text: 'マルチCV' },
+          { kind: 'p', text: '各 CV は SQLite の 1 行で、セクション (個人、連絡先、言語、ソフト/テクニカルスキル、経験+ブレット、教育、認定、プロジェクト) は外部キーで結ばれた別テーブル、加えて 3 つの JSON カラム: layout、palette、typography。上部のセレクタで作成・複製・保存・削除ができ、最後の変更から 2 秒で自動保存。' },
+          { kind: 'h', text: '動的レイアウト' },
+          { kind: 'p', text: '各セクションは幅を宣言する — narrow (230px)、wide (1fr)、full — レンダラーは隣接セクションを自動でペアにする: narrow + wide で 2 カラムグリッド、wide が 2 つなら別々の行、full は全幅。セクション単位のフラグ ("alone"、"align"、"shadow") が自動ペアリングを壊さずにエスケープを与える。' },
+          { kind: 'h', text: 'ニューモーフィックパレット' },
+          { kind: 'p', text: 'パレットエディタは 6 色 (背景、テキスト 3 段階、アクセント、日付) を露出し、背景の明度から inset/outset シャドウを導出する。結果はやわらかく少し触感のあるルックで、PDF にもきれいに印刷される。' },
+          { kind: 'h', text: 'PDF 出力' },
+          { kind: 'p', text: 'フロントには /print ルートがあり、現在の CV を window.__CV_PRINT__ から読む。バックがヘッドレス Chromium でそのルートを開き、ペイントを待って A4 PDF をバイナリで返す。ユーザーが見ているのと同じ DOM、別テンプレートエンジンなし。' },
+          { kind: 'h', text: 'undo/redo + json io' },
+          { kind: 'p', text: 'Ctrl+Z / Ctrl+Shift+Z は CV を切り替えるとリセットされる 50 ステップのインメモリ履歴を辿る。JSON のインポート/エクスポートはクリーンダンプ (DB id なし)、なので任意のテキストエディタで CV を編集して読み戻せる。' },
+          { kind: 'h', text: 'これからの方向' },
+          { kind: 'p', text: '次: 本格的なテンプレートマーケットプレース、ロケール対応の日付フォーマット、Claude API による AI 補助のブレット、そして LaTeX へのエクスポート。' }
+        ]
+      },
       {
         id: 'building-paskidev',
         title: 'paskidev.com を作る',

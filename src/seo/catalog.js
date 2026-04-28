@@ -19,6 +19,13 @@ const SITE = {
 
 const DEVLOG = [
   {
+    id: 'cv-generator',
+    date: '2026-04-29',
+    title: 'CV Generator — live-preview, neumorphic, multi-CV',
+    description:
+      'A React + FastAPI CV editor with drag-and-drop, neumorphic palettes, dynamic narrow/wide/full layout, multi-CV templates and Chromium-headless PDF export.'
+  },
+  {
     id: 'building-paskidev',
     date: '2026-04-27',
     title: 'Building paskidev.com',
@@ -59,6 +66,12 @@ const PROJECTS = [
     title: 'paskidev.com',
     description:
       'This site. A 3D solar system you can talk to. Procedural systems, a glass console, and frosted side drawers — all in one page that never reloads.'
+  },
+  {
+    id: 'cv-generator',
+    title: 'CV Generator',
+    description:
+      'Live-preview CV editor with multi-CV management, neumorphic palettes, dynamic narrow/wide/full section layout, drag-and-drop reordering and Chromium-headless PDF export. React + Vite frontend, FastAPI + SQLite backend.'
   }
 ]
 

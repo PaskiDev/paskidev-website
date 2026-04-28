@@ -36,6 +36,10 @@ const PROJECT_LINKS = {
   paskidev: [
     { label: 'github', href: 'https://github.com/paskidev/paskidev-website' },
     { label: 'gitlab', href: 'https://gitlab.com/paskidev/paskidev-website' }
+  ],
+  'cv-generator': [
+    { label: 'github', href: 'https://github.com/paskidev/cv-generator' },
+    { label: 'gitlab', href: 'https://gitlab.com/paskidev/cv-generator' }
   ]
 }
 
@@ -43,7 +47,8 @@ const PROJECT_LINKS = {
 const DEVLOG_DATES = {
   'building-paskidev': '2026-04-27',
   'gitorii': '2026-04-23',
-  'gate': '2026-04-15'
+  'gate': '2026-04-15',
+  'cv-generator': '2026-04-29'
 }
 
 

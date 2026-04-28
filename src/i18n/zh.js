@@ -98,12 +98,40 @@ export const zh = {
         title: 'paskidev.com',
         description: '本站。一个可以与之对话的 3D 太阳系。程序化生成的星系、玻璃质感控制台、磨砂侧边抽屉 — 全部集中在一个永不重新加载的页面里。',
         tags: ['react', 'three.js', 'r3f', 'vite']
+      },
+      {
+        id: 'cv-generator',
+        title: 'CV Generator',
+        description: '具有实时预览、多份 CV 管理、新拟物化调色板、动态 narrow/wide/full 布局、拖拽排序及 Chromium 无头 PDF 导出的 CV 编辑器。前端 React + Vite,后端 FastAPI + SQLite。',
+        tags: ['react', 'fastapi', 'sqlite', 'pdf']
       }
     ]
   },
   devlog: {
     empty: '尚无记录。',
     entries: [
+      {
+        id: 'cv-generator',
+        title: 'CV Generator — 实时预览、新拟物、多份 CV',
+        excerpt: '一个用 React + FastAPI 写的 CV 编辑器,支持拖拽、新拟物调色板、动态 narrow/wide/full 布局、多份 CV 模板和 Chromium 无头 PDF 导出。',
+        body: [
+          { kind: 'p', text: '我想要一份能像迭代代码一样迭代的 CV: 实时预览、版本控制、把布局当数据。现有的生成器要么把你锁进模板,要么把结构藏在拖放区后面,要么不让你并行维护多份 CV。所以我自己写了一个。' },
+          { kind: 'h', text: '技术栈' },
+          { kind: 'p', text: '编辑器用 React + Vite (拖拽用 dnd-kit)。后端是 FastAPI + SQLAlchemy + SQLite。Pyppeteer 驱动无头 Chromium 生成 PDF。前端通过 vite.config 里一个轻量的 /api 代理与后端通信。' },
+          { kind: 'h', text: '多份 CV' },
+          { kind: 'p', text: '每份 CV 是 SQLite 中的一行,各个分块 (个人、联系方式、语言、软/技术技能、经历+要点、教育、证书、项目) 是用外键关联的独立表,再加上三列 JSON: layout、palette、typography。顶部选择器可创建、复制、保存、删除;最后一次改动 2 秒后自动保存。' },
+          { kind: 'h', text: '动态布局' },
+          { kind: 'p', text: '每个分块声明宽度 — narrow (230px)、wide (1fr) 或 full — 渲染器自动配对相邻分块: narrow + wide 形成两列网格;两个 wide 各占一行;full 占满整宽。逐分块的标志 ("alone"、"align"、"shadow") 在不破坏自动配对的前提下提供逃逸阀。' },
+          { kind: 'h', text: '新拟物调色板' },
+          { kind: 'p', text: '调色板编辑器暴露六种颜色 (背景、三档文本、强调色、日期),并根据背景亮度推导 inset/outset 阴影。结果是柔和、略带触感的外观,打印成 PDF 也依然干净。' },
+          { kind: 'h', text: 'PDF 导出' },
+          { kind: 'p', text: '前端有一个 /print 路由,从 window.__CV_PRINT__ 读取当前 CV。后端用无头 Chromium 打开该路由,等待绘制完成,直接把 A4 PDF 作为二进制响应返回。和用户看到的是同一个 DOM,无需另外的模板引擎。' },
+          { kind: 'h', text: 'undo/redo + json io' },
+          { kind: 'p', text: 'Ctrl+Z / Ctrl+Shift+Z 在切换 CV 时重置的 50 步内存历史中前后移动。JSON 导入/导出是干净的转储 (无数据库 id),所以你可以在任何文本编辑器里手动编辑一份 CV 再加载回来。' },
+          { kind: 'h', text: '未来方向' },
+          { kind: 'p', text: '下一步: 真正的模板市场、按 locale 的日期格式、由 Claude API 辅助的要点写作,以及为坚持要的人提供 LaTeX 导出路径。' }
+        ]
+      },
       {
         id: 'building-paskidev',
         title: '构建 paskidev.com',
