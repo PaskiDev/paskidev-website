@@ -6,6 +6,7 @@
 
 import { useTranslation } from 'react-i18next'
 import { SUPPORTED_LANGS } from '../i18n'
+import { useIsMobile } from '../hooks/useIsMobile'
 
 const LANG_LABELS = { en: 'EN', es: 'ES', ja: 'JA', ca: 'CA', zh: 'ZH', ar: 'AR', uk: 'UK' }
 
@@ -14,6 +15,8 @@ const PAD = 4
 
 const LangSwitcher = () => {
   const { i18n } = useTranslation()
+  const isMobile = useIsMobile()
+  if (isMobile) return null
   const current = (i18n.resolvedLanguage || i18n.language || 'en').split('-')[0]
   const idx = Math.max(0, SUPPORTED_LANGS.indexOf(current))
 

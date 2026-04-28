@@ -4,7 +4,13 @@
  * Unauthorized copying, modification, distribution, or use is strictly prohibited.
  */
 
-const Logo = () => (
+import { useIsMobile } from '../hooks/useIsMobile'
+
+const Logo = () => {
+  const isMobile = useIsMobile()
+  const fontSize = isMobile ? 16 : 22
+  const iconSize = isMobile ? 18 : 24
+  return (
   <div
     style={{
       position: 'fixed',
@@ -22,7 +28,7 @@ const Logo = () => (
       border: '1px solid rgba(255,255,255,0.18)',
       color: '#fff',
       fontFamily: 'monospace',
-      fontSize: 22,
+      fontSize,
       letterSpacing: 2,
       userSelect: 'none',
       pointerEvents: 'none',
@@ -33,14 +39,15 @@ const Logo = () => (
       src="/logo_paskidev.svg"
       alt="PaskiDev"
       style={{
-        width: 24,
-        height: 24,
+        width: iconSize,
+        height: iconSize,
         display: 'block',
         filter: 'drop-shadow(0 0 4px rgba(255,255,255,0.9)) drop-shadow(0 0 10px rgba(255,255,255,0.5)) drop-shadow(0 0 18px rgba(255,255,255,0.3))'
       }}
     />
     <span>PASKI.DEV</span>
   </div>
-)
+  )
+}
 
 export default Logo

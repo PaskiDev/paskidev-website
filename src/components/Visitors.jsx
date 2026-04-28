@@ -6,9 +6,11 @@
 
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useIsMobile } from '../hooks/useIsMobile'
 
 const Visitors = () => {
   const { t } = useTranslation()
+  const isMobile = useIsMobile()
   const [counts, setCounts] = useState(null)
 
   useEffect(() => {
@@ -32,7 +34,7 @@ const Visitors = () => {
     <div
       style={{
         position: 'fixed',
-        bottom: 56,
+        bottom: isMobile ? 12 : 56,
         right: 12,
         zIndex: 999985,
         height: 32,

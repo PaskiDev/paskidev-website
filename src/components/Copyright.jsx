@@ -4,7 +4,12 @@
  * Unauthorized copying, modification, distribution, or use is strictly prohibited.
  */
 
-const Copyright = () => (
+import { useIsMobile } from '../hooks/useIsMobile'
+
+const Copyright = () => {
+  const isMobile = useIsMobile()
+  if (isMobile) return null
+  return (
   <div
     style={{
       position: 'fixed',
@@ -32,6 +37,7 @@ const Copyright = () => (
   >
     © {new Date().getFullYear()} PaskiDev
   </div>
-)
+  )
+}
 
 export default Copyright

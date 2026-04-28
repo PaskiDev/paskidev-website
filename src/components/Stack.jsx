@@ -5,11 +5,14 @@
  */
 
 import { useTranslation } from 'react-i18next'
+import { useIsMobile } from '../hooks/useIsMobile'
 
 const ITEMS = ['react', 'three.js', 'r3f', 'vite', 'bun', 'tailwind']
 
 const Stack = () => {
   const { t } = useTranslation()
+  const isMobile = useIsMobile()
+  if (isMobile) return null
   return (
   <div
     style={{

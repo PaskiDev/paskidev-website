@@ -15,7 +15,7 @@ import Copyright from '../components/Copyright'
 import CookieNotice from '../components/CookieNotice'
 import Visitors from '../components/Visitors'
 
-function SolarSystemPage() {
+function SolarSystemPage({ initialDrawer = null }) {
   const [api, setApi] = useState(null)
   return (
     <>
@@ -23,7 +23,7 @@ function SolarSystemPage() {
       <Logo />
       <LangSwitcher />
       <Console api={api} />
-      <Menu />
+      <Menu initialDrawer={initialDrawer} />
       <Visitors />
       <Stack />
       <Copyright />
