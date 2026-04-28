@@ -171,7 +171,7 @@ const Console = ({ api }) => {
           position: 'fixed',
           bottom: 12,
           left: 12,
-          zIndex: 999999,
+          zIndex: 999984,
           height: 32,
           display: 'inline-flex',
           alignItems: 'center',
