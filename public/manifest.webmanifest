@@ -1,0 +1,25 @@
+{
+  "name": "PaskiDev",
+  "short_name": "PaskiDev",
+  "description": "Personal site of PaskiDev — Lead Full Stack Developer in Barcelona.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "/logo_paskidev.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/logo_paskidev.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
