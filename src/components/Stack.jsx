@@ -17,11 +17,12 @@ const Stack = () => {
       bottom: 12,
       right: 12,
       zIndex: 999990,
+      height: 32,
       display: 'flex',
       alignItems: 'center',
       gap: 8,
-      padding: '6px 12px',
-      borderRadius: 6,
+      padding: '0 14px',
+      borderRadius: 999,
       background: 'rgba(255,255,255,0.06)',
       backdropFilter: 'blur(10px)',
       WebkitBackdropFilter: 'blur(10px)',
@@ -31,7 +32,8 @@ const Stack = () => {
       fontSize: 11,
       letterSpacing: 1,
       userSelect: 'none',
-      pointerEvents: 'none'
+      pointerEvents: 'none',
+      boxSizing: 'border-box'
     }}
   >
     <span style={{ color: 'rgba(255,255,255,0.45)' }}>{t('stack.builtWith')}</span>

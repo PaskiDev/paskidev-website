@@ -134,8 +134,11 @@ const NavButton = ({ label, active, onClick }) => (
   <button
     onClick={onClick}
     style={{
-      padding: '6px 12px',
-      borderRadius: 6,
+      height: 32,
+      display: 'inline-flex',
+      alignItems: 'center',
+      padding: '0 14px',
+      borderRadius: 999,
       fontSize: 12,
       fontFamily: 'monospace',
       color: '#fff',
@@ -144,7 +147,9 @@ const NavButton = ({ label, active, onClick }) => (
       WebkitBackdropFilter: 'blur(10px)',
       border: '1px solid rgba(255,255,255,0.18)',
       cursor: 'pointer',
-      userSelect: 'none'
+      userSelect: 'none',
+      boxSizing: 'border-box',
+      whiteSpace: 'nowrap'
     }}
   >
     {label}

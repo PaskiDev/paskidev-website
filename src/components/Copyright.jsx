@@ -8,11 +8,14 @@ const Copyright = () => (
   <div
     style={{
       position: 'fixed',
-      bottom: 14,
+      bottom: 12,
       left: '50%',
       transform: 'translateX(-50%)',
       zIndex: 999985,
-      padding: '4px 12px',
+      height: 32,
+      display: 'inline-flex',
+      alignItems: 'center',
+      padding: '0 14px',
       borderRadius: 999,
       background: 'rgba(255,255,255,0.06)',
       backdropFilter: 'blur(10px)',
@@ -23,7 +26,8 @@ const Copyright = () => (
       fontSize: 11,
       letterSpacing: 1,
       userSelect: 'none',
-      pointerEvents: 'none'
+      pointerEvents: 'none',
+      boxSizing: 'border-box'
     }}
   >
     © {new Date().getFullYear()} PaskiDev
