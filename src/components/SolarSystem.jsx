@@ -1277,15 +1277,28 @@ function SolarSystem({ systemType = null, onReady } = {}) {
     [selectedSystemType, regenerateKey]
   )
 
-  // Auto-fit orthographic zoom to system extent so tertiary doesn't fall outside viewport
+  // Auto-fit orthographic zoom — account for planet body, rings, moons, belt; clamp by viewport aspect
   const cameraSettings = useMemo(() => {
-    const maxPlanet = initialSystem.planets.reduce((m, p) => Math.max(m, p.radiusX, p.radiusY), 0)
+    const planetReach = initialSystem.planets.reduce((m, p) => {
+      const ring = p.rings?.outerRadius ?? 0
+      const moon = (p.moons ?? []).reduce((mm, mn) => Math.max(mm, mn.distance + (mn.size ?? 0)), 0)
+      const reach = Math.max(p.radiusX, p.radiusY) + Math.max(p.size ?? 0, ring, moon)
+      return Math.max(m, reach)
+    }, 0)
     const beltOuter = initialSystem.asteroidBelt
       ? Math.max(initialSystem.asteroidBelt.radiusX, initialSystem.asteroidBelt.radiusY)
       : 0
-    const extent = Math.max(maxPlanet, beltOuter, 10) * 1.25
-    // viewport unit-width ≈ canvasWidth / zoom; pick zoom so extent*2 fits a 1280-wide canvas
-    const zoom = Math.max(8, Math.min(28, 700 / extent))
+    // Margin around the system
+    const extent = Math.max(planetReach, beltOuter, 10) * 1.35
+
+    const vw = typeof window !== 'undefined' ? window.innerWidth : 1280
+    const vh = typeof window !== 'undefined' ? window.innerHeight : 720
+    // Iso camera (20,15,20) compresses Y by ~cos(asin(15/sqrt(20²+15²+20²)))
+    // Empirically the viewport-units-per-screen-pixel ratio is ~1/zoom on both axes,
+    // but the system extends roughly equally on X and Z in screen space. Use min of two budgets.
+    const zoomByWidth = vw / (extent * 3.0)
+    const zoomByHeight = vh / (extent * 2.6)
+    const zoom = Math.max(4, Math.min(18, Math.min(zoomByWidth, zoomByHeight)))
     return { position: [20, 15, 20], zoom, extent }
   }, [initialSystem])
 
@@ -1422,9 +1435,9 @@ function SolarSystem({ systemType = null, onReady } = {}) {
     const angle = Math.random() * Math.PI * 2
     // Scale spawn radii to the visible system extent so comets always cross the viewport
     const ext = cameraSettings.extent
-    const startRadius = ext * 1.4
-    const endRadius = ext * 1.6
-    const yJitter = ext * 0.4
+    const startRadius = ext * 2.6
+    const endRadius = ext * 2.9
+    const yJitter = ext * 0.5
 
     const startPosition = [
       Math.cos(angle) * startRadius,
@@ -1432,7 +1445,10 @@ function SolarSystem({ systemType = null, onReady } = {}) {
       Math.sin(angle) * startRadius
     ]
 
-    const endAngle = angle + Math.PI + (Math.random() - 0.5) * 0.8
+    // Cross the system: opposite side, with a small angular offset so the line
+    // doesn't pass exactly through the origin (avoids the comet fading out on top of the sun).
+    const offset = (Math.random() - 0.5) * 0.6 + (Math.random() < 0.5 ? -0.4 : 0.4)
+    const endAngle = angle + Math.PI + offset
     const endPosition = [
       Math.cos(endAngle) * endRadius,
       (Math.random() - 0.5) * yJitter,
