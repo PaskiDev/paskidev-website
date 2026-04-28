@@ -1,17 +1,42 @@
 # syntax=docker/dockerfile:1
+
+# ──────────────────────────────────────────────────────────
+# Build stage — Bun + Vite
+# ──────────────────────────────────────────────────────────
 FROM oven/bun:1-alpine AS builder
+
 WORKDIR /src
-COPY package.json bun.lock bunfig.toml ./
-RUN bun install --frozen-lockfile
+
+# Install deps (cache-friendly: only re-runs when manifest changes)
+COPY package.json bun.lock ./
+RUN bun install --frozen-lockfile --no-progress
+
+# Copy sources and build the SPA
 COPY . .
 RUN bun run build
 
+# ──────────────────────────────────────────────────────────
+# Runtime stage — Bun.serve serving dist/ with SPA fallback
+# ──────────────────────────────────────────────────────────
 FROM oven/bun:1-alpine AS runner
+
 WORKDIR /app
-ENV NODE_ENV=production
-ENV HOST=0.0.0.0
-ENV PORT=3001
-COPY --from=builder /src/dist ./dist
-COPY --from=builder /src/server.js ./server.js
+
+ENV NODE_ENV=production \
+    HOST=0.0.0.0 \
+    PORT=3001
+
+# Drop privileges
+RUN addgroup -S app && adduser -S -G app app
+
+COPY --from=builder --chown=app:app /src/dist ./dist
+COPY --from=builder --chown=app:app /src/server.js ./server.js
+
+USER app
+
 EXPOSE 3001
+
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+    CMD wget -q --spider http://127.0.0.1:${PORT}/ || exit 1
+
 CMD ["bun", "run", "server.js"]
