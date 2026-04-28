@@ -12,7 +12,7 @@ export const zh = {
       '  regenerate | new   生成新随机系统',
       '  system <type>      single | binary | tertiary | random',
       '  comet              立即召唤彗星',
-      '  lang <code>        en | es | ja | ca | zh | ar',
+      '  lang <code>        en | es | ja | ca | zh | ar | uk',
       '  status             当前系统信息'
     ],
     apiUnavailable: 'api 不可用',
@@ -24,7 +24,7 @@ export const zh = {
     statusPlanets: '行星: {{count}}',
     unknownCommand: '未知命令: {{name}}。输入 "help"。',
     langSet: '语言 → {{lang}}',
-    langUnknown: '未知语言: {{code}} (请使用 en|es|ja|ca|zh|ar)'
+    langUnknown: '未知语言: {{code}} (请使用 en|es|ja|ca|zh|ar|uk)'
   },
   stack: {
     builtWith: '技术栈'

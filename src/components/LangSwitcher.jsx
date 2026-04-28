@@ -7,7 +7,7 @@
 import { useTranslation } from 'react-i18next'
 import { SUPPORTED_LANGS } from '../i18n'
 
-const LANG_LABELS = { en: 'EN', es: 'ES', ja: 'JA', ca: 'CA', zh: 'ZH', ar: 'AR' }
+const LANG_LABELS = { en: 'EN', es: 'ES', ja: 'JA', ca: 'CA', zh: 'ZH', ar: 'AR', uk: 'UK' }
 
 const LangSwitcher = () => {
   const { i18n } = useTranslation()

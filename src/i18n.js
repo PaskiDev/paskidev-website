@@ -6,9 +6,10 @@ import { ja } from './i18n/ja'
 import { ca } from './i18n/ca'
 import { zh } from './i18n/zh'
 import { ar } from './i18n/ar'
+import { uk } from './i18n/uk'
 
 const COOKIE_KEY = 'paskidev_lang'
-const SUPPORTED = ['en', 'es', 'ja', 'ca', 'zh', 'ar']
+const SUPPORTED = ['en', 'es', 'ja', 'ca', 'zh', 'ar', 'uk']
 const RTL_LANGS = ['ar']
 
 const readCookie = (key) => {
@@ -45,7 +46,8 @@ i18n
       ja: { translation: ja },
       ca: { translation: ca },
       zh: { translation: zh },
-      ar: { translation: ar }
+      ar: { translation: ar },
+      uk: { translation: uk }
     },
     lng: initialLang,
     fallbackLng: 'en',

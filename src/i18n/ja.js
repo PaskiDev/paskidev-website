@@ -12,7 +12,7 @@ export const ja = {
       '  regenerate | new   新しいランダムシステム',
       '  system <type>      single | binary | tertiary | random',
       '  comet              彗星をいま召喚',
-      '  lang <code>        en | es | ja | ca | zh | ar',
+      '  lang <code>        en | es | ja | ca | zh | ar | uk',
       '  status             現在のシステム情報'
     ],
     apiUnavailable: 'api が利用できません',
@@ -24,7 +24,7 @@ export const ja = {
     statusPlanets: '惑星: {{count}}',
     unknownCommand: '不明なコマンド: {{name}}。"help" を入力。',
     langSet: '言語 → {{lang}}',
-    langUnknown: '不明な言語: {{code}} (en|es|ja|ca|zh|ar を使用)'
+    langUnknown: '不明な言語: {{code}} (en|es|ja|ca|zh|ar|uk を使用)'
   },
   stack: {
     builtWith: '使用技術'

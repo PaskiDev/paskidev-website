@@ -12,7 +12,7 @@ export const ar = {
       '  regenerate | new   نظام عشوائي جديد',
       '  system <type>      single | binary | tertiary | random',
       '  comet              استدعاء مذنّب الآن',
-      '  lang <code>        en | es | ja | ca | zh | ar',
+      '  lang <code>        en | es | ja | ca | zh | ar | uk',
       '  status             معلومات النظام الحالي'
     ],
     apiUnavailable: 'الـ api غير متاح',
@@ -24,7 +24,7 @@ export const ar = {
     statusPlanets: 'الكواكب: {{count}}',
     unknownCommand: 'أمر غير معروف: {{name}}. اكتب "help".',
     langSet: 'اللغة → {{lang}}',
-    langUnknown: 'لغة غير معروفة: {{code}} (استخدم en|es|ja|ca|zh|ar)'
+    langUnknown: 'لغة غير معروفة: {{code}} (استخدم en|es|ja|ca|zh|ar|uk)'
   },
   stack: {
     builtWith: 'بُني بـ'
