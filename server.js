@@ -7,6 +7,7 @@
 import { join, normalize } from 'node:path'
 import { mkdirSync } from 'node:fs'
 import { Database } from 'bun:sqlite'
+import { resolveSeo } from './src/seo/catalog.js'
 
 const PORT = Number(process.env.PORT ?? 3001)
 const HOST = process.env.HOST ?? '0.0.0.0'
@@ -61,6 +62,73 @@ const safeJoin = (root, requested) => {
   const target = normalize(join(root, requested))
   if (!target.startsWith(root)) return null
   return target
+}
+
+// ── HTML SEO injection ───────────────────────────────────
+let cachedHtml = null
+const getIndexHtml = async () => {
+  if (cachedHtml === null) {
+    const file = Bun.file(INDEX)
+    cachedHtml = await file.text()
+  }
+  return cachedHtml
+}
+
+const escapeHtml = (s) =>
+  String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+
+const renderIndexFor = async (pathname) => {
+  const html = await getIndexHtml()
+  const seo = resolveSeo(pathname)
+  const title = escapeHtml(seo.title)
+  const description = escapeHtml(seo.description)
+  const url = escapeHtml(seo.url)
+  const ogImage = escapeHtml(seo.ogImage)
+  const ogType = escapeHtml(seo.ogType)
+
+  let out = html
+  out = out.replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
+  out = out.replace(
+    /<meta name="description"[^>]*>/,
+    `<meta name="description" content="${description}" />`
+  )
+  out = out.replace(
+    /<link rel="canonical"[^>]*>/,
+    `<link rel="canonical" href="${url}" />`
+  )
+  out = out.replace(
+    /<meta property="og:title"[^>]*>/,
+    `<meta property="og:title" content="${title}" />`
+  )
+  out = out.replace(
+    /<meta property="og:description"[^>]*>/,
+    `<meta property="og:description" content="${description}" />`
+  )
+  out = out.replace(
+    /<meta property="og:url"[^>]*>/,
+    `<meta property="og:url" content="${url}" />`
+  )
+  out = out.replace(
+    /<meta property="og:type"[^>]*>/,
+    `<meta property="og:type" content="${ogType}" />`
+  )
+  out = out.replace(
+    /<meta property="og:image"[^>]*>/,
+    `<meta property="og:image" content="${ogImage}" />`
+  )
+  out = out.replace(
+    /<meta name="twitter:title"[^>]*>/,
+    `<meta name="twitter:title" content="${title}" />`
+  )
+  out = out.replace(
+    /<meta name="twitter:description"[^>]*>/,
+    `<meta name="twitter:description" content="${description}" />`
+  )
+  out = out.replace(
+    /<meta name="twitter:image"[^>]*>/,
+    `<meta name="twitter:image" content="${ogImage}" />`
+  )
+  return out
 }
 
 const parseCookies = (req) => {
@@ -129,8 +197,26 @@ const server = Bun.serve({
     if (pathname === '/api/visit' && req.method === 'POST') return handleVisit(req)
     if (pathname === '/api/stats' && req.method === 'GET') return handleStats()
 
-    // Static
-    const candidate = safeJoin(DIST, pathname === '/' ? '/index.html' : pathname)
+    // Root and SPA-style routes always get SEO-injected index.html
+    const isHtmlRoute =
+      pathname === '/' ||
+      pathname === '/index.html' ||
+      pathname.startsWith('/about') ||
+      pathname.startsWith('/devlog') ||
+      pathname.startsWith('/projects')
+
+    if (isHtmlRoute) {
+      const html = await renderIndexFor(pathname)
+      return new Response(html, {
+        headers: {
+          'Content-Type': 'text/html; charset=utf-8',
+          'Cache-Control': 'no-store, no-cache, must-revalidate'
+        }
+      })
+    }
+
+    // Static files (assets, robots.txt, sitemap.xml, manifest, og-image, etc.)
+    const candidate = safeJoin(DIST, pathname)
     if (candidate) {
       const file = Bun.file(candidate)
       if (await file.exists()) {
@@ -138,17 +224,15 @@ const server = Bun.serve({
       }
     }
 
-    // SPA fallback for non-asset paths
+    // SPA fallback for any other non-asset path → also gets injected meta
     if (!isAsset(pathname)) {
-      const file = Bun.file(INDEX)
-      if (await file.exists()) {
-        return new Response(file, {
-          headers: {
-            'Content-Type': 'text/html; charset=utf-8',
-            'Cache-Control': 'no-store, no-cache, must-revalidate'
-          }
-        })
-      }
+      const html = await renderIndexFor(pathname)
+      return new Response(html, {
+        headers: {
+          'Content-Type': 'text/html; charset=utf-8',
+          'Cache-Control': 'no-store, no-cache, must-revalidate'
+        }
+      })
     }
 
     return new Response('Not found', { status: 404 })

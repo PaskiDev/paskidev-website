@@ -6,11 +6,6 @@
 
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import Layout from './components/Layout'
-import Home from './pages/Home'
-import About from './pages/About'
-import Articles from './pages/Articles'
-import Article from './pages/Article'
-import Portfolio from './pages/Portfolio'
 import SolarSystemPage from './pages/SolarSystemPage'
 
 function App() {
@@ -19,11 +14,12 @@ function App() {
       <Layout>
         <Routes>
           <Route path="/" element={<SolarSystemPage />} />
-          {/* <Route path="/home" element={<Home />} /> */}
-          {/* <Route path="/about" element={<About />} /> */}
-          {/* <Route path="/articles" element={<Articles />} /> */}
-          {/* <Route path="/articles/:slug" element={<Article />} /> */}
-          {/* <Route path="/portfolio" element={<Portfolio />} /> */}
+          <Route path="/about" element={<SolarSystemPage initialDrawer="about" />} />
+          <Route path="/devlog" element={<SolarSystemPage initialDrawer="devlog" />} />
+          <Route path="/devlog/:id" element={<SolarSystemPage initialDrawer="devlog" />} />
+          <Route path="/projects" element={<SolarSystemPage initialDrawer="projects" />} />
+          <Route path="/projects/:id" element={<SolarSystemPage initialDrawer="projects" />} />
+          <Route path="*" element={<SolarSystemPage />} />
         </Routes>
       </Layout>
     </Router>

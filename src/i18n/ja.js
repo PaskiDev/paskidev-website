@@ -43,6 +43,7 @@ export const ja = {
     devlog: '開発ログ',
     projects: 'プロジェクト',
     backToDevlog: '← 開発ログに戻る',
+    backToProjects: '← プロジェクトに戻る',
     close: '閉じる'
   },
   about: {

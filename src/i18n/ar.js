@@ -43,6 +43,7 @@ export const ar = {
     devlog: 'سجل التطوير',
     projects: 'المشاريع',
     backToDevlog: '← العودة إلى سجل التطوير',
+    backToProjects: '← العودة إلى المشاريع',
     close: 'إغلاق'
   },
   about: {

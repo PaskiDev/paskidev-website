@@ -43,6 +43,7 @@ export const ca = {
     devlog: 'devlog',
     projects: 'projectes',
     backToDevlog: '← tornar al devlog',
+    backToProjects: '← tornar a projectes',
     close: 'tancar'
   },
   about: {

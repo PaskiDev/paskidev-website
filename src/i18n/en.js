@@ -43,6 +43,7 @@ export const en = {
     devlog: 'devlog',
     projects: 'projects',
     backToDevlog: '← back to devlog',
+    backToProjects: '← back to projects',
     close: 'close'
   },
   about: {

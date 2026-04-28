@@ -4,9 +4,14 @@
  * Unauthorized copying, modification, distribution, or use is strictly prohibited.
  */
 
-import { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Github, Gitlab, Globe, Package, ExternalLink } from 'lucide-react'
+import { Github, Gitlab, Globe, Package, ExternalLink, Menu as MenuIcon, X } from 'lucide-react'
+import { useIsMobile } from '../hooks/useIsMobile'
+import { SUPPORTED_LANGS } from '../i18n'
+
+const LANG_LABELS = { en: 'EN', es: 'ES', ja: 'JA', ca: 'CA', zh: 'ZH', ar: 'AR', uk: 'UK' }
 
 const LINK_ICONS = {
   github: Github,
@@ -42,10 +47,23 @@ const DEVLOG_DATES = {
 }
 
 
+// Parse pathname → { section, id } for /about, /devlog[/:id], /projects[/:id]
+const parsePath = (pathname) => {
+  const parts = pathname.split('/').filter(Boolean)
+  if (parts.length === 0) return { section: null, id: null }
+  const section = ['about', 'devlog', 'projects'].includes(parts[0]) ? parts[0] : null
+  const id = parts[1] ? decodeURIComponent(parts[1]) : null
+  return { section, id }
+}
+
 const Menu = () => {
-  const { t } = useTranslation()
-  const [active, setActive] = useState(null)
-  const [devlogId, setDevlogId] = useState(null)
+  const { t, i18n } = useTranslation()
+  const navigate = useNavigate()
+  const { pathname } = useLocation()
+  const { section: active, id: routeId } = parsePath(pathname)
+  const isMobile = useIsMobile()
+  const [hamburgerOpen, setHamburgerOpen] = useState(false)
+  const currentLang = (i18n.resolvedLanguage || i18n.language || 'en').split('-')[0]
 
   const sections = [
     { id: 'about', label: t('nav.about') },
@@ -63,53 +81,178 @@ const Menu = () => {
     links: PROJECT_LINKS[p.id] || []
   }))
 
+  const devlogId = active === 'devlog' ? routeId : null
+  const projectId = active === 'projects' ? routeId : null
+
   useEffect(() => {
     const onKey = (e) => {
       if (e.key !== 'Escape') return
-      if (devlogId) setDevlogId(null)
-      else if (active) setActive(null)
+      if (devlogId || projectId) {
+        navigate(`/${active}`)
+      } else if (active) {
+        navigate('/')
+      }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [active, devlogId])
+  }, [active, devlogId, projectId, navigate])
 
   const toggle = (id) => {
-    setDevlogId(null)
-    setActive(prev => (prev === id ? null : id))
+    setHamburgerOpen(false)
+    if (active === id) navigate('/')
+    else navigate(`/${id}`)
   }
   const close = () => {
-    if (devlogId) {
-      setDevlogId(null)
-      return
-    }
-    setActive(null)
+    if (devlogId || projectId) navigate(`/${active}`)
+    else navigate('/')
   }
+  const selectDevlog = (id) => navigate(`/devlog/${id}`)
+  const backToDevlog = () => navigate('/devlog')
+  const selectProject = (id) => navigate(`/projects/${id}`)
+  const backToProjects = () => navigate('/projects')
 
   const selectedEntry = devlogId ? devlogEntries.find(e => e.id === devlogId) : null
-  const expanded = active === 'devlog' && selectedEntry !== null
+  const selectedProject = projectId ? projectsItems.find(p => p.id === projectId) : null
+  const expanded = (active === 'devlog' && selectedEntry !== null) || (active === 'projects' && selectedProject !== null)
 
   return (
     <>
-      {/* Top-right action buttons */}
-      <div
-        style={{
-          position: 'fixed',
-          top: 12,
-          right: 12,
-          zIndex: 999990,
-          display: 'flex',
-          gap: 8
-        }}
-      >
-        {sections.map(section => (
-          <NavButton
-            key={section.id}
-            label={section.label}
-            active={active === section.id}
-            onClick={() => toggle(section.id)}
-          />
-        ))}
-      </div>
+      {/* Top-right: nav buttons (desktop) or hamburger + overlay (mobile) */}
+      {!isMobile ? (
+        <div
+          style={{
+            position: 'fixed',
+            top: 12,
+            right: 12,
+            zIndex: 999990,
+            display: 'flex',
+            gap: 8
+          }}
+        >
+          {sections.map(section => (
+            <NavButton
+              key={section.id}
+              label={section.label}
+              active={active === section.id}
+              onClick={() => toggle(section.id)}
+            />
+          ))}
+        </div>
+      ) : (
+        <>
+          <button
+            aria-label="menu"
+            onClick={() => setHamburgerOpen(o => !o)}
+            style={{
+              position: 'fixed',
+              top: 12,
+              right: 12,
+              zIndex: 999991,
+              width: 40,
+              height: 40,
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              borderRadius: 999,
+              background: hamburgerOpen ? 'rgba(255,255,255,0.16)' : 'rgba(255,255,255,0.06)',
+              backdropFilter: 'blur(10px)',
+              WebkitBackdropFilter: 'blur(10px)',
+              border: '1px solid rgba(255,255,255,0.18)',
+              color: '#fff',
+              cursor: 'pointer'
+            }}
+          >
+            {hamburgerOpen ? <X size={18} /> : <MenuIcon size={18} />}
+          </button>
+
+          {hamburgerOpen && (
+            <div
+              onClick={() => setHamburgerOpen(false)}
+              style={{
+                position: 'fixed',
+                inset: 0,
+                zIndex: 999989,
+                background: 'rgba(0,0,0,0.5)',
+                backdropFilter: 'blur(6px)',
+                WebkitBackdropFilter: 'blur(6px)'
+              }}
+            >
+              <div
+                onClick={(e) => e.stopPropagation()}
+                style={{
+                  position: 'absolute',
+                  top: 64,
+                  right: 12,
+                  left: 12,
+                  padding: 12,
+                  borderRadius: 12,
+                  background: 'rgba(10, 12, 20, 0.65)',
+                  backdropFilter: 'blur(18px) saturate(150%)',
+                  WebkitBackdropFilter: 'blur(18px) saturate(150%)',
+                  border: '1px solid rgba(255,255,255,0.18)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 10,
+                  fontFamily: 'monospace'
+                }}
+              >
+                {sections.map(section => (
+                  <button
+                    key={section.id}
+                    onClick={() => toggle(section.id)}
+                    style={{
+                      width: '100%',
+                      padding: '12px 14px',
+                      textAlign: 'left',
+                      borderRadius: 8,
+                      fontSize: 14,
+                      color: '#fff',
+                      background: active === section.id ? 'rgba(255,255,255,0.16)' : 'rgba(255,255,255,0.06)',
+                      border: '1px solid rgba(255,255,255,0.18)',
+                      cursor: 'pointer',
+                      fontFamily: 'inherit'
+                    }}
+                  >
+                    {section.label}
+                  </button>
+                ))}
+
+                <div style={{
+                  marginTop: 4,
+                  paddingTop: 12,
+                  borderTop: '1px solid rgba(255,255,255,0.1)',
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  gap: 6
+                }}>
+                  {SUPPORTED_LANGS.map(code => {
+                    const isActive = code === currentLang
+                    return (
+                      <button
+                        key={code}
+                        onClick={() => i18n.changeLanguage(code)}
+                        style={{
+                          padding: '6px 12px',
+                          borderRadius: 999,
+                          fontSize: 11,
+                          letterSpacing: 1,
+                          color: isActive ? '#fff' : 'rgba(255,255,255,0.55)',
+                          background: isActive ? 'rgba(255,255,255,0.18)' : 'transparent',
+                          border: '1px solid rgba(255,255,255,0.18)',
+                          cursor: 'pointer',
+                          fontFamily: 'inherit'
+                        }}
+                      >
+                        {LANG_LABELS[code] ?? code.toUpperCase()}
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+            </div>
+          )}
+        </>
+      )}
 
       {/* Side drawer */}
       <Drawer
@@ -121,10 +264,14 @@ const Menu = () => {
         {active === 'about' && <AboutBody body={aboutBody} />}
         {active === 'devlog' && (
           selectedEntry
-            ? <DevlogArticle entry={selectedEntry} onBack={() => setDevlogId(null)} backLabel={t('nav.backToDevlog')} />
-            : <DevlogList entries={devlogEntries} onSelect={setDevlogId} emptyLabel={t('devlog.empty')} />
+            ? <DevlogArticle entry={selectedEntry} onBack={backToDevlog} backLabel={t('nav.backToDevlog')} />
+            : <DevlogList entries={devlogEntries} onSelect={selectDevlog} emptyLabel={t('devlog.empty')} />
         )}
-        {active === 'projects' && <ProjectsBody projects={projectsItems} emptyLabel={t('projects.empty')} />}
+        {active === 'projects' && (
+          selectedProject
+            ? <ProjectArticle project={selectedProject} onBack={backToProjects} backLabel={t('nav.backToProjects')} />
+            : <ProjectsBody projects={projectsItems} emptyLabel={t('projects.empty')} onSelect={selectProject} />
+        )}
       </Drawer>
     </>
   )
@@ -157,6 +304,7 @@ const NavButton = ({ label, active, onClick }) => (
 )
 
 const Drawer = ({ open, expanded = false, title, onClose, children }) => {
+  const isMobile = useIsMobile()
   return (
     <div
       style={{
@@ -164,9 +312,9 @@ const Drawer = ({ open, expanded = false, title, onClose, children }) => {
         top: 0,
         right: 0,
         bottom: 0,
-        width: expanded ? '60vw' : '40vw',
-        maxWidth: expanded ? 860 : 560,
-        minWidth: 320,
+        width: isMobile ? '100vw' : (expanded ? '60vw' : '40vw'),
+        maxWidth: isMobile ? '100vw' : (expanded ? 860 : 560),
+        minWidth: isMobile ? '100vw' : 320,
         zIndex: 999992,
         display: 'flex',
         flexDirection: 'column',
@@ -362,74 +510,121 @@ const DevlogArticle = ({ entry, onBack, backLabel }) => (
   </div>
 )
 
-const ProjectsBody = ({ projects, emptyLabel }) => (
+const Tags = ({ tags }) => (
+  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 8 }}>
+    {tags.map((tag, j) => (
+      <span key={j} style={{
+        fontSize: 10,
+        padding: '2px 8px',
+        borderRadius: 999,
+        color: 'rgba(255,255,255,0.7)',
+        background: 'rgba(255,255,255,0.06)',
+        border: '1px solid rgba(255,255,255,0.18)',
+        letterSpacing: 0.5
+      }}>
+        {tag}
+      </span>
+    ))}
+  </div>
+)
+
+const ProjectLinks = ({ links }) => (
+  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+    {links.map(link => {
+      const Icon = LINK_ICONS[link.label] || ExternalLink
+      return (
+        <a
+          key={link.href}
+          href={link.href}
+          target="_blank"
+          rel="noreferrer"
+          onClick={(e) => e.stopPropagation()}
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 6,
+            fontSize: 11,
+            padding: '4px 10px',
+            borderRadius: 999,
+            color: '#fff',
+            background: 'rgba(255,255,255,0.16)',
+            border: '1px solid rgba(255,255,255,0.32)',
+            textDecoration: 'none',
+            letterSpacing: 0.5,
+            fontWeight: 500
+          }}
+        >
+          <Icon size={12} strokeWidth={2} />
+          {link.label}
+        </a>
+      )
+    })}
+  </div>
+)
+
+const ProjectsBody = ({ projects, emptyLabel, onSelect }) => (
   <div>
     {projects.length === 0 && (
       <p style={{ color: 'rgba(255,255,255,0.5)' }}>{emptyLabel}</p>
     )}
     {projects.map((p, i) => (
-      <article key={i} style={{
-        marginBottom: 24,
-        paddingBottom: 16,
-        borderBottom: i < projects.length - 1 ? '1px solid rgba(255,255,255,0.08)' : 'none'
-      }}>
+      <button
+        key={p.id || i}
+        onClick={() => onSelect?.(p.id)}
+        style={{
+          display: 'block',
+          width: '100%',
+          textAlign: 'left',
+          background: 'transparent',
+          border: 'none',
+          padding: '14px 0',
+          marginBottom: 8,
+          borderBottom: i < projects.length - 1 ? '1px solid rgba(255,255,255,0.08)' : 'none',
+          color: 'inherit',
+          cursor: 'pointer',
+          fontFamily: 'inherit'
+        }}
+        onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(255,255,255,0.04)' }}
+        onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent' }}
+      >
         <h4 style={{ color: '#fff', fontSize: 16, margin: '0 0 6px', fontWeight: 600 }}>
           {p.title}
         </h4>
-        {p.tags?.length > 0 && (
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 8 }}>
-            {p.tags.map((tag, j) => (
-              <span key={j} style={{
-                fontSize: 10,
-                padding: '2px 8px',
-                borderRadius: 999,
-                color: 'rgba(255,255,255,0.7)',
-                background: 'rgba(255,255,255,0.06)',
-                border: '1px solid rgba(255,255,255,0.18)',
-                letterSpacing: 0.5
-              }}>
-                {tag}
-              </span>
-            ))}
-          </div>
-        )}
+        {p.tags?.length > 0 && <Tags tags={p.tags} />}
         <p style={{ color: 'rgba(255,255,255,0.85)', margin: '0 0 10px' }}>
           {p.description}
         </p>
-        {p.links?.length > 0 && (
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-            {p.links.map(link => {
-              const Icon = LINK_ICONS[link.label] || ExternalLink
-              return (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: 6,
-                    fontSize: 11,
-                    padding: '4px 10px',
-                    borderRadius: 999,
-                    color: '#fff',
-                    background: 'rgba(255,255,255,0.16)',
-                    border: '1px solid rgba(255,255,255,0.32)',
-                    textDecoration: 'none',
-                    letterSpacing: 0.5,
-                    fontWeight: 500
-                  }}
-                >
-                  <Icon size={12} strokeWidth={2} />
-                  {link.label}
-                </a>
-              )
-            })}
-          </div>
-        )}
-      </article>
+        {p.links?.length > 0 && <ProjectLinks links={p.links} />}
+      </button>
     ))}
+  </div>
+)
+
+const ProjectArticle = ({ project, onBack, backLabel }) => (
+  <div>
+    <button
+      onClick={onBack}
+      style={{
+        background: 'transparent',
+        border: 'none',
+        color: 'rgba(255,255,255,0.7)',
+        cursor: 'pointer',
+        padding: '0 0 16px',
+        fontSize: 12,
+        fontFamily: 'inherit',
+        letterSpacing: 1
+      }}
+    >
+      {backLabel}
+    </button>
+    <h2 style={{ color: '#fff', fontSize: 22, margin: '0 0 12px', fontWeight: 600, lineHeight: 1.3 }}>
+      {project.title}
+    </h2>
+    {project.tags?.length > 0 && <Tags tags={project.tags} />}
+    <p style={{ color: 'rgba(255,255,255,0.85)', margin: '0 0 16px', lineHeight: 1.7 }}>
+      {project.description}
+    </p>
+    {project.links?.length > 0 && <ProjectLinks links={project.links} />}
   </div>
 )
 

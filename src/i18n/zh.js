@@ -43,6 +43,7 @@ export const zh = {
     devlog: '开发日志',
     projects: '项目',
     backToDevlog: '← 返回开发日志',
+    backToProjects: '← 返回项目',
     close: '关闭'
   },
   about: {
