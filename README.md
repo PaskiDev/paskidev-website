@@ -1,176 +1,117 @@
-# PaskiDev Personal Website
+# paskidev.com
 
-A modern, responsive personal website built with React, Vite, Tailwind CSS, Radix UI components, and MDX for blog articles. This website showcases a clean, professional design with a focus on performance and user experience.
+Personal site of [PaskiDev](https://paski.dev). One page, no routing — a procedurally generated 3D solar system you can talk to via an in-page console, with frosted-glass side drawers for about / projects / devlog.
 
-![Website Preview](https://via.placeholder.com/800x400/2563eb/ffffff?text=PaskiDev+Website+Preview)
+## Stack
 
-## 🚀 Features
+- **Runtime/build**: Bun, Vite 7
+- **UI**: React 19, Three.js, @react-three/fiber, @react-three/drei
+- **Content**: i18next (en, es, ja, ca, zh, ar, uk) with cookie-persisted language
+- **Server**: `Bun.serve` static + `bun:sqlite` visit counter
+- **Deploy**: Multi-stage Docker (bun builder + bun runtime, non-root, healthcheck)
 
-- **Modern Tech Stack**: React 19, Vite, Tailwind CSS, and Radix UI
-- **MDX Blog System**: Write articles in MDX with React components
-- **Responsive Design**: Mobile-first responsive design
-- **Fast Performance**: Optimized with Vite's lightning-fast HMR
-- **Accessible UI**: Built with Radix UI primitives for accessibility
-- **Clean Architecture**: Well-organized component structure
-- **SEO Ready**: Structured for search engine optimization
+## Features
 
-## 🛠️ Tech Stack
+- Procedural solar system: single / binary / tertiary / blackhole-less variants, neutron stars with particle jets, optional nebula
+- In-page glass console (toggle with `` ` `` / `º` / `Ctrl+\`) with command history
+- Side drawers for About me / Projects / Devlog (devlog has list + article view)
+- 7 languages with sliding language switcher and full RTL support for Arabic
+- Dynamic-year copyright, cookie notice, persistent visitor counter (total + today)
+- Auto-fit orthographic camera based on system extent
 
-- **Frontend Framework**: React 19
-- **Build Tool**: Vite
-- **Styling**: Tailwind CSS
-- **UI Components**: Radix UI
-- **Content**: MDX (Markdown + JSX)
-- **Routing**: React Router
-- **Development**: ESLint, PostCSS
+## Console commands
 
-## 📦 Installation
+```
+help               show command list
+clear              clear log
+regenerate | new   new random system
+system <type>      single | binary | tertiary | random
+comet              spawn comet now
+lang <code>        en | es | ja | ca | zh | ar | uk
+status             current system info
+```
 
-1. **Clone the repository**
-   ```bash
-   git clone https://gitlab.com/paskidev/paskidev-website.git
-   cd paskidev-website
-   ```
+## Local development
 
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
+Requires [Bun](https://bun.sh) ≥ 1.3.
 
-3. **Start the development server**
-   ```bash
-   npm run dev
-   ```
+```bash
+bun install
+bun run dev          # vite dev server on http://localhost:5173
+```
 
-4. **Open your browser**
-   Navigate to `http://localhost:5173` to see the website
+Other scripts:
 
-## 🔧 Available Scripts
+```bash
+bun run build        # production build → dist/
+bun run preview      # serve dist/ via vite
+bun run lint         # eslint
+bun run server.js    # production server (bun:sqlite + SPA fallback)
+```
 
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm run preview` - Preview production build locally
-- `npm run lint` - Run ESLint
+## Production server
 
-## 📁 Project Structure
+`server.js` runs on Bun and:
+
+- Serves `dist/` with SPA fallback to `index.html`
+- `Cache-Control: immutable` for `/assets/*`, `no-store` for `/index.html`
+- Path traversal guard via `safeJoin`
+- `POST /api/visit` — increments visitor counter, deduped per session cookie (30 min TTL)
+- `GET /api/stats` — `{ total, today }`
+- SQLite DB at `${DATA_DIR:-./data}/visits.db`
+
+Env vars:
+
+| Name       | Default                | Purpose                       |
+| ---------- | ---------------------- | ----------------------------- |
+| `HOST`     | `0.0.0.0`              | bind address                  |
+| `PORT`     | `3001`                 | listen port                   |
+| `DATA_DIR` | `./data`               | SQLite directory              |
+
+## Docker
+
+Multi-stage: builder uses `oven/bun:1-alpine` to install + build, runtime stage drops to non-root `app` user, declares `VOLUME /app/data`, and exposes `3001`.
+
+```bash
+docker compose up -d --build
+```
+
+Maps host `8080` to container `3001`. Visit data persists in named volume `paskidev_data`.
+
+## Project layout
 
 ```
 src/
-├── components/          # Reusable UI components
-│   ├── Header.jsx      # Navigation header
-│   ├── Footer.jsx      # Site footer
-│   ├── Layout.jsx      # Main layout wrapper
-│   └── MDXComponents.jsx # Custom MDX components
-├── pages/              # Page components
-│   ├── Home.jsx        # Homepage
-│   ├── About.jsx       # About page
-│   ├── Articles.jsx    # Articles listing
-│   └── Article.jsx     # Individual article page
-├── articles/           # MDX blog posts
-│   ├── building-modern-react-applications.mdx
-│   └── power-of-mdx-technical-writing.mdx
-├── utils/              # Utility functions
-│   └── articleLoader.js # Article management utilities
-├── App.jsx             # Main app component
-├── main.jsx           # App entry point
-└── index.css          # Global styles with Tailwind
+├── components/
+│   ├── SolarSystem.jsx     # R3F scene: stars, planets, moons, comets, nebula, eclipse detection
+│   ├── Console.jsx         # Glass console + command runner
+│   ├── Menu.jsx            # Top-right nav buttons + side drawer (about/devlog/projects)
+│   ├── LangSwitcher.jsx    # Pill switcher with sliding indicator (LTR-forced)
+│   ├── Logo.jsx            # Top-left brand mark with neon glow
+│   ├── Stack.jsx           # Bottom-right "built with" badge
+│   ├── Visitors.jsx        # Bottom-right visitor counter (calls /api/visit)
+│   ├── Copyright.jsx       # Bottom-center © with dynamic year
+│   ├── CookieNotice.jsx    # Dismissible glass banner
+│   └── Layout.jsx
+├── pages/
+│   └── SolarSystemPage.jsx # Mounts everything
+├── i18n/
+│   ├── en.js es.js ja.js ca.js zh.js ar.js uk.js
+│   └── ...                 # Translation modules (about, devlog, projects, console, etc.)
+├── i18n.js                 # Resource registration, cookie persistence, RTL handling
+├── App.jsx
+└── main.jsx
+server.js                   # Bun runtime: static serve + visit counter
+Dockerfile / docker-compose.yml / nginx.conf*
+vite.config.js              # manualChunks: three / vendor / i18n / icons / app
 ```
 
-## ✨ Customization
+`*` `nginx.conf` is unused by the current Bun runtime; kept for reference if switching to a static-only deploy.
 
-### Adding New Articles
+## License
 
-1. Create a new `.mdx` file in `src/articles/`
-2. Add article metadata to `src/utils/articleLoader.js`
-3. The article will automatically appear in the articles list
+[MIT](LICENSE) — see file.
 
-### Styling
+## Author
 
-The website uses Tailwind CSS for styling. Key customization points:
-
-- **Colors**: Update the color scheme in `tailwind.config.js`
-- **Typography**: Modify typography settings in the Tailwind config
-- **Components**: Customize component styles in individual component files
-
-### Content
-
-- **Personal Info**: Update `src/pages/Home.jsx` and `src/pages/About.jsx`
-- **Navigation**: Modify `src/components/Header.jsx`
-- **Footer Links**: Update `src/components/Footer.jsx`
-
-## 📝 Writing Articles
-
-Articles are written in MDX format, allowing you to use React components within Markdown:
-
-```mdx
-# My Article Title
-
-This is regular Markdown content.
-
-<CustomComponent prop="value">
-  This is a React component in MDX!
-</CustomComponent>
-
-## Code Examples
-
-```javascript
-const example = "You can use code blocks normally";
-```
-
-Regular Markdown features like **bold text** and *italics* work as expected.
-```
-
-## 🚀 Deployment
-
-### Build for Production
-
-```bash
-npm run build
-```
-
-The built files will be in the `dist/` directory, ready for deployment to any static hosting service.
-
-### Deployment Options
-
-- **Netlify**: Connect your Git repository for automatic deployments
-- **Vercel**: Deploy with zero configuration
-- **GitHub Pages**: Use GitHub Actions for automated deployment
-- **Any Static Host**: Upload the `dist/` folder contents
-
-## 🎨 Design Philosophy
-
-This website follows modern web design principles:
-
-- **Mobile-First**: Responsive design starting from mobile screens
-- **Accessible**: Built with accessibility in mind using Radix UI
-- **Fast Loading**: Optimized for performance with Vite
-- **Clean Code**: Well-organized and maintainable codebase
-- **SEO Friendly**: Structured for search engine optimization
-
-## 🤝 Contributing
-
-This is a personal website, but if you find bugs or have suggestions:
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Submit a pull request
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 👨‍💻 Author
-
-**PaskiDev** - [GitHub](https://github.com) | [LinkedIn](https://linkedin.com) | [Twitter](https://twitter.com)
-
-## 🙏 Acknowledgments
-
-- [Vite](https://vitejs.dev/) for the amazing build tool
-- [Tailwind CSS](https://tailwindcss.com/) for utility-first CSS
-- [Radix UI](https://radix-ui.com/) for accessible components
-- [MDX](https://mdxjs.com/) for content with components
-
----
-
-Built with ❤️ using React, Vite, and modern web technologies.
+**Pasqual Peñalver Collado** ([PaskiDev](https://paski.dev)) — [GitHub](https://github.com/PaskiDev) · [GitLab](https://gitlab.com/PaskiDev) · [LinkedIn](https://www.linkedin.com/in/pasqual-penalver/)
