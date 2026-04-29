@@ -117,6 +117,29 @@ export const es = {
     empty: 'aún no hay entradas.',
     entries: [
       {
+        id: 'gitorii-0-5',
+        title: 'Gitorii 0.5 — overlay de ignore privado, gates declarativos, CLI más limpia',
+        excerpt: 'La release más grande desde la 0.1: un overlay .toriignore.local privado por máquina, gates declarativos [secrets]/[size]/[hooks], notificador de updates y una superficie de comandos más afilada.',
+        body: [
+          { kind: 'p', text: '0.5 es la release más grande desde la primera. La mayor parte va de tratar las reglas de ignore y los gates pre-save como configuración con forma real — no una lista plana de globs — y dar a cada developer un overlay privado para mantener reglas locales fuera del repo público.' },
+          { kind: 'h', text: 'overlay privado: .toriignore.local' },
+          { kind: 'p', text: 'Un archivo nuevo, .toriignore.local, vive junto a .toriignore pero nunca se commitea. Gitorii lo auto-gitignora y lo mergea encima del público en runtime. Los límites de tamaño locales más estrictos sobrescriben a los públicos, así puedes mantener una política personal más dura sin imponérsela al resto del equipo.' },
+          { kind: 'p', text: 'El caso de uso es concreto: quiero que mi máquina rechace guardar cualquier cosa que cumpla un regex propio, o bloquear archivos de más de 100 KB en una carpeta concreta, sin contaminar el .toriignore compartido que se traga todo el mundo.' },
+          { kind: 'h', text: 'torii ignore add | secret | list' },
+          { kind: 'p', text: 'Editar ignore files a mano está bien hasta que lo haces diez veces al día. El nuevo grupo de comandos "torii ignore" gestiona reglas desde la CLI: add para globs normales, secret para patrones sensibles, list para mostrar el conjunto mergeado. El subcomando secret va por defecto al archivo .local, así que tienes que pedir explícitamente con --public para hacer pública una pattern que sirve de cebo a recon — y lanza un warning antes de escribir.' },
+          { kind: 'h', text: 'gates declarativos' },
+          { kind: 'p', text: 'El archivo .toriignore crece ahora con tres secciones estructuradas: [secrets] para reglas de regex de secretos custom, [size] para límites de tamaño por path, y [hooks] para comandos shell que corren como gates pre-save o pre-sync. Todo el pipeline pre-save es declarativo ya — sin hooks de shell escondidos, sin archivo de config aparte. El mismo scanner que pilla API keys y JWTs se puede extender por repo sin forkear gitorii.' },
+          { kind: 'h', text: 'notificador de updates' },
+          { kind: 'p', text: 'Tanto la CLI como el TUI consultan crates.io para versiones nuevas y muestran un banner. El TUI lo pone en la cabecera, la CLI lo imprime en la siguiente ejecución. Lo suficientemente discreto para ignorarlo, lo suficientemente visible para que de verdad te enteres del upgrade.' },
+          { kind: 'h', text: 'superficie de comandos más afilada' },
+          { kind: 'p', text: 'He promocionado blame, scan y cherry-pick a comandos top-level — se usan demasiado a menudo para vivir dos niveles abajo. ls, unstage y repo bajan a subcomandos de grupos más generales. Mirror primary y replica se consolidan bajo una única superficie mirror para no tener que recordar en qué subcomando vive cada verbo.' },
+          { kind: 'h', text: 'fixes' },
+          { kind: 'p', text: 'Un montón de casos límite que llevaban tiempo molestándome: manejo de ramas en pull, remote link, unstage, rebase --root, amend después de un history rewrite, branch --orphan, y más combinaciones de flags de save. La mayoría eran bugs pequeños que toleraba; 0.5 también es una release de limpieza.' },
+          { kind: 'h', text: 'hacia dónde va' },
+          { kind: 'p', text: '0.6 va a empujar el lado de editor: una integración tipo LSP para que el escáner de secretos y el motor de gates aparezcan directamente en tu editor, antes del save. El formato declarativo de .toriignore es la base para eso.' }
+        ]
+      },
+      {
         id: 'cv-generator',
         title: 'CV Generator — preview en vivo, neumórfico, multi-CV',
         excerpt: 'Un editor de CVs en React + FastAPI con drag-and-drop, paletas neumórficas, layout dinámico narrow/wide/full, plantillas multi-CV y exportación PDF con Chromium headless.',

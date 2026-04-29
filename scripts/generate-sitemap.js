@@ -20,6 +20,7 @@ const SECTIONS = [
   { path: 'about', priority: '0.8', changefreq: 'monthly' },
   { path: 'devlog', priority: '0.8', changefreq: 'weekly' },
   { path: 'devlog/cv-generator', priority: '0.7', changefreq: 'monthly' },
+  { path: 'devlog/gitorii-0-5', priority: '0.7', changefreq: 'monthly' },
   { path: 'devlog/building-paskidev', priority: '0.7', changefreq: 'monthly' },
   { path: 'devlog/gitorii', priority: '0.7', changefreq: 'monthly' },
   { path: 'devlog/gate', priority: '0.7', changefreq: 'monthly' },

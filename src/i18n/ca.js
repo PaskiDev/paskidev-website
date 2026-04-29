@@ -117,6 +117,29 @@ export const ca = {
     empty: 'encara no hi ha entrades.',
     entries: [
       {
+        id: 'gitorii-0-5',
+        title: 'Gitorii 0.5 — overlay d\'ignore privat, gates declaratius, CLI més neta',
+        excerpt: 'La release més gran des de la 0.1: un overlay .toriignore.local privat per màquina, gates declaratius [secrets]/[size]/[hooks], notificador d\'updates i una superfície de comandes més afilada.',
+        body: [
+          { kind: 'p', text: '0.5 és la release més gran des de la primera. La major part va de tractar les regles d\'ignore i els gates pre-save com a configuració amb forma real — no una llista plana de globs — i donar a cada developer un overlay privat per mantenir regles locals fora del repo públic.' },
+          { kind: 'h', text: 'overlay privat: .toriignore.local' },
+          { kind: 'p', text: 'Un fitxer nou, .toriignore.local, viu al costat de .toriignore però mai es commiteja. Gitorii l\'auto-gitignora i el mergeja a sobre del públic en runtime. Els límits de mida locals més estrictes sobreescriuen els públics, així pots mantenir una política personal més dura sense imposar-la a la resta de l\'equip.' },
+          { kind: 'p', text: 'El cas d\'ús és concret: vull que la meva màquina rebutgi guardar qualsevol cosa que compleixi un regex propi, o bloquejar fitxers de més de 100 KB en una carpeta concreta, sense contaminar el .toriignore compartit que es tragina tothom.' },
+          { kind: 'h', text: 'torii ignore add | secret | list' },
+          { kind: 'p', text: 'Editar fitxers d\'ignore a mà està bé fins que ho fas deu vegades al dia. El nou grup de comandes "torii ignore" gestiona regles des de la CLI: add per a globs normals, secret per a patrons sensibles, list per mostrar el conjunt mergeat. El subcomandament secret va per defecte al fitxer .local, així que has de demanar explícitament amb --public per fer pública una pattern que serveix d\'esquer per recon — i llança un warning abans d\'escriure.' },
+          { kind: 'h', text: 'gates declaratius' },
+          { kind: 'p', text: 'El fitxer .toriignore creix ara amb tres seccions estructurades: [secrets] per a regles de regex de secrets custom, [size] per a límits de mida per path, i [hooks] per a comandes shell que corren com a gates pre-save o pre-sync. Tot el pipeline pre-save és declaratiu ja — sense hooks de shell amagats, sense fitxer de config a part. El mateix escàner que enxampa API keys i JWTs es pot estendre per repo sense forkar gitorii.' },
+          { kind: 'h', text: 'notificador d\'updates' },
+          { kind: 'p', text: 'Tant la CLI com el TUI consulten crates.io per versions noves i mostren un banner. El TUI el posa a la capçalera, la CLI l\'imprimeix a la següent execució. Prou discret per ignorar-lo, prou visible perquè t\'assabentis de l\'upgrade.' },
+          { kind: 'h', text: 'superfície de comandes més afilada' },
+          { kind: 'p', text: 'He promocionat blame, scan i cherry-pick a comandes top-level — s\'usen massa sovint per viure dos nivells avall. ls, unstage i repo baixen a subcomandaments de grups més generals. Mirror primary i replica es consoliden sota una única superfície mirror per no haver de recordar en quin subcomandament viu cada verb.' },
+          { kind: 'h', text: 'fixes' },
+          { kind: 'p', text: 'Un munt de casos límit que portaven temps molestant-me: gestió de branques en pull, remote link, unstage, rebase --root, amend després d\'un history rewrite, branch --orphan, i més combinacions de flags de save. La majoria eren bugs petits que tolerava; 0.5 també és una release de neteja.' },
+          { kind: 'h', text: 'cap a on va' },
+          { kind: 'p', text: '0.6 anirà a empènyer el costat d\'editor: una integració tipus LSP perquè l\'escàner de secrets i el motor de gates apareguin directament al teu editor, abans del save. El format declaratiu de .toriignore és la base per a això.' }
+        ]
+      },
+      {
         id: 'cv-generator',
         title: 'CV Generator — preview en viu, neumòrfic, multi-CV',
         excerpt: 'Un editor de CVs en React + FastAPI amb drag-and-drop, paletes neumòrfiques, layout dinàmic narrow/wide/full, plantilles multi-CV i exportació PDF amb Chromium headless.',

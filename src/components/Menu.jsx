@@ -56,6 +56,7 @@ const PROJECT_LINKS = {
 const DEVLOG_DATES = {
   'building-paskidev': '2026-04-27',
   'gitorii': '2026-04-23',
+  'gitorii-0-5': '2026-04-28',
   'gate': '2026-04-15',
   'cv-generator': '2026-04-29'
 }
@@ -64,6 +65,7 @@ const DEVLOG_DATES = {
 const DEVLOG_TO_PROJECT = {
   'building-paskidev': 'paskidev',
   'gitorii': 'gitorii',
+  'gitorii-0-5': 'gitorii',
   'gate': 'gate',
   'cv-generator': 'cv-generator'
 }

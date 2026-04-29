@@ -117,6 +117,29 @@ export const zh = {
     empty: '尚无记录。',
     entries: [
       {
+        id: 'gitorii-0-5',
+        title: 'Gitorii 0.5 — 私有忽略叠层、声明式门控、更紧凑的 CLI',
+        excerpt: '自 0.1 以来最大的版本: 机器私有的 .toriignore.local 叠层、声明式的 [secrets]/[size]/[hooks] 门控、更新提示器,以及收紧的命令面。',
+        body: [
+          { kind: 'p', text: '0.5 是自第一个版本以来最大的更新。核心是把忽略规则和保存前门控当作有结构的配置 — 不是扁平的 glob 列表 — 并给每个开发者一个私有叠层,把机器本地的规则挡在公共仓库之外。' },
+          { kind: 'h', text: '私有叠层: .toriignore.local' },
+          { kind: 'p', text: '新文件 .toriignore.local 与 .toriignore 并存,但永远不会被提交。Gitorii 自动 gitignore 它,并在运行时合并到公共文件之上。本地更严格的大小限制覆盖公共设置,所以你可以保留更严格的个人策略而不强加给团队其他人。' },
+          { kind: 'p', text: '使用场景很具体: 我希望我的机器拒绝保存匹配自定义正则的任何东西,或在某个文件夹内屏蔽超过 100 KB 的文件,而不污染所有人都拉取的共享 .toriignore。' },
+          { kind: 'h', text: 'torii ignore add | secret | list' },
+          { kind: 'p', text: '手动编辑忽略文件没问题,直到你一天做十次。新的 "torii ignore" 命令组从 CLI 管理规则: add 用于普通 glob,secret 用于敏感模式,list 显示合并后的规则集。secret 子命令默认写入 .local 文件,所以你必须用 --public 显式选择把会成为侦察诱饵的模式公开 — 写入前会打印警告。' },
+          { kind: 'h', text: '声明式门控' },
+          { kind: 'p', text: '.toriignore 文件现在多了三个结构化的小节: [secrets] 用于自定义正则秘密规则,[size] 用于按路径的大小限制,[hooks] 用于作为保存前或同步前门控运行的 shell 命令。整个保存前流水线现在都是声明式的 — 没有隐藏的 shell hook 接线,没有独立的配置文件。捕获 API key 和 JWT 的同一扫描器,可以在仓库范围内扩展而无需 fork gitorii。' },
+          { kind: 'h', text: '更新提示器' },
+          { kind: 'p', text: 'CLI 和 TUI 都会查询 crates.io 检查新版本并显示横幅。TUI 把它放在头部,CLI 在下次运行时打印。安静到可以忽略,显著到能让你真正注意到升级。' },
+          { kind: 'h', text: '更紧凑的命令面' },
+          { kind: 'p', text: '我把 blame、scan 和 cherry-pick 提升到顶级命令 — 它们使用得太频繁,不该住在两层之下。ls、unstage 和 repo 被降级为更通用组的子命令。mirror primary 和 replica 整合到单一的 mirror 面下,这样我就不必记住哪个动词住在哪个子命令里。' },
+          { kind: 'h', text: '修复' },
+          { kind: 'p', text: '一堆我容忍已久的边缘情况终于落地: pull 分支处理、remote link、unstage、rebase --root、history rewrite 之后的 amend、branch --orphan,以及更多 save 标志组合。大多数是我一直忍受的小 bug;0.5 也是一次清理版本。' },
+          { kind: 'h', text: '走向何方' },
+          { kind: 'p', text: '0.6 将向编辑器侧推进: 一个类 LSP 的集成,让秘密扫描器和门控引擎在保存事件之前直接出现在你的编辑器里。.toriignore 的声明式格式就是它的基础。' }
+        ]
+      },
+      {
         id: 'cv-generator',
         title: 'CV Generator — 实时预览、新拟物、多份 CV',
         excerpt: '一个用 React + FastAPI 写的 CV 编辑器,支持拖拽、新拟物调色板、动态 narrow/wide/full 布局、多份 CV 模板和 Chromium 无头 PDF 导出。',

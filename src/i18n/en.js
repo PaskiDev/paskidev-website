@@ -117,6 +117,29 @@ export const en = {
     empty: 'nothing logged yet.',
     entries: [
       {
+        id: 'gitorii-0-5',
+        title: 'Gitorii 0.5 — private ignore overlay, declarative gates, tighter CLI',
+        excerpt: 'The biggest release since 0.1: a machine-private .toriignore.local overlay, declarative [secrets]/[size]/[hooks] gates, an update notifier, and a tightened command surface.',
+        body: [
+          { kind: 'p', text: '0.5 is the biggest release since the first one. The bulk of it is about treating ignore rules and pre-save gates as configuration with real shape — not a flat list of globs — and giving each developer a private overlay so they can keep machine-local rules out of the public repo.' },
+          { kind: 'h', text: 'private overlay: .toriignore.local' },
+          { kind: 'p', text: 'A new file, .toriignore.local, lives next to .toriignore but never gets committed. Gitorii auto-gitignores it and merges it on top of the public file at runtime. Tighter local size limits override the public ones, so you can keep a stricter personal policy without forcing it on the rest of the team.' },
+          { kind: 'p', text: 'The use case is concrete: I want my own machine to refuse to save anything matching a custom regex, or to block files above 100 KB in a particular folder, without polluting the shared .toriignore that everybody pulls.' },
+          { kind: 'h', text: 'torii ignore add | secret | list' },
+          { kind: 'p', text: 'Editing ignore files by hand is fine until you do it ten times a day. The new "torii ignore" command group manages rules from the CLI: add for plain globs, secret for sensitive patterns, list to show the merged rule set. The secret subcommand defaults to the .local file, so you have to opt into making a recon-bait pattern public via --public — which prints a warning before writing.' },
+          { kind: 'h', text: 'declarative gates' },
+          { kind: 'p', text: 'The .toriignore file now grows three structured sections: [secrets] for custom regex secret rules, [size] for per-path size limits, and [hooks] for shell commands that run as pre-save or pre-sync gates. The whole pre-save pipeline is declarative now — no shell hook plumbing, no separate config file. The same scanner that catches API keys and JWTs can be extended per repo without forking gitorii.' },
+          { kind: 'h', text: 'update notifier' },
+          { kind: 'p', text: 'Both the CLI and the TUI check crates.io for newer versions and surface a banner. The TUI puts it in the header, the CLI prints it on next run. Quiet enough to ignore, loud enough that you actually notice the upgrade.' },
+          { kind: 'h', text: 'tighter command surface' },
+          { kind: 'p', text: 'I promoted blame, scan and cherry-pick to top-level commands — they get used too often to live two levels deep. ls, unstage and repo got demoted to subcommands of more general groups. Mirror primary and replica got consolidated under a single mirror surface so I do not have to remember which subcommand the verb lives on.' },
+          { kind: 'h', text: 'fixes' },
+          { kind: 'p', text: 'A pile of edge cases finally landed: pull branch handling, remote link, unstage, rebase --root, amend after a history rewrite, branch --orphan, and more save flag combinations. Most of these were small bugs I had been tolerating; 0.5 is also a cleanup release.' },
+          { kind: 'h', text: 'where it is going' },
+          { kind: 'p', text: '0.6 is going to push on the editor side: an LSP-style integration so the secret scanner and gate engine can show up directly in your editor, before the save event. The declarative .toriignore format is the foundation for that.' }
+        ]
+      },
+      {
         id: 'cv-generator',
         title: 'CV Generator — live-preview, neumorphic, multi-CV',
         excerpt: 'A React + FastAPI CV editor with drag-and-drop, neumorphic palettes, dynamic narrow/wide/full layout, multi-CV templates and Chromium-headless PDF export.',

@@ -117,6 +117,29 @@ export const ja = {
     empty: 'まだ記録はありません。',
     entries: [
       {
+        id: 'gitorii-0-5',
+        title: 'Gitorii 0.5 — プライベート無視オーバーレイ、宣言的ゲート、引き締まった CLI',
+        excerpt: '0.1 以来最大のリリース: マシン専用の .toriignore.local オーバーレイ、宣言的な [secrets]/[size]/[hooks] ゲート、アップデート通知、そして整理されたコマンド表面。',
+        body: [
+          { kind: 'p', text: '0.5 は最初のリリース以来、最も大きな更新です。中心にあるのは、無視ルールと保存前ゲートを「平坦な glob のリスト」ではなく、形のある設定として扱うこと、そして各開発者にプライベートなオーバーレイを与え、マシン固有のルールを公開リポから外せるようにすることです。' },
+          { kind: 'h', text: 'プライベートオーバーレイ: .toriignore.local' },
+          { kind: 'p', text: '新しいファイル .toriignore.local は .toriignore の隣に置かれますが、コミットされません。Gitorii が自動で gitignore し、実行時に公開ファイルの上にマージします。ローカルでより厳しいサイズ制限は公開設定を上書きするので、チーム全体に押し付けることなく、個人のより厳格なポリシーを保てます。' },
+          { kind: 'p', text: 'ユースケースは具体的です: 自分のマシンには、特定の正規表現に一致するものは保存させない、あるいは特定のフォルダで 100 KB を超えるファイルをブロックさせたい。共有の .toriignore を汚さずに。' },
+          { kind: 'h', text: 'torii ignore add | secret | list' },
+          { kind: 'p', text: '無視ファイルを手で編集するのは、一日に十回もやるまでは平気です。新しい "torii ignore" コマンド群は CLI からルールを管理します: 通常の glob には add、機密パターンには secret、マージ後のルール一式を表示するには list。secret サブコマンドはデフォルトで .local ファイルに書き込むので、recon の餌になるパターンを公開するには明示的に --public が必要で、書き込み前に警告を出します。' },
+          { kind: 'h', text: '宣言的ゲート' },
+          { kind: 'p', text: '.toriignore に新しく構造化された 3 つのセクションが入りました: カスタム正規表現の秘密ルール用 [secrets]、パスごとのサイズ制限用 [size]、保存前および同期前のゲートとして実行されるシェルコマンド用 [hooks]。保存前パイプライン全体が宣言的になり、別の設定ファイルや裏の shell hook 配線は不要です。API キーや JWT を捕まえる同じスキャナを、gitorii をフォークせずにリポ単位で拡張できます。' },
+          { kind: 'h', text: 'アップデート通知' },
+          { kind: 'p', text: 'CLI も TUI も crates.io を確認して新しいバージョンがあればバナーを出します。TUI ではヘッダー、CLI では次回実行時に表示。無視できるくらい控えめで、見逃さない程度に目立つ。' },
+          { kind: 'h', text: '引き締まったコマンド表面' },
+          { kind: 'p', text: 'blame、scan、cherry-pick はトップレベルに昇格しました — 二階層下にあるには使う頻度が高すぎます。ls、unstage、repo はより一般的なグループのサブコマンドに降格。mirror primary と replica は単一の mirror インターフェースに統合され、どのサブコマンドにどの動詞が住んでいるかを覚える必要がなくなりました。' },
+          { kind: 'h', text: '修正' },
+          { kind: 'p', text: '長く我慢していたエッジケースが多数着地: pull のブランチ処理、remote link、unstage、rebase --root、history rewrite 後の amend、branch --orphan、save のフラグ組み合わせなど。ほとんどは小さなバグでしたが、0.5 はクリーンアップリリースでもあります。' },
+          { kind: 'h', text: '今後' },
+          { kind: 'p', text: '0.6 はエディタ側を押し進める予定です: LSP 風の統合で、保存イベントの前にエディタ内に直接、シークレットスキャナとゲートエンジンを表示する。.toriignore の宣言的フォーマットがその基盤です。' }
+        ]
+      },
+      {
         id: 'cv-generator',
         title: 'CV Generator — ライブプレビュー、ニューモーフィック、マルチCV',
         excerpt: 'React + FastAPI で書いた CV エディタ。ドラッグ&ドロップ、ニューモーフィックパレット、動的な narrow/wide/full レイアウト、マルチCVテンプレート、Chromium ヘッドレス PDF 出力。',

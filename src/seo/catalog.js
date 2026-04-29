@@ -114,42 +114,49 @@ const DEVLOG_BY_LANG = {
     'cv-generator': { title: 'CV Generator — live-preview, neumorphic, multi-CV', description: 'A React + FastAPI CV editor with drag-and-drop, neumorphic palettes, dynamic narrow/wide/full layout, multi-CV templates and Chromium-headless PDF export.' },
     'building-paskidev': { title: 'Building paskidev.com', description: 'A landing page that pretends to be a universe. No routing, no scroll, no pages — just a single canvas you can talk to.' },
     'gitorii': { title: 'Gitorii — a human-first Git client', description: 'A Git client written in Rust with simplified verbs, a built-in secret scanner, snapshots, and multi-platform mirroring.' },
+    'gitorii-0-5': { title: 'Gitorii 0.5 — private ignore overlay, declarative gates, tighter CLI', description: 'The biggest release since 0.1: a machine-private .toriignore.local overlay, declarative [secrets]/[size]/[hooks] gates, an update notifier, and a tightened command surface.' },
     'gate': { title: 'Gate — a DSL for VCS workflow automation', description: 'Replacing Makefiles and CI/CD YAML with a small, readable language built around tasks, dependencies, and parallel execution.' }
   },
   es: {
     'cv-generator': { title: 'CV Generator — preview en vivo, neumórfico, multi-CV', description: 'Un editor de CVs en React + FastAPI con drag-and-drop, paletas neumórficas, layout dinámico narrow/wide/full, plantillas multi-CV y exportación PDF con Chromium headless.' },
     'building-paskidev': { title: 'Construyendo paskidev.com', description: 'Una landing que finge ser un universo. Sin routing, sin scroll, sin páginas — solo un canvas con el que puedes hablar.' },
     'gitorii': { title: 'Gitorii — un cliente Git centrado en el humano', description: 'Un cliente Git escrito en Rust con verbos simplificados, escáner de secretos integrado, snapshots y mirroring multi-plataforma.' },
+    'gitorii-0-5': { title: 'Gitorii 0.5 — overlay de ignore privado, gates declarativos, CLI más limpia', description: 'La release más grande desde la 0.1: un overlay .toriignore.local privado por máquina, gates declarativos [secrets]/[size]/[hooks], notificador de updates y una superficie de comandos más afilada.' },
     'gate': { title: 'Gate — un DSL para automatizar workflows de VCS', description: 'Reemplazando Makefiles y YAML de CI/CD por un lenguaje pequeño y legible construido alrededor de tareas, dependencias y ejecución paralela.' }
   },
   ca: {
     'cv-generator': { title: 'CV Generator — preview en viu, neumòrfic, multi-CV', description: 'Un editor de CVs en React + FastAPI amb drag-and-drop, paletes neumòrfiques, layout dinàmic narrow/wide/full, plantilles multi-CV i exportació PDF amb Chromium headless.' },
     'building-paskidev': { title: 'Construint paskidev.com', description: 'Una landing que fingeix ser un univers. Sense routing, sense scroll, sense pàgines — només un canvas amb el qual pots parlar.' },
     'gitorii': { title: 'Gitorii — un client Git centrat en l\'humà', description: 'Un client Git escrit en Rust amb verbs simplificats, escàner de secrets integrat, snapshots i mirroring multi-plataforma.' },
+    'gitorii-0-5': { title: 'Gitorii 0.5 — overlay d\'ignore privat, gates declaratius, CLI més neta', description: 'La release més gran des de la 0.1: un overlay .toriignore.local privat per màquina, gates declaratius [secrets]/[size]/[hooks], notificador d\'updates i una superfície de comandes més afilada.' },
     'gate': { title: 'Gate — un DSL per automatitzar fluxos de VCS', description: 'Reemplaçant Makefiles i YAML de CI/CD per un llenguatge petit i llegible construït al voltant de tasques, dependències i execució paral·lela.' }
   },
   ja: {
     'cv-generator': { title: 'CV Generator — ライブプレビュー、ニューモーフィック、マルチCV', description: 'React + FastAPI で書いた CV エディタ。ドラッグ&ドロップ、ニューモーフィックパレット、動的な narrow/wide/full レイアウト、マルチCVテンプレート、Chromium ヘッドレス PDF 出力。' },
     'building-paskidev': { title: 'paskidev.com を作る', description: '宇宙のふりをするランディングページ。ルーティングなし、スクロールなし、ページなし — ただ話しかけられる一枚のキャンバス。' },
     'gitorii': { title: 'Gitorii — 人間中心の Git クライアント', description: '簡素化された動詞、組み込みのシークレットスキャナ、スナップショット、マルチプラットフォームミラーリングを備えた Rust 製 Git クライアント。' },
+    'gitorii-0-5': { title: 'Gitorii 0.5 — プライベート無視オーバーレイ、宣言的ゲート、引き締まった CLI', description: '0.1 以来最大のリリース: マシン専用の .toriignore.local オーバーレイ、宣言的な [secrets]/[size]/[hooks] ゲート、アップデート通知、そして整理されたコマンド表面。' },
     'gate': { title: 'Gate — VCS ワークフロー自動化のための DSL', description: 'タスク、依存関係、並列実行を中心に組まれた小さく読みやすい言語で Makefile と CI/CD YAML を置き換える。' }
   },
   zh: {
     'cv-generator': { title: 'CV Generator — 实时预览、新拟物、多份 CV', description: '一个用 React + FastAPI 写的 CV 编辑器,支持拖拽、新拟物调色板、动态 narrow/wide/full 布局、多份 CV 模板和 Chromium 无头 PDF 导出。' },
     'building-paskidev': { title: '构建 paskidev.com', description: '一个伪装成宇宙的着陆页。无路由、无滚动、无页面 — 只有一个可以与之对话的画布。' },
     'gitorii': { title: 'Gitorii — 以人为本的 Git 客户端', description: '一款用 Rust 编写的 Git 客户端,具有简化的动词、内置密钥扫描器、快照和多平台镜像。' },
+    'gitorii-0-5': { title: 'Gitorii 0.5 — 私有忽略叠层、声明式门控、更紧凑的 CLI', description: '自 0.1 以来最大的版本: 机器私有的 .toriignore.local 叠层、声明式的 [secrets]/[size]/[hooks] 门控、更新提示器,以及收紧的命令面。' },
     'gate': { title: 'Gate — 用于 VCS 工作流自动化的 DSL', description: '用一种围绕任务、依赖和并行执行构建的小型可读语言替代 Makefile 和 CI/CD YAML。' }
   },
   ar: {
     'cv-generator': { title: 'CV Generator — معاينة فورية، نيومورفي، متعدد السير الذاتية', description: 'محرّر سير ذاتية بـ React + FastAPI مع سحب وإفلات، لوحات ألوان نيومورفية، تخطيط ديناميكي narrow/wide/full، قوالب لعدة سير ذاتية، وتصدير PDF عبر Chromium بلا واجهة.' },
     'building-paskidev': { title: 'بناء paskidev.com', description: 'صفحة هبوط تتظاهر بأنها كون. لا توجيه، لا تمرير، لا صفحات — فقط لوحة واحدة يمكنك التحدث إليها.' },
     'gitorii': { title: 'Gitorii — عميل Git يُولي الإنسان الأولوية', description: 'عميل Git مكتوب بـ Rust بأفعال مبسّطة، فاحص أسرار مدمج، لقطات، ونسخ متعدد المنصات.' },
+    'gitorii-0-5': { title: 'Gitorii 0.5 — طبقة تجاهل خاصة، بوابات تصريحية، وواجهة CLI أنحف', description: 'أكبر إصدار منذ 0.1: طبقة .toriignore.local خاصة بكل جهاز، بوابات تصريحية [secrets]/[size]/[hooks]، تنبيه تحديثات، وسطح أوامر مُحكَم.' },
     'gate': { title: 'Gate — لغة DSL لأتمتة سير عمل أنظمة التحكم بالإصدارات', description: 'استبدال ملفات Makefile وYAML الخاصة بـ CI/CD بلغة صغيرة قابلة للقراءة مبنية حول المهام والتبعيات والتنفيذ المتوازي.' }
   },
   uk: {
     'cv-generator': { title: 'CV Generator — живе прев\'ю, неоморфізм, кілька резюме', description: 'Редактор резюме на React + FastAPI з drag-and-drop, неоморфними палітрами, динамічним layout narrow/wide/full, шаблонами для кількох резюме та експортом у PDF через headless Chromium.' },
     'building-paskidev': { title: 'Будуємо paskidev.com', description: 'Лендінг, який вдає, що він всесвіт. Без роутингу, без скролу, без сторінок — лише одне полотно, з яким можна розмовляти.' },
     'gitorii': { title: 'Gitorii — Git-клієнт, орієнтований на людину', description: 'Git-клієнт, написаний на Rust, зі спрощеними дієсловами, вбудованим сканером секретів, снепшотами та мульти-платформним дзеркаленням.' },
+    'gitorii-0-5': { title: 'Gitorii 0.5 — приватний overlay ігнору, декларативні гейти, чистіша CLI', description: 'Найбільший реліз з 0.1: приватний для машини overlay .toriignore.local, декларативні гейти [secrets]/[size]/[hooks], нотифікатор оновлень та підтягнута поверхня команд.' },
     'gate': { title: 'Gate — DSL для автоматизації робочих процесів VCS', description: 'Заміна Makefile і CI/CD YAML маленькою читабельною мовою, побудованою навколо задач, залежностей і паралельного виконання.' }
   }
 }
@@ -201,6 +208,7 @@ const PROJECTS_BY_LANG = {
 
 // Stable per-entry dates
 const DEVLOG_DATES = {
+  'gitorii-0-5': '2026-04-28',
   'cv-generator': '2026-04-29',
   'building-paskidev': '2026-04-27',
   'gitorii': '2026-04-23',
@@ -297,6 +305,7 @@ const SECTIONS_ALL = [
   'about',
   'devlog',
   'devlog/cv-generator',
+  'devlog/gitorii-0-5',
   'devlog/building-paskidev',
   'devlog/gitorii',
   'devlog/gate',
