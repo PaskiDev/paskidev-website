@@ -8,9 +8,28 @@
 // React-three-fiber scenes mutate Three.js objects directly via useFrame and refs;
 // these mutations are intentional and orthogonal to React's render purity rules.
 
-import { Canvas, useFrame } from '@react-three/fiber'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useRef, forwardRef, useMemo, useState, useCallback, useEffect } from 'react'
 import * as THREE from 'three'
+import { useIsMobile } from '../hooks/useIsMobile'
+
+// Pause the render loop when the tab is hidden (saves CPU/battery, no visible regression)
+const VisibilityFrameLoop = () => {
+  const { invalidate, set, gl } = useThree()
+  useEffect(() => {
+    const handler = () => {
+      if (document.hidden) {
+        set({ frameloop: 'never' })
+      } else {
+        set({ frameloop: 'always' })
+        invalidate()
+      }
+    }
+    document.addEventListener('visibilitychange', handler)
+    return () => document.removeEventListener('visibilitychange', handler)
+  }, [invalidate, set, gl])
+  return null
+}
 
 // Star system types
 const SYSTEM_TYPES = {
@@ -1265,6 +1284,7 @@ function OrbitingPlanet({
 
 
 function SolarSystem({ systemType = null, onReady } = {}) {
+  const isMobile = useIsMobile()
   const [selectedSystemType, setSelectedSystemType] = useState(systemType)
   const [regenerateKey, setRegenerateKey] = useState(0)
   const [comets, setComets] = useState([])
@@ -1509,22 +1529,27 @@ function SolarSystem({ systemType = null, onReady } = {}) {
       <Canvas
         key={`canvas_${cameraSettings.zoom.toFixed(2)}`}
         orthographic
-        shadows
+        shadows={!isMobile}
+        dpr={isMobile ? [1, 1.5] : [1, 2]}
         camera={{
           position: cameraSettings.position,
           zoom: cameraSettings.zoom,
           near: 0.1,
           far: 1000
         }}
-        gl={{ 
+        gl={{
           clearColor: '#000000',
-          antialias: true,
-          shadowMap: { enabled: true, type: THREE.PCFSoftShadowMap }
+          antialias: !isMobile,
+          powerPreference: 'high-performance',
+          shadowMap: { enabled: !isMobile, type: THREE.PCFSoftShadowMap }
         }}
       >
-        
+
+        {/* Pause render loop when tab hidden */}
+        <VisibilityFrameLoop />
+
         {/* Subtle decorative background stars */}
-        <StarField count={3000} radius={300} />
+        <StarField count={isMobile ? 800 : 3000} radius={300} />
 
         {/* Nebula (random ~30% chance) */}
         {initialSystem.nebula && (
@@ -1639,11 +1664,11 @@ function SolarSystem({ systemType = null, onReady } = {}) {
               systemType={initialSystem.systemType}
               barycenter={[0, 0, 0]}
             />
-            <AsteroidBelt 
-              radiusX={initialSystem.asteroidBelt.radiusX} 
-              radiusY={initialSystem.asteroidBelt.radiusY} 
-              speed={initialSystem.asteroidBelt.speed} 
-              count={initialSystem.asteroidBelt.count}
+            <AsteroidBelt
+              radiusX={initialSystem.asteroidBelt.radiusX}
+              radiusY={initialSystem.asteroidBelt.radiusY}
+              speed={initialSystem.asteroidBelt.speed}
+              count={isMobile ? Math.min(20, initialSystem.asteroidBelt.count) : initialSystem.asteroidBelt.count}
               systemType={initialSystem.systemType}
               barycenter={[0, 0, 0]}
             />

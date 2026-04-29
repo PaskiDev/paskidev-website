@@ -224,9 +224,38 @@ const server = Bun.serve({
     // Static files (assets, robots.txt, sitemap.xml, manifest, og-image, etc.)
     const candidate = safeJoin(DIST, pathname)
     if (candidate) {
-      const file = Bun.file(candidate)
-      if (await file.exists()) {
-        return new Response(file, { headers: { ...cacheHeadersFor(pathname) } })
+      // Serve pre-compressed sibling (.br / .gz) when the client accepts it
+      const accept = req.headers.get('accept-encoding') || ''
+      const original = Bun.file(candidate)
+      if (await original.exists()) {
+        const baseHeaders = { ...cacheHeadersFor(pathname) }
+        if (accept.includes('br')) {
+          const br = Bun.file(`${candidate}.br`)
+          if (await br.exists()) {
+            return new Response(br, {
+              headers: {
+                ...baseHeaders,
+                'Content-Type': original.type,
+                'Content-Encoding': 'br',
+                Vary: 'Accept-Encoding'
+              }
+            })
+          }
+        }
+        if (accept.includes('gzip')) {
+          const gz = Bun.file(`${candidate}.gz`)
+          if (await gz.exists()) {
+            return new Response(gz, {
+              headers: {
+                ...baseHeaders,
+                'Content-Type': original.type,
+                'Content-Encoding': 'gzip',
+                Vary: 'Accept-Encoding'
+              }
+            })
+          }
+        }
+        return new Response(original, { headers: baseHeaders })
       }
     }
 

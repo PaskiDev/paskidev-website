@@ -40,11 +40,15 @@ const Analytics = () => {
   const { status } = useConsent()
   const { pathname } = useLocation()
 
-  // Inject GA only when consent is accepted (and never on prerender)
+  // Inject GA only when consent is accepted (and never on prerender). Defer until idle so
+  // gtag.js does not contend with FCP/LCP work.
   useEffect(() => {
     if (typeof navigator !== 'undefined' && /ReactSnap/i.test(navigator.userAgent)) return
     if (status !== CONSENT_ACCEPTED) return
-    injectGtag()
+    const schedule = window.requestIdleCallback || ((cb) => setTimeout(cb, 500))
+    const cancel = window.cancelIdleCallback || clearTimeout
+    const handle = schedule(() => injectGtag(), { timeout: 3000 })
+    return () => cancel(handle)
   }, [status])
 
   // Emit page_view on SPA route changes (only after consent + gtag is ready)

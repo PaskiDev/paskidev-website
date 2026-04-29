@@ -48,8 +48,18 @@ const replaceHreflangTags = (alternates) => {
 
 function SolarSystemPage({ initialDrawer = null }) {
   const [api, setApi] = useState(null)
+  const [sceneReady, setSceneReady] = useState(false)
   const { pathname } = useLocation()
   const { i18n } = useTranslation()
+
+  // Defer the WebGL scene until the browser is idle so it doesn't block FCP/LCP/TBT.
+  useEffect(() => {
+    if (isPrerender) return
+    const schedule = window.requestIdleCallback || ((cb) => setTimeout(cb, 200))
+    const cancel = window.cancelIdleCallback || clearTimeout
+    const handle = schedule(() => setSceneReady(true), { timeout: 1500 })
+    return () => cancel(handle)
+  }, [])
 
   // Sync title + meta + hreflang with the current route so react-snap captures them per page
   useEffect(() => {
@@ -75,7 +85,7 @@ function SolarSystemPage({ initialDrawer = null }) {
 
   return (
     <>
-      {!isPrerender && (
+      {!isPrerender && sceneReady && (
         <Suspense fallback={null}>
           <SolarSystem onReady={setApi} />
         </Suspense>
