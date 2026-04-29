@@ -10,6 +10,15 @@ import { useTranslation } from 'react-i18next'
 import { Github, Gitlab, Globe, Package, ExternalLink, Menu as MenuIcon, X } from 'lucide-react'
 import { useIsMobile } from '../hooks/useIsMobile'
 import { SUPPORTED_LANGS } from '../i18n'
+import { parsePath as parseSeoPath, DEFAULT_LANG } from '../seo/catalog'
+
+const buildLangSwitchUrl = (pathname, targetLang) => {
+  const { section, id } = parseSeoPath(pathname)
+  let sectionPath = ''
+  if (section) sectionPath = id ? `${section}/${id}` : section
+  if (targetLang === DEFAULT_LANG) return sectionPath ? `/${sectionPath}` : '/'
+  return sectionPath ? `/${targetLang}/${sectionPath}` : `/${targetLang}`
+}
 
 const LANG_LABELS = { en: 'EN', es: 'ES', ja: 'JA', ca: 'CA', zh: 'ZH', ar: 'AR', uk: 'UK' }
 
@@ -51,21 +60,28 @@ const DEVLOG_DATES = {
   'cv-generator': '2026-04-29'
 }
 
-
-// Parse pathname → { section, id } for /about, /devlog[/:id], /projects[/:id]
-const parsePath = (pathname) => {
-  const parts = pathname.split('/').filter(Boolean)
-  if (parts.length === 0) return { section: null, id: null }
-  const section = ['about', 'devlog', 'projects'].includes(parts[0]) ? parts[0] : null
-  const id = parts[1] ? decodeURIComponent(parts[1]) : null
-  return { section, id }
+// Map devlog id → project id (for "view project" link at end of articles)
+const DEVLOG_TO_PROJECT = {
+  'building-paskidev': 'paskidev',
+  'gitorii': 'gitorii',
+  'gate': 'gate',
+  'cv-generator': 'cv-generator'
 }
 
+
+// Parse pathname → { section, id } for /about, /devlog[/:id], /projects[/:id]
 const Menu = () => {
   const { t, i18n } = useTranslation()
   const navigate = useNavigate()
   const { pathname } = useLocation()
-  const { section: active, id: routeId } = parsePath(pathname)
+  const { lang: routeLang, section: active, id: routeId } = parseSeoPath(pathname)
+  // Section paths are prefixed with the current lang (empty when default lang)
+  const langPrefix = routeLang === DEFAULT_LANG ? '' : `/${routeLang}`
+  const navTo = (section, id) => {
+    if (!section) return navigate(langPrefix || '/')
+    const tail = id ? `/${section}/${id}` : `/${section}`
+    navigate(`${langPrefix}${tail}`)
+  }
   const isMobile = useIsMobile()
   const [hamburgerOpen, setHamburgerOpen] = useState(false)
   const currentLang = (i18n.resolvedLanguage || i18n.language || 'en').split('-')[0]
@@ -92,29 +108,27 @@ const Menu = () => {
   useEffect(() => {
     const onKey = (e) => {
       if (e.key !== 'Escape') return
-      if (devlogId || projectId) {
-        navigate(`/${active}`)
-      } else if (active) {
-        navigate('/')
-      }
+      if (devlogId || projectId) navTo(active)
+      else if (active) navTo(null)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [active, devlogId, projectId, navigate])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [active, devlogId, projectId])
 
   const toggle = (id) => {
     setHamburgerOpen(false)
-    if (active === id) navigate('/')
-    else navigate(`/${id}`)
+    if (active === id) navTo(null)
+    else navTo(id)
   }
   const close = () => {
-    if (devlogId || projectId) navigate(`/${active}`)
-    else navigate('/')
+    if (devlogId || projectId) navTo(active)
+    else navTo(null)
   }
-  const selectDevlog = (id) => navigate(`/devlog/${id}`)
-  const backToDevlog = () => navigate('/devlog')
-  const selectProject = (id) => navigate(`/projects/${id}`)
-  const backToProjects = () => navigate('/projects')
+  const selectDevlog = (id) => navTo('devlog', id)
+  const backToDevlog = () => navTo('devlog')
+  const selectProject = (id) => navTo('projects', id)
+  const backToProjects = () => navTo('projects')
 
   const selectedEntry = devlogId ? devlogEntries.find(e => e.id === devlogId) : null
   const selectedProject = projectId ? projectsItems.find(p => p.id === projectId) : null
@@ -235,7 +249,11 @@ const Menu = () => {
                     return (
                       <button
                         key={code}
-                        onClick={() => i18n.changeLanguage(code)}
+                        onClick={() => {
+                          i18n.changeLanguage(code)
+                          navigate(buildLangSwitchUrl(pathname, code))
+                          setHamburgerOpen(false)
+                        }}
                         style={{
                           padding: '6px 12px',
                           borderRadius: 999,
@@ -269,7 +287,15 @@ const Menu = () => {
         {active === 'about' && <AboutBody body={aboutBody} />}
         {active === 'devlog' && (
           selectedEntry
-            ? <DevlogArticle entry={selectedEntry} onBack={backToDevlog} backLabel={t('nav.backToDevlog')} />
+            ? <DevlogArticle
+                entry={selectedEntry}
+                onBack={backToDevlog}
+                backLabel={t('nav.backToDevlog')}
+                projectId={DEVLOG_TO_PROJECT[selectedEntry.id]}
+                hasProject={projectsItems.some(p => p.id === DEVLOG_TO_PROJECT[selectedEntry.id])}
+                onGoToProject={selectProject}
+                viewProjectLabel={t('nav.viewProject')}
+              />
             : <DevlogList entries={devlogEntries} onSelect={selectDevlog} emptyLabel={t('devlog.empty')} />
         )}
         {active === 'projects' && (
@@ -465,7 +491,7 @@ const DevlogList = ({ entries, onSelect, emptyLabel }) => {
   )
 }
 
-const DevlogArticle = ({ entry, onBack, backLabel }) => (
+const DevlogArticle = ({ entry, onBack, backLabel, projectId, hasProject, onGoToProject, viewProjectLabel }) => (
   <div>
     <button
       onClick={onBack}
@@ -512,6 +538,31 @@ const DevlogArticle = ({ entry, onBack, backLabel }) => (
       }
       return null
     })}
+    {hasProject && projectId && (
+      <div style={{ marginTop: 24, paddingTop: 16, borderTop: '1px solid rgba(255,255,255,0.1)' }}>
+        <button
+          onClick={() => onGoToProject(projectId)}
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 6,
+            fontSize: 12,
+            padding: '6px 14px',
+            borderRadius: 999,
+            color: '#fff',
+            background: 'rgba(255,255,255,0.16)',
+            border: '1px solid rgba(255,255,255,0.32)',
+            cursor: 'pointer',
+            fontFamily: 'inherit',
+            letterSpacing: 0.5,
+            fontWeight: 500
+          }}
+        >
+          <ExternalLink size={12} strokeWidth={2} />
+          {viewProjectLabel}
+        </button>
+      </div>
+    )}
   </div>
 )
 

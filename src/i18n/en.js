@@ -35,8 +35,13 @@ export const en = {
     today: 'today'
   },
   cookies: {
-    message: 'we use a small cookie to remember your language preference. nothing else, no tracking.',
-    accept: 'ok'
+    message: 'this site uses a strictly necessary cookie for your language preference. with your consent, we also load Google Analytics to understand traffic.',
+    accept: 'accept analytics',
+    reject: 'reject',
+    manage: 'manage cookies',
+    statusAccepted: 'analytics enabled',
+    statusRejected: 'analytics disabled',
+    revoke: 'revoke consent'
   },
   nav: {
     about: 'about me',
@@ -44,6 +49,7 @@ export const en = {
     projects: 'projects',
     backToDevlog: '← back to devlog',
     backToProjects: '← back to projects',
+    viewProject: 'view project',
     close: 'close'
   },
   about: {

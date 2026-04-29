@@ -5,14 +5,26 @@
  */
 
 import { useState, useEffect, useRef, useCallback } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { SUPPORTED_LANGS } from '../i18n'
+import { parsePath, DEFAULT_LANG } from '../seo/catalog'
+
+const buildLangUrl = (pathname, targetLang) => {
+  const { section, id } = parsePath(pathname)
+  let sectionPath = ''
+  if (section) sectionPath = id ? `${section}/${id}` : section
+  if (targetLang === DEFAULT_LANG) return sectionPath ? `/${sectionPath}` : '/'
+  return sectionPath ? `/${targetLang}/${sectionPath}` : `/${targetLang}`
+}
 
 const PROMPT = '> '
 const HISTORY_LIMIT = 200
 
 const Console = ({ api }) => {
   const { t, i18n } = useTranslation()
+  const navigate = useNavigate()
+  const { pathname } = useLocation()
   const [open, setOpen] = useState(false)
   const [input, setInput] = useState('')
   const [lines, setLines] = useState([])
@@ -76,6 +88,7 @@ const Console = ({ api }) => {
         const code = (args[0] || '').toLowerCase()
         if (SUPPORTED_LANGS.includes(code)) {
           i18n.changeLanguage(code)
+          navigate(buildLangUrl(pathname, code))
           append('out', t('console.langSet', { lang: code }))
         } else {
           append('err', t('console.langUnknown', { code }))
@@ -91,7 +104,7 @@ const Console = ({ api }) => {
       default:
         append('err', t('console.unknownCommand', { name }))
     }
-  }, [api, append, t, i18n])
+  }, [api, append, t, i18n, navigate, pathname])
 
   useEffect(() => {
     const onKey = (e) => {

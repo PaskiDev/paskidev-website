@@ -35,8 +35,13 @@ export const ja = {
     today: '本日'
   },
   cookies: {
-    message: '言語設定を覚えておくために小さなクッキーを使用しています。それだけで、トラッキングはしません。',
-    accept: 'ok'
+    message: 'このサイトは言語設定のために必要不可欠なクッキーを使用します。同意いただければ、トラフィック分析のために Google Analytics も読み込みます。',
+    accept: '分析を許可',
+    reject: '拒否',
+    manage: 'クッキーを管理',
+    statusAccepted: '分析: 有効',
+    statusRejected: '分析: 無効',
+    revoke: '同意を取り消す'
   },
   nav: {
     about: '私について',
@@ -44,6 +49,7 @@ export const ja = {
     projects: 'プロジェクト',
     backToDevlog: '← 開発ログに戻る',
     backToProjects: '← プロジェクトに戻る',
+    viewProject: 'プロジェクトを見る',
     close: '閉じる'
   },
   about: {

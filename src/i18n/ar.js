@@ -35,8 +35,13 @@ export const ar = {
     today: 'اليوم'
   },
   cookies: {
-    message: 'نستخدم ملف تعريف ارتباط صغيراً لتذكّر تفضيل لغتك. لا شيء آخر، ولا تتبّع.',
-    accept: 'حسناً'
+    message: 'يستخدم هذا الموقع ملف تعريف ارتباط ضرورياً صارماً لتذكّر تفضيل لغتك. وبموافقتك، نُحمّل أيضاً Google Analytics لفهم حركة الزيارات.',
+    accept: 'قبول التحليلات',
+    reject: 'رفض',
+    manage: 'إدارة الكوكيز',
+    statusAccepted: 'التحليلات مفعّلة',
+    statusRejected: 'التحليلات معطّلة',
+    revoke: 'سحب الموافقة'
   },
   nav: {
     about: 'عنّي',
@@ -44,6 +49,7 @@ export const ar = {
     projects: 'المشاريع',
     backToDevlog: '← العودة إلى سجل التطوير',
     backToProjects: '← العودة إلى المشاريع',
+    viewProject: 'عرض المشروع',
     close: 'إغلاق'
   },
   about: {

@@ -1293,12 +1293,13 @@ function SolarSystem({ systemType = null, onReady } = {}) {
 
     const vw = typeof window !== 'undefined' ? window.innerWidth : 1280
     const vh = typeof window !== 'undefined' ? window.innerHeight : 720
-    // Iso camera (20,15,20) compresses Y by ~cos(asin(15/sqrt(20²+15²+20²)))
-    // Empirically the viewport-units-per-screen-pixel ratio is ~1/zoom on both axes,
-    // but the system extends roughly equally on X and Z in screen space. Use min of two budgets.
-    const zoomByWidth = vw / (extent * 3.0)
-    const zoomByHeight = vh / (extent * 2.6)
-    const zoom = Math.max(4, Math.min(18, Math.min(zoomByWidth, zoomByHeight)))
+    const isMobile = vw <= 768
+    // Less padding on mobile → system fills more of the viewport.
+    const wMul = isMobile ? 2.0 : 3.0
+    const hMul = isMobile ? 1.8 : 2.6
+    const zoomByWidth = vw / (extent * wMul)
+    const zoomByHeight = vh / (extent * hMul)
+    const zoom = Math.max(4, Math.min(24, Math.min(zoomByWidth, zoomByHeight)))
     return { position: [20, 15, 20], zoom, extent }
   }, [initialSystem])
 

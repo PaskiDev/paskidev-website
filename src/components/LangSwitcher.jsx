@@ -5,16 +5,29 @@
  */
 
 import { useTranslation } from 'react-i18next'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { SUPPORTED_LANGS } from '../i18n'
 import { useIsMobile } from '../hooks/useIsMobile'
+import { parsePath, DEFAULT_LANG } from '../seo/catalog'
 
 const LANG_LABELS = { en: 'EN', es: 'ES', ja: 'JA', ca: 'CA', zh: 'ZH', ar: 'AR', uk: 'UK' }
 
 const ITEM_WIDTH = 38
 const PAD = 4
 
+// Build URL for switching to `targetLang` while keeping the current section
+const buildSwitchUrl = (pathname, targetLang) => {
+  const { section, id } = parsePath(pathname)
+  let sectionPath = ''
+  if (section) sectionPath = id ? `${section}/${id}` : section
+  if (targetLang === DEFAULT_LANG) return sectionPath ? `/${sectionPath}` : '/'
+  return sectionPath ? `/${targetLang}/${sectionPath}` : `/${targetLang}`
+}
+
 const LangSwitcher = () => {
   const { i18n } = useTranslation()
+  const navigate = useNavigate()
+  const { pathname } = useLocation()
   const isMobile = useIsMobile()
   if (isMobile) return null
   const current = (i18n.resolvedLanguage || i18n.language || 'en').split('-')[0]
@@ -63,7 +76,10 @@ const LangSwitcher = () => {
         return (
           <button
             key={code}
-            onClick={() => i18n.changeLanguage(code)}
+            onClick={() => {
+              i18n.changeLanguage(code)
+              navigate(buildSwitchUrl(pathname, code))
+            }}
             style={{
               position: 'relative',
               width: ITEM_WIDTH,

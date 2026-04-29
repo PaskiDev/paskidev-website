@@ -35,8 +35,13 @@ export const uk = {
     today: 'сьогодні'
   },
   cookies: {
-    message: 'ми використовуємо невелику cookie, щоб запам\'ятати ваш вибір мови. нічого більше, без трекінгу.',
-    accept: 'ok'
+    message: 'цей сайт використовує суворо необхідну cookie для запам\'ятовування вашої мови. за вашою згодою ми також завантажуємо Google Analytics для розуміння трафіку.',
+    accept: 'прийняти аналітику',
+    reject: 'відхилити',
+    manage: 'керування cookie',
+    statusAccepted: 'аналітика увімкнена',
+    statusRejected: 'аналітика вимкнена',
+    revoke: 'відкликати згоду'
   },
   nav: {
     about: 'про мене',
@@ -44,6 +49,7 @@ export const uk = {
     projects: 'проєкти',
     backToDevlog: '← назад до девлогу',
     backToProjects: '← назад до проєктів',
+    viewProject: 'переглянути проєкт',
     close: 'закрити'
   },
   about: {

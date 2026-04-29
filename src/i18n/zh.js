@@ -35,8 +35,13 @@ export const zh = {
     today: '今日'
   },
   cookies: {
-    message: '我们使用一个小 cookie 来记住您的语言偏好。仅此而已,无追踪。',
-    accept: 'ok'
+    message: '本站为记住您的语言偏好使用一个严格必要的 cookie。在您同意的前提下,我们也会加载 Google Analytics 来了解访问情况。',
+    accept: '接受分析',
+    reject: '拒绝',
+    manage: '管理 cookie',
+    statusAccepted: '分析已启用',
+    statusRejected: '分析已停用',
+    revoke: '撤销同意'
   },
   nav: {
     about: '关于我',
@@ -44,6 +49,7 @@ export const zh = {
     projects: '项目',
     backToDevlog: '← 返回开发日志',
     backToProjects: '← 返回项目',
+    viewProject: '查看项目',
     close: '关闭'
   },
   about: {

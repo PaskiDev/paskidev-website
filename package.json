@@ -5,9 +5,44 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "prebuild": "bun scripts/generate-sitemap.js",
     "build": "vite build",
+    "postbuild": "react-snap",
     "lint": "eslint .",
     "preview": "vite preview"
+  },
+  "reactSnap": {
+    "source": "dist",
+    "include": [
+      "/",
+      "/about",
+      "/devlog",
+      "/devlog/cv-generator",
+      "/devlog/building-paskidev",
+      "/devlog/gitorii",
+      "/devlog/gate",
+      "/projects",
+      "/projects/gitorii",
+      "/projects/gate",
+      "/projects/paskidev",
+      "/projects/cv-generator",
+      "/es", "/es/about", "/es/devlog", "/es/devlog/cv-generator", "/es/devlog/building-paskidev", "/es/devlog/gitorii", "/es/devlog/gate", "/es/projects", "/es/projects/gitorii", "/es/projects/gate", "/es/projects/paskidev", "/es/projects/cv-generator",
+      "/ca", "/ca/about", "/ca/devlog", "/ca/devlog/cv-generator", "/ca/devlog/building-paskidev", "/ca/devlog/gitorii", "/ca/devlog/gate", "/ca/projects", "/ca/projects/gitorii", "/ca/projects/gate", "/ca/projects/paskidev", "/ca/projects/cv-generator",
+      "/ja", "/ja/about", "/ja/devlog", "/ja/devlog/cv-generator", "/ja/devlog/building-paskidev", "/ja/devlog/gitorii", "/ja/devlog/gate", "/ja/projects", "/ja/projects/gitorii", "/ja/projects/gate", "/ja/projects/paskidev", "/ja/projects/cv-generator",
+      "/zh", "/zh/about", "/zh/devlog", "/zh/devlog/cv-generator", "/zh/devlog/building-paskidev", "/zh/devlog/gitorii", "/zh/devlog/gate", "/zh/projects", "/zh/projects/gitorii", "/zh/projects/gate", "/zh/projects/paskidev", "/zh/projects/cv-generator",
+      "/ar", "/ar/about", "/ar/devlog", "/ar/devlog/cv-generator", "/ar/devlog/building-paskidev", "/ar/devlog/gitorii", "/ar/devlog/gate", "/ar/projects", "/ar/projects/gitorii", "/ar/projects/gate", "/ar/projects/paskidev", "/ar/projects/cv-generator",
+      "/uk", "/uk/about", "/uk/devlog", "/uk/devlog/cv-generator", "/uk/devlog/building-paskidev", "/uk/devlog/gitorii", "/uk/devlog/gate", "/uk/projects", "/uk/projects/gitorii", "/uk/projects/gate", "/uk/projects/paskidev", "/uk/projects/cv-generator"
+    ],
+    "skipThirdPartyRequests": true,
+    "waitFor": 2000,
+    "puppeteer": { "headless": true },
+    "puppeteerArgs": [
+      "--no-sandbox",
+      "--disable-setuid-sandbox",
+      "--disable-gpu",
+      "--disable-dev-shm-usage"
+    ],
+    "fixWebpackChunksIssue": false
   },
   "dependencies": {
     "@mdx-js/react": "^3.1.1",
@@ -31,6 +66,7 @@
     "@eslint/js": "^9.39.1",
     "@mdx-js/rollup": "^3.1.1",
     "@tailwindcss/postcss": "^4.1.18",
+    "@types/bun": "latest",
     "@types/react": "^19.2.5",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^5.1.1",
@@ -40,9 +76,9 @@
     "eslint-plugin-react-refresh": "^0.4.24",
     "globals": "^16.5.0",
     "postcss": "^8.5.6",
+    "react-snap": "^1.23.0",
     "tailwindcss": "^4.1.18",
-    "vite": "^7.0.0",
-    "@types/bun": "latest"
+    "vite": "^7.0.0"
   },
   "peerDependencies": {
     "typescript": "^5"

@@ -35,8 +35,13 @@ export const ca = {
     today: 'avui'
   },
   cookies: {
-    message: 'fem servir una petita cookie per recordar el teu idioma. res més, sense tracking.',
-    accept: 'ok'
+    message: 'aquesta web fa servir una cookie estrictament necessària per recordar el teu idioma. amb el teu consentiment també carreguem Google Analytics per entendre el trànsit.',
+    accept: 'acceptar analítica',
+    reject: 'rebutjar',
+    manage: 'gestionar cookies',
+    statusAccepted: 'analítica activa',
+    statusRejected: 'analítica desactivada',
+    revoke: 'revocar consentiment'
   },
   nav: {
     about: 'sobre mi',
@@ -44,6 +49,7 @@ export const ca = {
     projects: 'projectes',
     backToDevlog: '← tornar al devlog',
     backToProjects: '← tornar a projectes',
+    viewProject: 'veure projecte',
     close: 'tancar'
   },
   about: {

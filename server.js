@@ -92,9 +92,12 @@ const renderIndexFor = async (pathname) => {
     /<meta name="description"[^>]*>/,
     `<meta name="description" content="${description}" />`
   )
+  const hreflangTags = (seo.alternates || [])
+    .map(a => `<link rel="alternate" hreflang="${escapeHtml(a.lang)}" href="${escapeHtml(a.href)}" />`)
+    .join('')
   out = out.replace(
     /<link rel="canonical"[^>]*>/,
-    `<link rel="canonical" href="${url}" />`
+    `<link rel="canonical" href="${url}" />${hreflangTags}`
   )
   out = out.replace(
     /<meta property="og:title"[^>]*>/,
@@ -198,12 +201,15 @@ const server = Bun.serve({
     if (pathname === '/api/stats' && req.method === 'GET') return handleStats()
 
     // Root and SPA-style routes always get SEO-injected index.html
+    const SUPPORTED_LANG_PREFIXES = ['/es', '/ca', '/ja', '/zh', '/ar', '/uk']
+    const langPrefix = SUPPORTED_LANG_PREFIXES.find(p => pathname === p || pathname.startsWith(p + '/'))
+    const noLang = langPrefix ? pathname.slice(langPrefix.length) || '/' : pathname
     const isHtmlRoute =
-      pathname === '/' ||
-      pathname === '/index.html' ||
-      pathname.startsWith('/about') ||
-      pathname.startsWith('/devlog') ||
-      pathname.startsWith('/projects')
+      noLang === '/' ||
+      noLang === '/index.html' ||
+      noLang.startsWith('/about') ||
+      noLang.startsWith('/devlog') ||
+      noLang.startsWith('/projects')
 
     if (isHtmlRoute) {
       const html = await renderIndexFor(pathname)

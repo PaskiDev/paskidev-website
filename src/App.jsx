@@ -8,17 +8,40 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import Layout from './components/Layout'
 import SolarSystemPage from './pages/SolarSystemPage'
 
+const SECTIONS = [
+  { path: '', drawer: null },
+  { path: 'about', drawer: 'about' },
+  { path: 'devlog', drawer: 'devlog' },
+  { path: 'devlog/:id', drawer: 'devlog' },
+  { path: 'projects', drawer: 'projects' },
+  { path: 'projects/:id', drawer: 'projects' }
+]
+
+const LANGS = ['es', 'ja', 'ca', 'zh', 'ar', 'uk'] // en is the default at /
+
 function App() {
   return (
     <Router>
       <Layout>
         <Routes>
-          <Route path="/" element={<SolarSystemPage />} />
-          <Route path="/about" element={<SolarSystemPage initialDrawer="about" />} />
-          <Route path="/devlog" element={<SolarSystemPage initialDrawer="devlog" />} />
-          <Route path="/devlog/:id" element={<SolarSystemPage initialDrawer="devlog" />} />
-          <Route path="/projects" element={<SolarSystemPage initialDrawer="projects" />} />
-          <Route path="/projects/:id" element={<SolarSystemPage initialDrawer="projects" />} />
+          {/* English at root (default) */}
+          {SECTIONS.map(s => (
+            <Route
+              key={`en-${s.path}`}
+              path={s.path === '' ? '/' : `/${s.path}`}
+              element={<SolarSystemPage initialDrawer={s.drawer} />}
+            />
+          ))}
+          {/* Other languages under /:lang/* */}
+          {LANGS.flatMap(lang =>
+            SECTIONS.map(s => (
+              <Route
+                key={`${lang}-${s.path}`}
+                path={s.path === '' ? `/${lang}` : `/${lang}/${s.path}`}
+                element={<SolarSystemPage initialDrawer={s.drawer} />}
+              />
+            ))
+          )}
           <Route path="*" element={<SolarSystemPage />} />
         </Routes>
       </Layout>
