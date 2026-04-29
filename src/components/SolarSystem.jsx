@@ -584,7 +584,7 @@ function generateRandomSolarSystem(systemType = null) {
       radiusX: beltRadius,
       radiusY: beltRadius * (0.8 + Math.random() * 0.2),
       speed: planets[beltIndex - 1].speed * (0.2 + Math.random() * 0.3), // Much slower asteroid belt
-      count: 40 + Math.floor(Math.random() * 60) // 40-100 asteroids
+      count: 30 + Math.floor(Math.random() * 30) // 30-60 asteroids
     }
   }
   
@@ -1530,7 +1530,7 @@ function SolarSystem({ systemType = null, onReady } = {}) {
         key={`canvas_${cameraSettings.zoom.toFixed(2)}`}
         orthographic
         shadows={!isMobile}
-        dpr={isMobile ? [1, 1.5] : [1, 2]}
+        dpr={isMobile ? [1, 1.5] : [1, 1.75]}
         camera={{
           position: cameraSettings.position,
           zoom: cameraSettings.zoom,
@@ -1549,7 +1549,7 @@ function SolarSystem({ systemType = null, onReady } = {}) {
         <VisibilityFrameLoop />
 
         {/* Subtle decorative background stars */}
-        <StarField count={isMobile ? 800 : 3000} radius={300} />
+        <StarField count={isMobile ? 800 : 1500} radius={300} />
 
         {/* Nebula (random ~30% chance) */}
         {initialSystem.nebula && (
@@ -1668,7 +1668,7 @@ function SolarSystem({ systemType = null, onReady } = {}) {
               radiusX={initialSystem.asteroidBelt.radiusX}
               radiusY={initialSystem.asteroidBelt.radiusY}
               speed={initialSystem.asteroidBelt.speed}
-              count={isMobile ? Math.min(20, initialSystem.asteroidBelt.count) : initialSystem.asteroidBelt.count}
+              count={isMobile ? Math.min(15, initialSystem.asteroidBelt.count) : initialSystem.asteroidBelt.count}
               systemType={initialSystem.systemType}
               barycenter={[0, 0, 0]}
             />
