@@ -71,10 +71,36 @@ const Console = ({ api }) => {
       case 'system': {
         const type = (args[0] || '').toLowerCase()
         const target = type === 'random' || type === '' ? null : type
+        if (api?.getCosmos && api.getCosmos() !== 'system') {
+          api.setCosmos?.('system')
+        }
         if (api?.setSystemType) {
           const ok = api.setSystemType(target)
           if (ok) append('out', t('console.systemSet', { type: target ?? 'random' }))
           else append('err', t('console.systemUnknown', { type }))
+        } else append('err', t('console.apiUnavailable'))
+        break
+      }
+      case 'cosmos': {
+        const target = (args[0] || '').toLowerCase()
+        if (!api?.setCosmos) { append('err', t('console.apiUnavailable')); break }
+        if (target === '' || target === 'random' || target === 'system' || target === 'galaxy') {
+          const ok = api.setCosmos(target === '' ? 'random' : target)
+          if (ok) append('out', t('console.cosmosSet', { type: target || 'random' }))
+          else append('err', t('console.cosmosUnknown', { type: target }))
+        } else append('err', t('console.cosmosUnknown', { type: target }))
+        break
+      }
+      case 'galaxy': {
+        const type = (args[0] || '').toLowerCase()
+        const target = type === 'random' || type === '' ? null : type
+        if (api?.getCosmos && api.getCosmos() !== 'galaxy') {
+          api.setCosmos?.('galaxy')
+        }
+        if (api?.setGalaxyType) {
+          const ok = api.setGalaxyType(target)
+          if (ok) append('out', t('console.galaxySet', { type: target ?? 'random' }))
+          else append('err', t('console.galaxyUnknown', { type }))
         } else append('err', t('console.apiUnavailable'))
         break
       }
@@ -97,8 +123,14 @@ const Console = ({ api }) => {
       }
       case 'status':
         if (api) {
-          append('out', t('console.statusSystem', { type: api.getSystemType?.() ?? 'random' }))
-          append('out', t('console.statusPlanets', { count: api.getPlanetCount?.() ?? '?' }))
+          const cosmos = api.getCosmos?.() ?? 'system'
+          append('out', t('console.statusCosmos', { type: cosmos }))
+          if (cosmos === 'galaxy') {
+            append('out', t('console.statusGalaxy', { type: api.getGalaxyType?.() ?? '?' }))
+          } else {
+            append('out', t('console.statusSystem', { type: api.getSystemType?.() ?? 'random' }))
+            append('out', t('console.statusPlanets', { count: api.getPlanetCount?.() ?? '?' }))
+          }
         } else append('err', t('console.apiUnavailable'))
         break
       default:

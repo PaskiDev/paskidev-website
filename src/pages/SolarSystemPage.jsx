@@ -7,7 +7,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-const SolarSystem = lazy(() => import('../components/SolarSystem'))
+const Cosmos = lazy(() => import('../components/Cosmos'))
 import Console from '../components/Console'
 import Menu from '../components/Menu'
 import Logo from '../components/Logo'
@@ -87,7 +87,7 @@ function SolarSystemPage({ initialDrawer = null }) {
     <>
       {!isPrerender && sceneReady && (
         <Suspense fallback={null}>
-          <SolarSystem onReady={setApi} />
+          <Cosmos onReady={setApi} />
         </Suspense>
       )}
       <Logo />
