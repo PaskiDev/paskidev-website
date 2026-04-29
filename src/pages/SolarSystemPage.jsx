@@ -4,10 +4,10 @@
  * Unauthorized copying, modification, distribution, or use is strictly prohibited.
  */
 
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import SolarSystem from '../components/SolarSystem'
+const SolarSystem = lazy(() => import('../components/SolarSystem'))
 import Console from '../components/Console'
 import Menu from '../components/Menu'
 import Logo from '../components/Logo'
@@ -75,7 +75,11 @@ function SolarSystemPage({ initialDrawer = null }) {
 
   return (
     <>
-      {!isPrerender && <SolarSystem onReady={setApi} />}
+      {!isPrerender && (
+        <Suspense fallback={null}>
+          <SolarSystem onReady={setApi} />
+        </Suspense>
+      )}
       <Logo />
       <LangSwitcher />
       <Console api={api} />

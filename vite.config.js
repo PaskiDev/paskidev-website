@@ -1,10 +1,9 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import mdx from '@mdx-js/rollup'
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), mdx()],
+  plugins: [react()],
   server: {
     proxy: {
       '/api': {
@@ -20,13 +19,11 @@ export default defineConfig({
       output: {
         manualChunks: (id) => {
           if (!id.includes('node_modules')) return undefined
-          // Three.js by itself — biggest win
-          if (id.includes('/node_modules/three/')) return 'three'
-          // i18n stack
+          // Three / R3F / drei → grouped with the dynamic SolarSystem chunk (lazy)
+          if (id.includes('/node_modules/three/') || id.includes('@react-three')) return 'three'
           if (id.includes('i18next')) return 'i18n'
           if (id.includes('lucide-react')) return 'icons'
-          // Everything else (react, react-dom, scheduler, react-three, react-router, mdx…)
-          // stays in a single vendor chunk to avoid React-internals ordering bugs
+          // react, react-dom, react-router → vendor (avoid splitting React internals)
           return 'vendor'
         }
       }
