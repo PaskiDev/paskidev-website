@@ -6,7 +6,8 @@
  */
 
 import { writeFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import {
   SITE_URL,
   SUPPORTED_LANGS,
@@ -15,10 +16,14 @@ import {
   DEVLOG_DATES
 } from '../src/seo/catalog.js'
 
+const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url))
+
 const SECTIONS = [
   { path: '', priority: '1.0', changefreq: 'weekly' },
   { path: 'about', priority: '0.8', changefreq: 'monthly' },
   { path: 'devlog', priority: '0.8', changefreq: 'weekly' },
+  { path: 'devlog/gitorii-pipelines', priority: '0.7', changefreq: 'monthly' },
+  { path: 'devlog/svitrio', priority: '0.7', changefreq: 'monthly' },
   { path: 'devlog/cv-generator', priority: '0.7', changefreq: 'monthly' },
   { path: 'devlog/gitorii-0-5', priority: '0.7', changefreq: 'monthly' },
   { path: 'devlog/building-paskidev', priority: '0.7', changefreq: 'monthly' },
@@ -28,7 +33,8 @@ const SECTIONS = [
   { path: 'projects/gitorii', priority: '0.7', changefreq: 'monthly' },
   { path: 'projects/gate', priority: '0.7', changefreq: 'monthly' },
   { path: 'projects/paskidev', priority: '0.6', changefreq: 'monthly' },
-  { path: 'projects/cv-generator', priority: '0.7', changefreq: 'monthly' }
+  { path: 'projects/cv-generator', priority: '0.7', changefreq: 'monthly' },
+  { path: 'projects/svitrio', priority: '0.7', changefreq: 'monthly' }
 ]
 
 const lastmodFor = (sectionPath) => {
@@ -70,6 +76,6 @@ ${urls.join('\n')}
 }
 
 const out = buildSitemap()
-const target = join(import.meta.dir, '..', 'public', 'sitemap.xml')
+const target = join(SCRIPT_DIR, '..', 'public', 'sitemap.xml')
 writeFileSync(target, out, 'utf8')
 console.log(`[sitemap] wrote ${target} with ${SECTIONS.length * SUPPORTED_LANGS.length} URLs`)
