@@ -90,14 +90,20 @@ export const zh = {
       {
         id: 'gitorii',
         title: 'Gitorii',
-        description: '一款用 Rust 编写的以人为本的 Git 客户端。简化命令、预提交密钥扫描、本地快照、多平台镜像和完整 TUI。当前 v0.3.1。',
-        tags: ['rust', 'cli', 'tui', 'git']
+        description: '一款用 Rust 编写的以人为本的 Git 客户端。简化命令、预提交密钥扫描、本地快照、多平台镜像、完整 TUI,以及一流的 CI 命令面 (pipeline / job / package / release)。当前 v0.7.11。',
+        tags: ['rust', 'cli', 'tui', 'git', 'ci']
       },
       {
         id: 'gate',
         title: 'Gate',
         description: '用于版本控制工作流自动化的 DSL。以可读的语法替代 Makefile 和 CI/CD YAML。支持并行执行和多渠道通知。v0.1.0。',
         tags: ['rust', 'dsl', 'ci/cd']
+      },
+      {
+        id: 'svitrio',
+        title: 'Svitrio',
+        description: '面向多租户 SaaS 的可自部署运维控制台,在 Syrakon 工作室打造。一个管理后台搞定你所运营的每个产品的内容、成员、计费和插件。基于 Gate 的 schema-as-code。当前 BSL 1.1,八年后自动转为 Apache 2.0。预发布,v1 计划在 2026 年 7 月。',
+        tags: ['go', 'sveltekit', 'multi-tenant', 'schema-as-code']
       },
       {
         id: 'paskidev',
@@ -116,6 +122,49 @@ export const zh = {
   devlog: {
     empty: '尚无记录。',
     entries: [
+      {
+        id: 'gitorii-pipelines',
+        title: 'Gitorii 0.7 — 在 CLI 里完成 pipeline、job、package 和 release',
+        excerpt: '0.7 系列补齐了 CI 的缺口: torii pipeline / job / package / release,全部通过 --remote 支持多平台。昨天的发布流水线在没人触碰的情况下端到端跑完。',
+        body: [
+          { kind: 'p', text: '0.7 系列只盯着一件事: 让 Gitorii 在面对 remote 的所有日常操作时都能独立完成,而不只是 git 的底层管道。直到 0.6,你还得打开浏览器标签去 retry 失败的 pipeline、查看 job 日志,或在一次出错的发布之后清理 package registry。0.7.11 把这个缺口补上了。' },
+          { kind: 'h', text: 'torii pipeline' },
+          { kind: 'p', text: '0.7.7 引入了 torii pipeline — list、cancel、retry、delete — 同时支持 GitLab 和 GitHub 的 API。这是我每天都在用的动词: 一个 release tag 触发 pipeline,pipeline 带着状态出现在 torii pipeline list 里,需要推一把的时候 retry / cancel 都不用离开终端。' },
+          { kind: 'h', text: 'torii job' },
+          { kind: 'p', text: '0.7.10 又下沉了一层: torii job — list、log、retry、cancel、artifacts、erase。log 把单个 job 的输出直接流到终端,artifacts 下载 job 生成的产物,retry 重启一个单独的 job(不是整条 pipeline)。"再深入一层" 的模式到处都是: pipeline 给你总览,job 给你具体单元。' },
+          { kind: 'h', text: 'torii package 和 torii release' },
+          { kind: 'p', text: '同一个版本里也落地了 torii package(list、files、delete — 目前仅 GitLab)和 torii release(list、show、edit、delete),两个后端都有。从 CLI 编辑 release notes 这件事看似很小,实际很关键: 切了 release 后发现 body 要改一下,用一条命令就行,不用在网页上点来点去。' },
+          { kind: 'h', text: '--remote NAME' },
+          { kind: 'p', text: '0.7.11 给每个 CI 命令加了 --remote NAME 标志,这样同时推到 GitLab 和 GitHub 的仓库就能拿到一个确定性的目标。不指定时,CLI 走默认 push remote;指定后你可以说 "列出 github 镜像上的 pipeline,然后取消 gitlab 上那个"。对应的 TUI hub 是 0.7.12 的主题。' },
+          { kind: 'h', text: '昨天' },
+          { kind: 'p', text: '昨天是漫长的一天。0.7.10 的发布流水线在自托管 runner 上失败了好几个小时 — Arch + rustc 1.94 + glibc 的组合行为和 gitlab.com 的 runner 不同,我追了将近十三小时才意识到正确的解法是放弃自托管那一段,让 gitlab.com 来跑。修好之后,0.7.10、0.7.11 和进行中的 0.7.12 的流水线整晚跑得干干净净 — release、tag、crates.io 发布、github 镜像、package 上传,全程我没碰任何东西。端到端第一次。' },
+          { kind: 'h', text: '安装提醒' },
+          { kind: 'p', text: '安装时一个提示: SSH 传输仍然拖着几个 -rc 的密码学 crate(russh + rsa/sec1/elliptic-curve 那条链),所以推荐用 cargo install --locked gitorii。不加 --locked,新的解析可能拉到未经验证的 rc patch。0.8.0 系列将重写 SSH 传输,正是为了把这整棵依赖树清掉。' },
+          { kind: 'h', text: '走向' },
+          { kind: 'p', text: '0.7.12 正在收尾 CI 命令面的 TUI 部分: 一个 Platform hub,每个 remote 一个 tab,以及 CLI 端用于扇出命令的 --remote all。0.7.13 会加入通用的插件发现机制(PATH 上的 torii-<动词> 二进制,和 git-lfs 一样的模式),这样命令面可以增长而不让核心二进制变胖。0.8.0 是战略性的里程碑: 把平台当作一等公民,以及 SSH 传输的重写。' }
+        ]
+      },
+      {
+        id: 'svitrio',
+        title: 'Svitrio — 运维控制台',
+        excerpt: '关于 Svitrio 的第一篇笔记: 一个可自部署的管理后台,指向你发布的每一个 SaaS — 内容、成员、计费、插件。在 Syrakon 工作室打造。基于 Gate 的 schema-as-code。本周运维 scope 落地: 跨租户的用户、会话、magic-link 日志、按租户的品牌定制。',
+        body: [
+          { kind: 'p', text: '这是我第一次在公开场合写 Svitrio,所以先用一段做个速写,然后讲本周真正发布了什么。' },
+          { kind: 'h', text: 'Svitrio 是什么' },
+          { kind: 'p', text: 'Svitrio 是一个面向多租户 SaaS 的可自部署运维控制台。更短的说法是: 我发布的每一个小产品最后都会生出同一套配套工具 — 一个内容界面、一种邀请人的方式、一种收费的方式、一种按租户开关可选模块的方式。Svitrio 就是这套配套工具,只写一次。它是我在 Syrakon(工作室)做的东西;paskidev 是我写它的地方。' },
+          { kind: 'p', text: '在内部,有两点让它不是 "又一个 CMS"。第一,schema 以代码形式存在: 内容类型在你仓库里的 .gate 文件里声明,由 gate-go 在启动时解析。diff 和迁移都是普通的 git 工件,不是会在不同环境之间漂移的 schema builder UI。第二,模块是真正的 Go 包 — Content 和 Auth 是核心,Billing 是第一个 opt-in,接下来是 Analytics。被禁用的模块返回 404;它和一个不存在的模块毫无区别。' },
+          { kind: 'p', text: '许可证今天是 BSL 1.1,八年后自动转为 Apache 2.0。v1 计划在 2026 年 7 月。' },
+          { kind: 'h', text: '运维 scope' },
+          { kind: 'p', text: '本周管理后台的第二个 scope 落地了。在此之前,Svitrio 有一个按项目的 scope(单个租户的编辑工作)和一个雏形的运维区域。从本周开始,/operator/ 变成了一个真正的命令面: 给运营平台的人而不是编辑内容的人用的跨租户仪表盘。' },
+          { kind: 'h', text: '本周发布' },
+          { kind: 'p', text: '用户与会话: 任何曾经登录过任意租户的账户都在这里,每个用户都有详情卡片,带解析后的 user-agent、在线状态点、撤销其他会话的操作。上面是 KPI 过滤器和按邮箱搜索。Magic-link 日志享有相同的 KPI 处理。可编辑的全局设置以紧凑的行布局呈现,因为对一些本质上就是 key-value 的东西堆叠卡片没有意义。跨租户的活动流、模块目录(哪个租户开了哪些插件)、系统健康度和 webhook 投递日志。' },
+          { kind: 'p', text: '品牌定制也搬到了运维 scope,和插件管理器放在一起: 按租户的 logo、名称、强调色、favicon、带主题的登录页,以及一个小小的 "Powered by Svitrio" 徽章,租户在付费计划下可以关掉。把品牌定制放在插件管理器旁边的原因是: 两者都是运维者的决定,不是编辑者的决定 — 运营平台的人决定每个租户长什么样,以及它可以开哪些模块。' },
+          { kind: 'h', text: '关键的修复' },
+          { kind: 'p', text: '两件值得一提的小事: 并发写入下的 SQLITE_BUSY 被驯服了(默认 DB 是 SQLite,在运维 scope 的负载下你会真的感到它);侧边栏布局终于不再和项目切换器打架(现在它作为 flex sibling 存在,不是一个塞在滚动容器里的 sticky)。' },
+          { kind: 'h', text: '走向' },
+          { kind: 'p', text: '接下来: Insights 模块作为 Billing 之后的第二个一方插件发布了 — 按租户的分析,出现在同一个插件管理器流程里。再之后,本周开始的 API 请求追踪会变成它自己的图表指标,运维统计将获得按平台的细分表格。七月的 v1 仍然是关于把运维命令面收尾,而不是增加更多模块 — 只要骨架稳了,模块随时可以落地。' }
+        ]
+      },
       {
         id: 'gitorii-0-5',
         title: 'Gitorii 0.5 — 私有忽略叠层、声明式门控、更紧凑的 CLI',

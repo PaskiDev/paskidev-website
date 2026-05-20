@@ -275,6 +275,202 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/devlog" />
   </url>
   <url>
+    <loc>https://paski.dev/devlog/gitorii-pipelines</loc>
+    <lastmod>2026-05-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/devlog/gitorii-pipelines" />
+  </url>
+  <url>
+    <loc>https://paski.dev/es/devlog/gitorii-pipelines</loc>
+    <lastmod>2026-05-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/devlog/gitorii-pipelines" />
+  </url>
+  <url>
+    <loc>https://paski.dev/ca/devlog/gitorii-pipelines</loc>
+    <lastmod>2026-05-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/devlog/gitorii-pipelines" />
+  </url>
+  <url>
+    <loc>https://paski.dev/ja/devlog/gitorii-pipelines</loc>
+    <lastmod>2026-05-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/devlog/gitorii-pipelines" />
+  </url>
+  <url>
+    <loc>https://paski.dev/zh/devlog/gitorii-pipelines</loc>
+    <lastmod>2026-05-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/devlog/gitorii-pipelines" />
+  </url>
+  <url>
+    <loc>https://paski.dev/ar/devlog/gitorii-pipelines</loc>
+    <lastmod>2026-05-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/devlog/gitorii-pipelines" />
+  </url>
+  <url>
+    <loc>https://paski.dev/uk/devlog/gitorii-pipelines</loc>
+    <lastmod>2026-05-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/devlog/gitorii-pipelines" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/devlog/gitorii-pipelines" />
+  </url>
+  <url>
+    <loc>https://paski.dev/devlog/svitrio</loc>
+    <lastmod>2026-05-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/devlog/svitrio" />
+  </url>
+  <url>
+    <loc>https://paski.dev/es/devlog/svitrio</loc>
+    <lastmod>2026-05-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/devlog/svitrio" />
+  </url>
+  <url>
+    <loc>https://paski.dev/ca/devlog/svitrio</loc>
+    <lastmod>2026-05-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/devlog/svitrio" />
+  </url>
+  <url>
+    <loc>https://paski.dev/ja/devlog/svitrio</loc>
+    <lastmod>2026-05-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/devlog/svitrio" />
+  </url>
+  <url>
+    <loc>https://paski.dev/zh/devlog/svitrio</loc>
+    <lastmod>2026-05-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/devlog/svitrio" />
+  </url>
+  <url>
+    <loc>https://paski.dev/ar/devlog/svitrio</loc>
+    <lastmod>2026-05-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/devlog/svitrio" />
+  </url>
+  <url>
+    <loc>https://paski.dev/uk/devlog/svitrio</loc>
+    <lastmod>2026-05-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/devlog/svitrio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/devlog/svitrio" />
+  </url>
+  <url>
     <loc>https://paski.dev/devlog/cv-generator</loc>
     <lastmod>2026-04-29</lastmod>
     <changefreq>monthly</changefreq>
@@ -1218,5 +1414,96 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/projects/cv-generator" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/projects/cv-generator" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/projects/cv-generator" />
+  </url>
+  <url>
+    <loc>https://paski.dev/projects/svitrio</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/projects/svitrio" />
+  </url>
+  <url>
+    <loc>https://paski.dev/es/projects/svitrio</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/projects/svitrio" />
+  </url>
+  <url>
+    <loc>https://paski.dev/ca/projects/svitrio</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/projects/svitrio" />
+  </url>
+  <url>
+    <loc>https://paski.dev/ja/projects/svitrio</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/projects/svitrio" />
+  </url>
+  <url>
+    <loc>https://paski.dev/zh/projects/svitrio</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/projects/svitrio" />
+  </url>
+  <url>
+    <loc>https://paski.dev/ar/projects/svitrio</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/projects/svitrio" />
+  </url>
+  <url>
+    <loc>https://paski.dev/uk/projects/svitrio</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/projects/svitrio" />
   </url>
 </urlset>

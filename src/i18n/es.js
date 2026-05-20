@@ -90,14 +90,20 @@ export const es = {
       {
         id: 'gitorii',
         title: 'Gitorii',
-        description: 'Un cliente Git centrado en el humano escrito en Rust. Comandos simplificados, escáner de secretos pre-commit, snapshots locales, mirroring multi-plataforma y un TUI completo. Actualmente v0.3.1.',
-        tags: ['rust', 'cli', 'tui', 'git']
+        description: 'Un cliente Git centrado en el humano escrito en Rust. Comandos simplificados, escáner de secretos pre-commit, snapshots locales, mirroring multi-plataforma, un TUI completo y superficie CI de primera clase (pipeline / job / package / release). Actualmente v0.7.11.',
+        tags: ['rust', 'cli', 'tui', 'git', 'ci']
       },
       {
         id: 'gate',
         title: 'Gate',
         description: 'Un DSL para automatizar workflows de control de versiones. Reemplaza Makefiles y YAML de CI/CD con sintaxis legible. Soporta ejecución paralela y notificaciones multi-canal. v0.1.0.',
         tags: ['rust', 'dsl', 'ci/cd']
+      },
+      {
+        id: 'svitrio',
+        title: 'Svitrio',
+        description: 'Una consola de operador self-hostable para SaaS multi-tenant, construida en Syrakon. Un único admin para gestionar el contenido, miembros, billing y plugins de cada producto que operas. Schema-as-code vía Gate. BSL 1.1 hoy, Apache 2.0 dentro de ocho años. Pre-release, v1 prevista para julio de 2026.',
+        tags: ['go', 'sveltekit', 'multi-tenant', 'schema-as-code']
       },
       {
         id: 'paskidev',
@@ -116,6 +122,49 @@ export const es = {
   devlog: {
     empty: 'aún no hay entradas.',
     entries: [
+      {
+        id: 'gitorii-pipelines',
+        title: 'Gitorii 0.7 — pipelines, jobs, packages y releases desde la CLI',
+        excerpt: 'La línea 0.7 cierra la brecha de CI: torii pipeline / job / package / release, todo multi-plataforma vía --remote. Ayer la pipeline de release corrió end-to-end sin que nadie la tocase.',
+        body: [
+          { kind: 'p', text: 'La línea 0.7 ha tenido un único objetivo: que Gitorii se baste a sí mismo para todo lo que haces con un remote, no solo para el plumbing de git. Hasta la 0.6 aún tenías que abrir una pestaña del navegador para reintentar una pipeline fallida, mirar logs de un job o limpiar el package registry después de una release torcida. 0.7.11 cierra esa brecha.' },
+          { kind: 'h', text: 'torii pipeline' },
+          { kind: 'p', text: 'La 0.7.7 introdujo torii pipeline — list, cancel, retry, delete — sobre las APIs de GitLab y GitHub. Es el verbo que uso a diario: un tag de release dispara la pipeline, la pipeline aparece en torii pipeline list con su estado y si algo necesita un empujón puedo reintentar o cancelar sin salir del terminal.' },
+          { kind: 'h', text: 'torii job' },
+          { kind: 'p', text: 'La 0.7.10 bajó un nivel con torii job — list, log, retry, cancel, artifacts, erase. log envía el output de un job directamente al terminal, artifacts descarga lo que el job produjo, retry rearranca un job individual (no la pipeline entera). El patrón "ir más a fondo" es el mismo en todas partes: pipeline te da la vista general, job te da la celda.' },
+          { kind: 'h', text: 'torii package y torii release' },
+          { kind: 'p', text: 'La misma release añadió torii package (list, files, delete — solo GitLab de momento) y torii release (list, show, edit, delete) en ambos backends. Editar las release notes desde la CLI es una cosa pequeña que termina importando: cortas una release, te das cuenta de que el body necesita un retoque, y lo arreglas con un comando en vez de hacer click por una web.' },
+          { kind: 'h', text: '--remote NAME' },
+          { kind: 'p', text: 'La 0.7.11 añadió el flag --remote NAME a cada comando de CI, de modo que los repos que pushean tanto a GitLab como a GitHub tienen un destino determinista. Sin él, la CLI usa tu remote de push por defecto; con él, puedes decir "lista las pipelines del mirror de github y luego cancela esa de gitlab". El hub TUI para la misma idea es lo que viene en 0.7.12.' },
+          { kind: 'h', text: 'ayer' },
+          { kind: 'p', text: 'Ayer fue un día largo. La pipeline de release de 0.7.10 llevaba horas fallando en el runner self-hosted — combinación Arch + rustc 1.94 + glibc que se comportaba distinto al runner de gitlab.com, y me pasé casi trece horas detrás antes de darme cuenta de que la solución era dejar de self-hostear esa pieza y dejar que la corriese gitlab.com. Una vez arreglado, las pipelines de 0.7.10, 0.7.11 y la 0.7.12 en vuelo corrieron limpias durante la noche — release, tag, publicación en crates.io, mirror de github, subida de package, todo sin que yo tocase nada. Primera vez end-to-end.' },
+          { kind: 'h', text: 'aviso de instalación' },
+          { kind: 'p', text: 'Una nota para quien instale: el transporte SSH aún arrastra unas cuantas crates de cripto -rc (la cadena russh + rsa/sec1/elliptic-curve), así que cargo install --locked gitorii es la forma recomendada. Sin --locked, una resolución nueva puede coger parches rc más recientes que aún no han sido validados. La línea 0.8.0 va a reescribir el transporte SSH precisamente para deshacerse de todo ese árbol.' },
+          { kind: 'h', text: 'hacia dónde va' },
+          { kind: 'p', text: '0.7.12 está cerrando la parte TUI de la superficie de CI: un Platform hub con una pestaña por remote, más --remote all en la CLI para comandos fan-out. 0.7.13 añadirá el mecanismo genérico de plugin discovery (binarios torii-<verbo> en PATH, el mismo patrón que git-lfs) para que la superficie pueda crecer sin engordar el binario core. 0.8.0 es el hito estratégico: plataformas como ciudadanas de primera clase y la reescritura del transporte SSH.' }
+        ]
+      },
+      {
+        id: 'svitrio',
+        title: 'Svitrio — la consola de operador',
+        excerpt: 'Primera nota sobre Svitrio: un admin self-hostable que apuntas a cada SaaS que envías — contenido, miembros, billing, plugins. Construido en Syrakon. Schema-as-code vía Gate. Esta semana ha aterrizado el operator scope: usuarios cross-tenant, sesiones, log de magic-links, branding por tenant.',
+        body: [
+          { kind: 'p', text: 'Esta es la primera vez que escribo públicamente sobre Svitrio, así que primero un esbozo de un párrafo, y después lo que realmente ha salido esta semana.' },
+          { kind: 'h', text: 'qué es svitrio' },
+          { kind: 'p', text: 'Svitrio es una consola de operador self-hostable para SaaS multi-tenant. La forma más corta de decirlo: cada producto pequeño que envío termina haciendo crecer el mismo conjunto de herramientas laterales — una superficie de contenido, una forma de invitar a gente, una forma de cobrarles, una forma de activar y desactivar módulos opcionales por tenant. Svitrio es ese kit lateral, escrito una sola vez. Es lo que construyo en Syrakon (el estudio); paskidev es donde escribo sobre ello.' },
+          { kind: 'p', text: 'Por debajo, dos cosas lo hacen específico en lugar de un-CMS-más. Primero, el esquema vive como código: los content types se declaran en un fichero .gate dentro de tu repo, parseado por gate-go al arrancar. Diffs y migraciones son artefactos git normales, no un schema-builder UI que se descoordina entre entornos. Segundo, los módulos son paquetes Go reales — Content y Auth son core, Billing es el primer opt-in, Analytics es el siguiente. Un módulo deshabilitado devuelve 404; es indistinguible de uno que no existe.' },
+          { kind: 'p', text: 'Licencia BSL 1.1 hoy, Apache 2.0 automáticamente dentro de ocho años. v1 prevista para julio de 2026.' },
+          { kind: 'h', text: 'el operator scope' },
+          { kind: 'p', text: 'Esta semana ha aterrizado el segundo scope del admin. Hasta ahora Svitrio tenía un scope por proyecto (el trabajo editorial de un tenant) y una sección de operator embrionaria. A partir de esta semana, /operator/ es una superficie real: un dashboard cross-tenant para la persona que opera la plataforma, no la que edita.' },
+          { kind: 'h', text: 'qué ha salido' },
+          { kind: 'p', text: 'Usuarios y sesiones: cada cuenta que ha entrado alguna vez en cualquier tenant, con un detalle por usuario, user-agents parseados, indicador de presencia y acción para revocar otras sesiones. Filtros KPI y búsqueda por email por encima. Log de magic-links con el mismo tratamiento KPI. Settings globales editables en un layout denso por filas, porque no tiene sentido apilar tarjetas para lo que en realidad son pares clave-valor. Feed de actividad cross-tenant, catálogo de módulos (qué tenants tienen qué plugins encendidos), system health y log de entregas de webhook.' },
+          { kind: 'p', text: 'El branding también se ha movido al operator scope, junto con el Plugin Manager: logo, nombre, color de acento y favicon por tenant, una página de login tematizada y un badge pequeño "Powered by Svitrio" que el tenant puede desactivar en el plan de pago. La razón de poner el branding al lado del Plugin Manager es que ambas son decisiones de operador, no de editor — la persona que opera la plataforma decide cómo se ve cada tenant y qué módulos puede encender.' },
+          { kind: 'h', text: 'fixes que importan' },
+          { kind: 'p', text: 'Dos cosas pequeñas dignas de mención: SQLITE_BUSY bajo escritores concurrentes quedó domado (la DB por defecto es SQLite; con carga de operator scope empiezas a notarlo), y el layout del sidebar finalmente dejó de pelearse con el selector de proyecto (ahora vive como flex sibling, no como sticky dentro de un contenedor scroll).' },
+          { kind: 'h', text: 'hacia dónde va' },
+          { kind: 'p', text: 'Lo siguiente: el módulo Insights ha salido como segundo plugin first-party junto a Billing — analítica por tenant que aparece en el mismo flujo del Plugin Manager. Después, el tracking de API requests que ha empezado esta semana se convierte en su propia métrica de chart, y las stats del operator ganan una tabla con desglose por plataforma. La v1 de julio sigue siendo cerrar la superficie de operator, no añadir más módulos — los módulos pueden aterrizar en cualquier momento una vez la columna esté sólida.' }
+        ]
+      },
       {
         id: 'gitorii-0-5',
         title: 'Gitorii 0.5 — overlay de ignore privado, gates declarativos, CLI más limpia',

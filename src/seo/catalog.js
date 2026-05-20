@@ -115,6 +115,8 @@ const DEVLOG_BY_LANG = {
     'building-paskidev': { title: 'Building paskidev.com', description: 'A landing page that pretends to be a universe. No routing, no scroll, no pages — just a single canvas you can talk to.' },
     'gitorii': { title: 'Gitorii — a human-first Git client', description: 'A Git client written in Rust with simplified verbs, a built-in secret scanner, snapshots, and multi-platform mirroring.' },
     'gitorii-0-5': { title: 'Gitorii 0.5 — private ignore overlay, declarative gates, tighter CLI', description: 'The biggest release since 0.1: a machine-private .toriignore.local overlay, declarative [secrets]/[size]/[hooks] gates, an update notifier, and a tightened command surface.' },
+    'gitorii-pipelines': { title: 'Gitorii 0.7 — pipelines, jobs, packages and releases from the CLI', description: 'The 0.7 line closes the CI gap: torii pipeline / job / package / release, all multi-platform via --remote. Yesterday\'s release pipeline ran end-to-end without any human touching it.' },
+    'svitrio': { title: 'Svitrio — the operator console', description: 'First note on Svitrio: a self-hostable admin you point at every SaaS you ship — content, members, billing, plugins. Built at Syrakon. Schema-as-code via Gate. This week the operator scope landed.' },
     'gate': { title: 'Gate — a DSL for VCS workflow automation', description: 'Replacing Makefiles and CI/CD YAML with a small, readable language built around tasks, dependencies, and parallel execution.' }
   },
   es: {
@@ -122,6 +124,8 @@ const DEVLOG_BY_LANG = {
     'building-paskidev': { title: 'Construyendo paskidev.com', description: 'Una landing que finge ser un universo. Sin routing, sin scroll, sin páginas — solo un canvas con el que puedes hablar.' },
     'gitorii': { title: 'Gitorii — un cliente Git centrado en el humano', description: 'Un cliente Git escrito en Rust con verbos simplificados, escáner de secretos integrado, snapshots y mirroring multi-plataforma.' },
     'gitorii-0-5': { title: 'Gitorii 0.5 — overlay de ignore privado, gates declarativos, CLI más limpia', description: 'La release más grande desde la 0.1: un overlay .toriignore.local privado por máquina, gates declarativos [secrets]/[size]/[hooks], notificador de updates y una superficie de comandos más afilada.' },
+    'gitorii-pipelines': { title: 'Gitorii 0.7 — pipelines, jobs, packages y releases desde la CLI', description: 'La línea 0.7 cierra la brecha de CI: torii pipeline / job / package / release, todo multi-plataforma vía --remote. Ayer la pipeline de release corrió end-to-end sin que nadie la tocase.' },
+    'svitrio': { title: 'Svitrio — la consola de operador', description: 'Primera nota sobre Svitrio: un admin self-hostable que apuntas a cada SaaS que envías — contenido, miembros, billing, plugins. Construido en Syrakon. Schema-as-code vía Gate. Esta semana ha aterrizado el operator scope.' },
     'gate': { title: 'Gate — un DSL para automatizar workflows de VCS', description: 'Reemplazando Makefiles y YAML de CI/CD por un lenguaje pequeño y legible construido alrededor de tareas, dependencias y ejecución paralela.' }
   },
   ca: {
@@ -129,6 +133,8 @@ const DEVLOG_BY_LANG = {
     'building-paskidev': { title: 'Construint paskidev.com', description: 'Una landing que fingeix ser un univers. Sense routing, sense scroll, sense pàgines — només un canvas amb el qual pots parlar.' },
     'gitorii': { title: 'Gitorii — un client Git centrat en l\'humà', description: 'Un client Git escrit en Rust amb verbs simplificats, escàner de secrets integrat, snapshots i mirroring multi-plataforma.' },
     'gitorii-0-5': { title: 'Gitorii 0.5 — overlay d\'ignore privat, gates declaratius, CLI més neta', description: 'La release més gran des de la 0.1: un overlay .toriignore.local privat per màquina, gates declaratius [secrets]/[size]/[hooks], notificador d\'updates i una superfície de comandes més afilada.' },
+    'gitorii-pipelines': { title: 'Gitorii 0.7 — pipelines, jobs, packages i releases des de la CLI', description: 'La línia 0.7 tanca el forat de CI: torii pipeline / job / package / release, tot multi-plataforma via --remote. Ahir el pipeline de release va córrer end-to-end sense que ningú el toqués.' },
+    'svitrio': { title: 'Svitrio — la consola d\'operador', description: 'Primera nota sobre Svitrio: un admin self-hostable que apuntes a cada SaaS que envies — contingut, membres, billing, plugins. Construït a Syrakon. Schema-as-code via Gate. Aquesta setmana ha aterrat l\'operator scope.' },
     'gate': { title: 'Gate — un DSL per automatitzar fluxos de VCS', description: 'Reemplaçant Makefiles i YAML de CI/CD per un llenguatge petit i llegible construït al voltant de tasques, dependències i execució paral·lela.' }
   },
   ja: {
@@ -136,6 +142,8 @@ const DEVLOG_BY_LANG = {
     'building-paskidev': { title: 'paskidev.com を作る', description: '宇宙のふりをするランディングページ。ルーティングなし、スクロールなし、ページなし — ただ話しかけられる一枚のキャンバス。' },
     'gitorii': { title: 'Gitorii — 人間中心の Git クライアント', description: '簡素化された動詞、組み込みのシークレットスキャナ、スナップショット、マルチプラットフォームミラーリングを備えた Rust 製 Git クライアント。' },
     'gitorii-0-5': { title: 'Gitorii 0.5 — プライベート無視オーバーレイ、宣言的ゲート、引き締まった CLI', description: '0.1 以来最大のリリース: マシン専用の .toriignore.local オーバーレイ、宣言的な [secrets]/[size]/[hooks] ゲート、アップデート通知、そして整理されたコマンド表面。' },
+    'gitorii-pipelines': { title: 'Gitorii 0.7 — CLI からの pipeline、job、package、release', description: '0.7 ラインは CI のギャップを閉じます: torii pipeline / job / package / release、すべて --remote によるマルチプラットフォーム対応。昨日のリリースパイプラインは誰も触らずに end-to-end で走り切りました。' },
+    'svitrio': { title: 'Svitrio — オペレータコンソール', description: 'Svitrio についての最初の記事: あなたが出荷するすべての SaaS に向けるセルフホスト可能な管理画面 — コンテンツ、メンバー、課金、プラグイン。Syrakon で開発。Gate によるスキーマ・アズ・コード。今週はオペレータスコープが着地。' },
     'gate': { title: 'Gate — VCS ワークフロー自動化のための DSL', description: 'タスク、依存関係、並列実行を中心に組まれた小さく読みやすい言語で Makefile と CI/CD YAML を置き換える。' }
   },
   zh: {
@@ -143,6 +151,8 @@ const DEVLOG_BY_LANG = {
     'building-paskidev': { title: '构建 paskidev.com', description: '一个伪装成宇宙的着陆页。无路由、无滚动、无页面 — 只有一个可以与之对话的画布。' },
     'gitorii': { title: 'Gitorii — 以人为本的 Git 客户端', description: '一款用 Rust 编写的 Git 客户端,具有简化的动词、内置密钥扫描器、快照和多平台镜像。' },
     'gitorii-0-5': { title: 'Gitorii 0.5 — 私有忽略叠层、声明式门控、更紧凑的 CLI', description: '自 0.1 以来最大的版本: 机器私有的 .toriignore.local 叠层、声明式的 [secrets]/[size]/[hooks] 门控、更新提示器,以及收紧的命令面。' },
+    'gitorii-pipelines': { title: 'Gitorii 0.7 — 在 CLI 里完成 pipeline、job、package 和 release', description: '0.7 系列补齐了 CI 的缺口: torii pipeline / job / package / release,全部通过 --remote 支持多平台。昨天的发布流水线在没人触碰的情况下端到端跑完。' },
+    'svitrio': { title: 'Svitrio — 运维控制台', description: '关于 Svitrio 的第一篇笔记: 一个可自部署的管理后台,指向你发布的每一个 SaaS — 内容、成员、计费、插件。在 Syrakon 工作室打造。基于 Gate 的 schema-as-code。本周运维 scope 落地。' },
     'gate': { title: 'Gate — 用于 VCS 工作流自动化的 DSL', description: '用一种围绕任务、依赖和并行执行构建的小型可读语言替代 Makefile 和 CI/CD YAML。' }
   },
   ar: {
@@ -150,6 +160,8 @@ const DEVLOG_BY_LANG = {
     'building-paskidev': { title: 'بناء paskidev.com', description: 'صفحة هبوط تتظاهر بأنها كون. لا توجيه، لا تمرير، لا صفحات — فقط لوحة واحدة يمكنك التحدث إليها.' },
     'gitorii': { title: 'Gitorii — عميل Git يُولي الإنسان الأولوية', description: 'عميل Git مكتوب بـ Rust بأفعال مبسّطة، فاحص أسرار مدمج، لقطات، ونسخ متعدد المنصات.' },
     'gitorii-0-5': { title: 'Gitorii 0.5 — طبقة تجاهل خاصة، بوابات تصريحية، وواجهة CLI أنحف', description: 'أكبر إصدار منذ 0.1: طبقة .toriignore.local خاصة بكل جهاز، بوابات تصريحية [secrets]/[size]/[hooks]، تنبيه تحديثات، وسطح أوامر مُحكَم.' },
+    'gitorii-pipelines': { title: 'Gitorii 0.7 — pipelines وjobs وpackages وreleases من سطر الأوامر', description: 'خط 0.7 يُغلق الفجوة الخاصة بـ CI: torii pipeline / job / package / release، الكل متعدد المنصات عبر --remote. خط الإصدار البارحة جرى من البداية إلى النهاية دون أن يلمسه أحد.' },
+    'svitrio': { title: 'Svitrio — وحدة تحكم التشغيل', description: 'أول تدوينة عن Svitrio: لوحة إدارة قابلة للاستضافة الذاتية تُوجّهها إلى كل SaaS تُطلقه — محتوى، أعضاء، فوترة، إضافات. صُنعت في Syrakon. سكيمة-ككود عبر Gate. هذا الأسبوع وصل نطاق المُشغّل.' },
     'gate': { title: 'Gate — لغة DSL لأتمتة سير عمل أنظمة التحكم بالإصدارات', description: 'استبدال ملفات Makefile وYAML الخاصة بـ CI/CD بلغة صغيرة قابلة للقراءة مبنية حول المهام والتبعيات والتنفيذ المتوازي.' }
   },
   uk: {
@@ -157,57 +169,68 @@ const DEVLOG_BY_LANG = {
     'building-paskidev': { title: 'Будуємо paskidev.com', description: 'Лендінг, який вдає, що він всесвіт. Без роутингу, без скролу, без сторінок — лише одне полотно, з яким можна розмовляти.' },
     'gitorii': { title: 'Gitorii — Git-клієнт, орієнтований на людину', description: 'Git-клієнт, написаний на Rust, зі спрощеними дієсловами, вбудованим сканером секретів, снепшотами та мульти-платформним дзеркаленням.' },
     'gitorii-0-5': { title: 'Gitorii 0.5 — приватний overlay ігнору, декларативні гейти, чистіша CLI', description: 'Найбільший реліз з 0.1: приватний для машини overlay .toriignore.local, декларативні гейти [secrets]/[size]/[hooks], нотифікатор оновлень та підтягнута поверхня команд.' },
+    'gitorii-pipelines': { title: 'Gitorii 0.7 — pipelines, jobs, packages та releases з CLI', description: 'Лінія 0.7 закриває прогалину CI: torii pipeline / job / package / release, усе мультиплатформне через --remote. Учорашній release-pipeline пройшов end-to-end, і його ніхто не торкався.' },
+    'svitrio': { title: 'Svitrio — operator-консоль', description: 'Перша нотатка про Svitrio: self-hostable адмінка, яку ти наводиш на кожен SaaS, що випускаєш — контент, учасники, біллінг, плагіни. Створено у Syrakon. Schema-as-code через Gate. Цього тижня приземлився operator scope.' },
     'gate': { title: 'Gate — DSL для автоматизації робочих процесів VCS', description: 'Заміна Makefile і CI/CD YAML маленькою читабельною мовою, побудованою навколо задач, залежностей і паралельного виконання.' }
   }
 }
 
 const PROJECTS_BY_LANG = {
   en: {
-    'gitorii': { title: 'Gitorii', description: 'A human-first Git client written in Rust. Simplified commands, pre-commit secret scanner, local snapshots, multi-platform mirroring and a full TUI.' },
+    'gitorii': { title: 'Gitorii', description: 'A human-first Git client written in Rust. Simplified commands, pre-commit secret scanner, local snapshots, multi-platform mirroring, a full TUI and first-class CI surface.' },
     'gate': { title: 'Gate', description: 'A DSL for version-control workflow automation. Replaces Makefiles and CI/CD YAML with readable syntax. Supports parallel execution and multi-channel notifications.' },
     'paskidev': { title: 'paskidev.com', description: 'A 3D solar system you can talk to. Procedural systems, a glass console, and frosted side drawers — all in one page that never reloads.' },
-    'cv-generator': { title: 'CV Generator', description: 'Live-preview CV editor with multi-CV management, neumorphic palettes, dynamic layout, drag-and-drop and Chromium-headless PDF export.' }
+    'cv-generator': { title: 'CV Generator', description: 'Live-preview CV editor with multi-CV management, neumorphic palettes, dynamic layout, drag-and-drop and Chromium-headless PDF export.' },
+    'svitrio': { title: 'Svitrio', description: 'A self-hostable operator console for multi-tenant SaaS, built at Syrakon. Schema-as-code via Gate. Content, members, billing and plugins for every product you operate, in one admin.' }
   },
   es: {
-    'gitorii': { title: 'Gitorii', description: 'Un cliente Git centrado en el humano escrito en Rust. Comandos simplificados, escáner de secretos pre-commit, snapshots locales, mirroring multi-plataforma y un TUI completo.' },
+    'gitorii': { title: 'Gitorii', description: 'Un cliente Git centrado en el humano escrito en Rust. Comandos simplificados, escáner de secretos pre-commit, snapshots locales, mirroring multi-plataforma, TUI completo y superficie CI de primera clase.' },
     'gate': { title: 'Gate', description: 'Un DSL para automatizar workflows de control de versiones. Reemplaza Makefiles y YAML de CI/CD con sintaxis legible. Soporta ejecución paralela y notificaciones multi-canal.' },
     'paskidev': { title: 'paskidev.com', description: 'Un sistema solar 3D con el que puedes hablar. Sistemas procedurales, una consola de cristal y drawers laterales esmerilados — todo en una página que nunca recarga.' },
-    'cv-generator': { title: 'CV Generator', description: 'Editor de CVs con preview en vivo, gestión multi-CV, paletas neumórficas, layout dinámico, drag-and-drop y exportación PDF con Chromium headless.' }
+    'cv-generator': { title: 'CV Generator', description: 'Editor de CVs con preview en vivo, gestión multi-CV, paletas neumórficas, layout dinámico, drag-and-drop y exportación PDF con Chromium headless.' },
+    'svitrio': { title: 'Svitrio', description: 'Una consola de operador self-hostable para SaaS multi-tenant, construida en Syrakon. Schema-as-code vía Gate. Contenido, miembros, billing y plugins de cada producto que operas, en un único admin.' }
   },
   ca: {
-    'gitorii': { title: 'Gitorii', description: 'Un client Git centrat en l\'humà escrit en Rust. Comandes simplificades, escàner de secrets pre-commit, snapshots locals, mirroring multi-plataforma i un TUI complet.' },
+    'gitorii': { title: 'Gitorii', description: 'Un client Git centrat en l\'humà escrit en Rust. Comandes simplificades, escàner de secrets pre-commit, snapshots locals, mirroring multi-plataforma, TUI complet i superfície CI de primera classe.' },
     'gate': { title: 'Gate', description: 'Un DSL per automatitzar fluxos de control de versions. Reemplaça Makefiles i YAML de CI/CD amb sintaxi llegible. Suporta execució paral·lela i notificacions multi-canal.' },
     'paskidev': { title: 'paskidev.com', description: 'Un sistema solar 3D amb el qual pots parlar. Sistemes procedurals, una consola de vidre i drawers laterals esmerilats — tot en una pàgina que mai recarrega.' },
-    'cv-generator': { title: 'CV Generator', description: 'Editor de CVs amb preview en viu, gestió multi-CV, paletes neumòrfiques, layout dinàmic, drag-and-drop i exportació PDF amb Chromium headless.' }
+    'cv-generator': { title: 'CV Generator', description: 'Editor de CVs amb preview en viu, gestió multi-CV, paletes neumòrfiques, layout dinàmic, drag-and-drop i exportació PDF amb Chromium headless.' },
+    'svitrio': { title: 'Svitrio', description: 'Una consola d\'operador self-hostable per a SaaS multi-tenant, construïda a Syrakon. Schema-as-code via Gate. Contingut, membres, billing i plugins de cada producte que operes, en un únic admin.' }
   },
   ja: {
-    'gitorii': { title: 'Gitorii', description: 'Rust で書かれた人間中心の Git クライアント。簡素化されたコマンド、コミット前のシークレットスキャナ、ローカルスナップショット、マルチプラットフォームミラーリング、フルTUI。' },
+    'gitorii': { title: 'Gitorii', description: 'Rust で書かれた人間中心の Git クライアント。簡素化されたコマンド、コミット前のシークレットスキャナ、ローカルスナップショット、マルチプラットフォームミラーリング、フル TUI、そしてファーストクラスの CI 表面。' },
     'gate': { title: 'Gate', description: 'バージョン管理ワークフロー自動化のための DSL。Makefile や CI/CD YAML を読みやすい構文で置き換え。並列実行とマルチチャネル通知に対応。' },
     'paskidev': { title: 'paskidev.com', description: '話しかけられる3D太陽系。手続き的に生成されるシステム、ガラスのコンソール、すりガラスのサイドドロワー — 一度もリロードしない単一ページに。' },
-    'cv-generator': { title: 'CV Generator', description: 'ライブプレビュー、マルチCV管理、ニューモーフィックパレット、動的レイアウト、ドラッグ&ドロップ、Chromium ヘッドレス PDF 出力を備えた CV エディタ。' }
+    'cv-generator': { title: 'CV Generator', description: 'ライブプレビュー、マルチCV管理、ニューモーフィックパレット、動的レイアウト、ドラッグ&ドロップ、Chromium ヘッドレス PDF 出力を備えた CV エディタ。' },
+    'svitrio': { title: 'Svitrio', description: 'マルチテナント SaaS のためのセルフホスト可能なオペレータコンソール。Syrakon で開発。Gate によるスキーマ・アズ・コード。運用するすべてのプロダクトのコンテンツ、メンバー、課金、プラグインを一つの管理画面で。' }
   },
   zh: {
-    'gitorii': { title: 'Gitorii', description: 'Rust 编写的以人为本的 Git 客户端。简化命令、预提交密钥扫描器、本地快照、多平台镜像和完整 TUI。' },
+    'gitorii': { title: 'Gitorii', description: 'Rust 编写的以人为本的 Git 客户端。简化命令、预提交密钥扫描器、本地快照、多平台镜像、完整 TUI 和一流的 CI 命令面。' },
     'gate': { title: 'Gate', description: '版本控制工作流自动化的 DSL。以可读语法替代 Makefile 和 CI/CD YAML。支持并行执行和多渠道通知。' },
     'paskidev': { title: 'paskidev.com', description: '可与之对话的 3D 太阳系。程序化生成的星系、玻璃质感控制台、磨砂侧边抽屉 — 全部集中在一个永不重新加载的页面里。' },
-    'cv-generator': { title: 'CV Generator', description: '具有实时预览、多份 CV 管理、新拟物调色板、动态布局、拖拽和 Chromium 无头 PDF 导出的 CV 编辑器。' }
+    'cv-generator': { title: 'CV Generator', description: '具有实时预览、多份 CV 管理、新拟物调色板、动态布局、拖拽和 Chromium 无头 PDF 导出的 CV 编辑器。' },
+    'svitrio': { title: 'Svitrio', description: '面向多租户 SaaS 的可自部署运维控制台,在 Syrakon 工作室打造。基于 Gate 的 schema-as-code。在一个管理后台搞定你所运营的每个产品的内容、成员、计费和插件。' }
   },
   ar: {
-    'gitorii': { title: 'Gitorii', description: 'عميل Git مكتوب بـ Rust ويُولي الإنسان الأولوية. أوامر مبسّطة، فاحص أسرار قبل الـ commit، لقطات محلية، نسخ متعدد المنصات وواجهة TUI كاملة.' },
+    'gitorii': { title: 'Gitorii', description: 'عميل Git مكتوب بـ Rust ويُولي الإنسان الأولوية. أوامر مبسّطة، فاحص أسرار قبل الـ commit، لقطات محلية، نسخ متعدد المنصات، واجهة TUI كاملة، وسطح CI من الدرجة الأولى.' },
     'gate': { title: 'Gate', description: 'لغة DSL لأتمتة سير عمل التحكم بالإصدارات. تستبدل ملفات Makefile وYAML الخاصة بـ CI/CD بصياغة قابلة للقراءة. تدعم التنفيذ المتوازي والإشعارات متعدّدة القنوات.' },
     'paskidev': { title: 'paskidev.com', description: 'منظومة شمسية ثلاثية الأبعاد يمكنك التحدّث إليها. أنظمة مولّدة إجرائياً، وحدة تحكم زجاجية، وأدراج جانبية مصنفرة — كلّها في صفحة واحدة لا تُعاد تحميلها أبداً.' },
-    'cv-generator': { title: 'CV Generator', description: 'محرر سير ذاتية بمعاينة فورية، إدارة لعدة سير ذاتية، لوحات ألوان نيومورفية، تخطيط ديناميكي، سحب وإفلات، وتصدير PDF عبر Chromium بلا واجهة.' }
+    'cv-generator': { title: 'CV Generator', description: 'محرر سير ذاتية بمعاينة فورية، إدارة لعدة سير ذاتية، لوحات ألوان نيومورفية، تخطيط ديناميكي، سحب وإفلات، وتصدير PDF عبر Chromium بلا واجهة.' },
+    'svitrio': { title: 'Svitrio', description: 'وحدة تحكّم تشغيلية قابلة للاستضافة الذاتية موجّهة لـ SaaS متعدد المستأجرين، صُنعت في Syrakon. سكيمة-ككود عبر Gate. محتوى وأعضاء وفوترة وإضافات لكل منتج تُشغّله، في لوحة إدارة واحدة.' }
   },
   uk: {
-    'gitorii': { title: 'Gitorii', description: 'Git-клієнт, орієнтований на людину, написаний на Rust. Спрощені команди, pre-commit сканер секретів, локальні снепшоти, мульти-платформне дзеркалення та повний TUI.' },
+    'gitorii': { title: 'Gitorii', description: 'Git-клієнт, орієнтований на людину, написаний на Rust. Спрощені команди, pre-commit сканер секретів, локальні снепшоти, мульти-платформне дзеркалення, повний TUI та першокласна CI-поверхня.' },
     'gate': { title: 'Gate', description: 'DSL для автоматизації робочих процесів контролю версій. Замінює Makefile та CI/CD YAML на читабельний синтаксис. Підтримує паралельне виконання та сповіщення в кілька каналів.' },
     'paskidev': { title: 'paskidev.com', description: '3D-сонячна система, з якою можна розмовляти. Процедурні системи, скляна консоль і матові бічні шухляди — усе на одній сторінці, яка ніколи не перезавантажується.' },
-    'cv-generator': { title: 'CV Generator', description: 'Редактор резюме з живим прев\'ю, керуванням кількома резюме, неоморфними палітрами, динамічним layout, drag-and-drop та експортом у PDF через headless Chromium.' }
+    'cv-generator': { title: 'CV Generator', description: 'Редактор резюме з живим прев\'ю, керуванням кількома резюме, неоморфними палітрами, динамічним layout, drag-and-drop та експортом у PDF через headless Chromium.' },
+    'svitrio': { title: 'Svitrio', description: 'Self-hostable operator-консоль для мультитенантних SaaS, створена у студії Syrakon. Schema-as-code через Gate. Контент, учасники, біллінг і плагіни кожного продукту, який ти оперуєш, в одній адмінці.' }
   }
 }
 
 // Stable per-entry dates
 const DEVLOG_DATES = {
+  'gitorii-pipelines': '2026-05-20',
+  'svitrio': '2026-05-16',
   'gitorii-0-5': '2026-04-28',
   'cv-generator': '2026-04-29',
   'building-paskidev': '2026-04-27',
@@ -299,11 +322,13 @@ export const resolveSeo = (pathname) => {
   return fallback
 }
 
-// All routes for prerender / sitemap generation: 13 sections × 7 langs = 91
+// All routes for prerender / sitemap generation: 16 sections × 7 langs = 112
 const SECTIONS_ALL = [
   '',
   'about',
   'devlog',
+  'devlog/gitorii-pipelines',
+  'devlog/svitrio',
   'devlog/cv-generator',
   'devlog/gitorii-0-5',
   'devlog/building-paskidev',
@@ -313,7 +338,8 @@ const SECTIONS_ALL = [
   'projects/gitorii',
   'projects/gate',
   'projects/paskidev',
-  'projects/cv-generator'
+  'projects/cv-generator',
+  'projects/svitrio'
 ]
 
 export const ALL_ROUTES = (() => {

@@ -90,14 +90,20 @@ export const ja = {
       {
         id: 'gitorii',
         title: 'Gitorii',
-        description: 'Rust で書かれた人間中心の Git クライアント。簡素化されたコマンド、コミット前のシークレットスキャナ、ローカルスナップショット、マルチプラットフォームミラーリング、フルTUI。現在 v0.3.1。',
-        tags: ['rust', 'cli', 'tui', 'git']
+        description: 'Rust で書かれた人間中心の Git クライアント。簡素化されたコマンド、コミット前のシークレットスキャナ、ローカルスナップショット、マルチプラットフォームミラーリング、フル TUI、そしてファーストクラスの CI 表面 (pipeline / job / package / release)。現在 v0.7.11。',
+        tags: ['rust', 'cli', 'tui', 'git', 'ci']
       },
       {
         id: 'gate',
         title: 'Gate',
         description: 'バージョン管理ワークフロー自動化のための DSL。Makefile や CI/CD YAML を読みやすい構文で置き換え。並列実行とマルチチャネル通知に対応。v0.1.0。',
         tags: ['rust', 'dsl', 'ci/cd']
+      },
+      {
+        id: 'svitrio',
+        title: 'Svitrio',
+        description: 'マルチテナント SaaS のためのセルフホスト可能なオペレータコンソール。Syrakon で開発。運用するすべてのプロダクトのコンテンツ、メンバー、課金、プラグインを一つの管理画面で扱えます。Gate によるスキーマ・アズ・コード。現在は BSL 1.1、8 年後に Apache 2.0 へ自動移行。プレリリース、v1 は 2026 年 7 月予定。',
+        tags: ['go', 'sveltekit', 'multi-tenant', 'schema-as-code']
       },
       {
         id: 'paskidev',
@@ -116,6 +122,49 @@ export const ja = {
   devlog: {
     empty: 'まだ記録はありません。',
     entries: [
+      {
+        id: 'gitorii-pipelines',
+        title: 'Gitorii 0.7 — CLI からの pipeline、job、package、release',
+        excerpt: '0.7 ラインは CI のギャップを閉じます: torii pipeline / job / package / release、すべて --remote によるマルチプラットフォーム対応。昨日のリリースパイプラインは誰も触らずに end-to-end で走り切りました。',
+        body: [
+          { kind: 'p', text: '0.7 ラインは一つのことに集中しています: Gitorii が remote まわりのすべてを単独でこなせるようにすること。git の plumbing だけではなく。0.6 までは、失敗した pipeline を retry するためにブラウザのタブを開く必要があったし、job ログを見るのも、リリース失敗後の package registry の掃除もそうでした。0.7.11 がそのギャップを埋めます。' },
+          { kind: 'h', text: 'torii pipeline' },
+          { kind: 'p', text: '0.7.7 で torii pipeline — list, cancel, retry, delete — が GitLab と GitHub の両 API 上に導入されました。私が日常的に使う動詞です: release タグが pipeline を発火し、その pipeline が torii pipeline list にステータス付きで現れ、何かを後押しする必要があれば retry / cancel をターミナルから出ずに実行できます。' },
+          { kind: 'h', text: 'torii job' },
+          { kind: 'p', text: '0.7.10 はさらに一段深いところへ — torii job — list, log, retry, cancel, artifacts, erase。log は単一 job の出力をそのままターミナルへ流し、artifacts は job が生成したものをダウンロードし、retry は pipeline 全体ではなく個別 job を再起動します。「より深く潜る」というパターンはどこでも同じです: pipeline が全体ビュー、job が個別セル。' },
+          { kind: 'h', text: 'torii package と torii release' },
+          { kind: 'p', text: '同じリリースで torii package (list, files, delete — 現状は GitLab のみ) と torii release (list, show, edit, delete) が両バックエンドに着地しました。CLI からリリースノートを編集できるという小さな機能は意外と効きます: リリースを切ったあとに body を直したいと気づいたら、Web UI をクリックして回らずに一発のコマンドで直せます。' },
+          { kind: 'h', text: '--remote NAME' },
+          { kind: 'p', text: '0.7.11 で --remote NAME フラグが各 CI コマンドに追加され、GitLab と GitHub の両方へ push するリポでも決定的なターゲットを指定できるようになりました。指定がなければ CLI はデフォルトの push remote を使い、指定すれば「github ミラーの pipeline をリストして、そのあと gitlab のあの pipeline をキャンセル」のように言えます。同じ発想の TUI ハブが 0.7.12 のテーマです。' },
+          { kind: 'h', text: '昨日' },
+          { kind: 'p', text: '昨日は長い一日でした。0.7.10 のリリースパイプラインがセルフホストランナー上で何時間も失敗し続けていました — Arch + rustc 1.94 + glibc の組み合わせが gitlab.com のランナーとは違う挙動をして、ほぼ十三時間追い回したあげく、正しい解決策は「そのピースのセルフホストをやめて gitlab.com に走らせる」ことだと気づきました。それが片付くと、0.7.10、0.7.11、進行中の 0.7.12 のパイプラインがすべて夜のあいだクリーンに走り切りました — release、tag、crates.io への公開、github ミラー、package のアップロード、すべて私が何もせずに。end-to-end として初めての経験です。' },
+          { kind: 'h', text: 'インストール上の注意' },
+          { kind: 'p', text: 'インストールする方への一言: SSH トランスポートはいまだに -rc な暗号系クレートをいくつか引きずります (russh + rsa/sec1/elliptic-curve のチェーン)。なので cargo install --locked gitorii が推奨形式です。--locked なしだと新しい解決で未検証の rc パッチを拾ってしまうことがあります。0.8.0 ラインはこのツリー全体を取り除くために SSH トランスポートを書き直す予定です。' },
+          { kind: 'h', text: 'これからの方向' },
+          { kind: 'p', text: '0.7.12 は CI 表面の TUI 側を仕上げています: remote ごとのタブを持つ Platform ハブと、CLI 側のファンアウト用 --remote all。0.7.13 では汎用のプラグイン検出メカニズム (PATH 上の torii-<verb> バイナリ、git-lfs と同じパターン) を追加し、コア binary を肥大化させずに表面を伸ばせるようにします。0.8.0 は戦略的マイルストーン: プラットフォームを第一級市民にすることと、SSH トランスポートの書き直しです。' }
+        ]
+      },
+      {
+        id: 'svitrio',
+        title: 'Svitrio — オペレータコンソール',
+        excerpt: 'Svitrio についての最初の記事: あなたが出荷するすべての SaaS に向けるセルフホスト可能な管理画面 — コンテンツ、メンバー、課金、プラグイン。Syrakon で開発。Gate によるスキーマ・アズ・コード。今週はオペレータスコープが着地しました: クロステナントのユーザー、セッション、マジックリンクのログ、テナントごとのブランディング。',
+        body: [
+          { kind: 'p', text: 'Svitrio について公の場で書くのはこれが初めてなので、まず一段落のスケッチ、そして今週実際に出荷されたものを。' },
+          { kind: 'h', text: 'Svitrio とは' },
+          { kind: 'p', text: 'Svitrio はマルチテナント SaaS のためのセルフホスト可能なオペレータコンソールです。短く言えば: 私が出荷する小さなプロダクトはどれも、結局同じ脇役ツール一式を育てることになります — コンテンツ表面、人を招き入れる手段、課金する手段、テナントごとに任意モジュールを on/off する手段。Svitrio はその脇役キットを、一度だけ書いたものです。Syrakon (スタジオ) で開発しているもので、paskidev はそれについて書く場所です。' },
+          { kind: 'p', text: '内側で、これを「もう一つの CMS」ではなく具体的なものにしているのは二点です。まず、スキーマはコードとして存在します: コンテンツタイプはリポ内の .gate ファイルで宣言され、ブート時に gate-go がパースします。差分とマイグレーションは普通の git アーティファクトで、環境間でドリフトする schema-builder UI ではありません。次に、モジュールは本物の Go パッケージです — Content と Auth がコア、Billing が最初のオプトイン、次に Analytics。無効化されたモジュールは 404 を返し、存在しないモジュールと区別できません。' },
+          { kind: 'p', text: 'ライセンスは今日は BSL 1.1、八年後に自動で Apache 2.0。v1 は 2026 年 7 月予定。' },
+          { kind: 'h', text: 'オペレータスコープ' },
+          { kind: 'p', text: '今週、管理画面の二つ目のスコープが着地しました。これまで Svitrio はプロジェクトスコープ (一テナントの編集作業) と胚芽期のオペレータセクションを持っていました。今週から /operator/ は本物の表面になりました: 編集する人ではなく、プラットフォームを運用する人のためのクロステナントなダッシュボードです。' },
+          { kind: 'h', text: '出荷されたもの' },
+          { kind: 'p', text: 'ユーザーとセッション: どのテナントにでも一度でもサインインしたすべてのアカウントを、ユーザーごとの詳細カード、パース済み user-agent、プレゼンスドット、他セッションを取り消すアクション付きで表示します。その上に KPI フィルタとメール検索。マジックリンクのログも同じ KPI 処理付き。グローバル設定は密度の高い行レイアウトで編集可能 — 実質キー・バリューのものに対してカードを積み上げるのは無意味だからです。クロステナントのアクティビティフィード、モジュールカタログ (どのテナントがどのプラグインを on にしているか)、システムヘルス、Webhook 配信ログ。' },
+          { kind: 'p', text: 'ブランディングもオペレータスコープに移り、Plugin Manager と並びました: テナントごとのロゴ、名前、アクセントカラー、favicon、テーマ化されたログインページ、そしてテナントが有料プランでオフにできる小さな「Powered by Svitrio」バッジ。ブランディングを Plugin Manager の隣に置く理由は、両方ともオペレータの判断であって編集者の判断ではないからです — プラットフォームを運用する人が、各テナントの見た目と、どのモジュールを on にできるかを決めます。' },
+          { kind: 'h', text: '効いた修正' },
+          { kind: 'p', text: '言及に値する小さな二点: 並行ライター下での SQLITE_BUSY が手なずけられました (デフォルト DB は SQLite で、オペレータスコープの負荷では実際に感じます)。そしてサイドバーのレイアウトがようやくプロジェクトスイッチャーと喧嘩をやめました (いまは flex の兄弟として配置されており、スクロールコンテナの中の sticky ではありません)。' },
+          { kind: 'h', text: 'これからの方向' },
+          { kind: 'p', text: '次は: Insights モジュールが Billing と並ぶ二つ目のファーストパーティ・プラグインとしてリリースされました — 同じ Plugin Manager のフローに表示されるテナント別の分析。そのあと、今週始まった API リクエストのトラッキングが独立したチャートメトリクスになり、オペレータの統計はプラットフォーム別の内訳テーブルを得ます。七月の v1 は依然としてオペレータ表面を閉じることが目的で、モジュールを増やすことではありません — モジュールは背骨が固まったあとならいつでも着地できます。' }
+        ]
+      },
       {
         id: 'gitorii-0-5',
         title: 'Gitorii 0.5 — プライベート無視オーバーレイ、宣言的ゲート、引き締まった CLI',
