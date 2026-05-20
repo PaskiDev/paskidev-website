@@ -49,11 +49,16 @@ const PROJECT_LINKS = {
   'cv-generator': [
     { label: 'github', href: 'https://github.com/paskidev/cv-generator' },
     { label: 'gitlab', href: 'https://gitlab.com/paskidev/cv-generator' }
+  ],
+  svitrio: [
+    { label: 'site', href: 'https://syrakon.com' }
   ]
 }
 
 // Devlog dates also stable across languages
 const DEVLOG_DATES = {
+  'gitorii-pipelines': '2026-05-20',
+  'svitrio': '2026-05-16',
   'building-paskidev': '2026-04-27',
   'gitorii': '2026-04-23',
   'gitorii-0-5': '2026-04-28',
@@ -63,6 +68,8 @@ const DEVLOG_DATES = {
 
 // Map devlog id → project id (for "view project" link at end of articles)
 const DEVLOG_TO_PROJECT = {
+  'gitorii-pipelines': 'gitorii',
+  'svitrio': 'svitrio',
   'building-paskidev': 'paskidev',
   'gitorii': 'gitorii',
   'gitorii-0-5': 'gitorii',
