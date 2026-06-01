@@ -124,7 +124,6 @@ export const uk = {
     entries: [
       {
         id: 'gitorii-mit-apache',
-        date: '2026-06-01',
         title: 'Gitorii тепер під MIT OR Apache-2.0',
         excerpt: 'Бінарник torii і ядро CLI/TUI повністю переходять на стандартну подвійну ліцензію MIT/Apache екосистеми Rust. Комерційні функції (уніфікований CI/CD через транспілятор, хостовані знімки) залишаються в gitorii-cloud і залишаються пропрієтарними. Open core, без гімнастики.',
         body: [
@@ -147,7 +146,6 @@ export const uk = {
       },
       {
         id: 'svitrio-gate-go-billing',
-        date: '2026-05-31',
         title: 'Svitrio + gate-go — перша схема в продакшені',
         excerpt: 'Go-емітер gate-go виходить у продакшен у svitrio/billing. П\'ять основних типів (customer, plan, subscription, invoice, event) генерують struct + scan + CRUD з billing.gate. LOC вручну: 1248 → 469, −62%. Перша перехресна валідація ставки schema-as-source-of-truth.',
         body: [

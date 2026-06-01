@@ -124,7 +124,6 @@ export const ja = {
     entries: [
       {
         id: 'gitorii-mit-apache',
-        date: '2026-06-01',
         title: 'Gitorii は MIT OR Apache-2.0 になりました',
         excerpt: 'torii バイナリと CLI/TUI コア全体が Rust エコシステム標準のデュアル MIT/Apache ライセンスに移行します。商用機能 (トランスパイラ経由の統一 CI/CD、ホステッドスナップショット) は gitorii-cloud に残り、プロプライエタリのままです。オープンコア、余計な体操なし。',
         body: [
@@ -147,7 +146,6 @@ export const ja = {
       },
       {
         id: 'svitrio-gate-go-billing',
-        date: '2026-05-31',
         title: 'Svitrio + gate-go — 本番で動く最初のスキーマ',
         excerpt: 'gate-go の Go エミッタが svitrio/billing で本番に入りました。コア 5 型 (customer、plan、subscription、invoice、event) の struct + scan + CRUD が billing.gate から生成されます。手で保つ LOC: 1248 → 469、−62%。schema-as-source-of-truth の賭けに対する初のクロスリポ検証。',
         body: [

@@ -124,7 +124,6 @@ export const ar = {
     entries: [
       {
         id: 'gitorii-mit-apache',
-        date: '2026-06-01',
         title: 'Gitorii الآن تحت رخصة MIT OR Apache-2.0',
         excerpt: 'الملف التنفيذي torii وكامل نواة CLI/TUI ينتقلان إلى الرخصة الثنائية MIT/Apache المعيارية في منظومة Rust. الميزات التجارية (CI/CD الموحَّد عبر المحوِّل، اللقطات المستضافة) تبقى في gitorii-cloud وتظل ملكية. نواة مفتوحة، دون التواءات.',
         body: [
@@ -147,7 +146,6 @@ export const ar = {
       },
       {
         id: 'svitrio-gate-go-billing',
-        date: '2026-05-31',
         title: 'Svitrio + gate-go — أول مخطَّط في الإنتاج',
         excerpt: 'مُصدِر Go الخاص بـ gate-go يدخل الإنتاج في svitrio/billing. خمسة أنواع جوهرية (customer، plan، subscription، invoice، event) تولِّد struct + scan + CRUD من billing.gate. أسطر اليد: 1248 → 469، −62%. أول تحقق متقاطع لرهان schema-as-source-of-truth.',
         body: [

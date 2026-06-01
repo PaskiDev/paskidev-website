@@ -57,6 +57,8 @@ const PROJECT_LINKS = {
 
 // Devlog dates also stable across languages
 const DEVLOG_DATES = {
+  'gitorii-mit-apache': '2026-06-01',
+  'svitrio-gate-go-billing': '2026-05-31',
   'gitorii-pipelines': '2026-05-20',
   'svitrio': '2026-05-16',
   'building-paskidev': '2026-04-27',

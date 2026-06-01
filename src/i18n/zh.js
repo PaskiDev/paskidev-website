@@ -124,7 +124,6 @@ export const zh = {
     entries: [
       {
         id: 'gitorii-mit-apache',
-        date: '2026-06-01',
         title: 'Gitorii 现在采用 MIT OR Apache-2.0',
         excerpt: 'torii 二进制和整个 CLI/TUI 核心改用 Rust 生态系统标准的 MIT/Apache 双许可证。商业功能（通过转译器的统一 CI/CD、托管快照）保留在 gitorii-cloud 中，仍为专有。开放核心，没有额外体操。',
         body: [
@@ -147,7 +146,6 @@ export const zh = {
       },
       {
         id: 'svitrio-gate-go-billing',
-        date: '2026-05-31',
         title: 'Svitrio + gate-go — 生产中的第一个模式',
         excerpt: 'gate-go 的 Go 发射器进入 svitrio/billing 的生产环境。五个核心类型 (customer、plan、subscription、invoice、event) 从 billing.gate 生成 struct + scan + CRUD。手工维护的 LOC: 1248 → 469，−62%。schema-as-source-of-truth 赌注的首次跨仓库验证。',
         body: [

@@ -124,7 +124,6 @@ export const en = {
     entries: [
       {
         id: 'gitorii-mit-apache',
-        date: '2026-06-01',
         title: 'Gitorii is now MIT OR Apache-2.0',
         excerpt: 'The torii binary and the full CLI/TUI core move to the Rust ecosystem standard dual MIT/Apache license. Commercial features (CI/CD unification via transpiler, hosted snapshots) live in gitorii-cloud and stay proprietary. Open core, no gymnastics.',
         body: [
@@ -147,7 +146,6 @@ export const en = {
       },
       {
         id: 'svitrio-gate-go-billing',
-        date: '2026-05-31',
         title: 'Svitrio + gate-go — the first schema in production',
         excerpt: 'The Go emitter of gate-go goes to production in svitrio/billing. Five core types (customer, plan, subscription, invoice, event) generate struct + scan + CRUD from billing.gate. Hand-maintained LOC: 1248 → 469, −62%. First cross-repo validation of the schema-as-source-of-truth bet.',
         body: [
