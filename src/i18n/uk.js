@@ -90,7 +90,7 @@ export const uk = {
       {
         id: 'gitorii',
         title: 'Gitorii',
-        description: 'Git-клієнт, орієнтований на людину, написаний на Rust. Спрощені команди, pre-commit сканер секретів, локальні снепшоти, мульти-платформне дзеркалення, повний TUI та першокласна CI-поверхня (pipeline / job / package / release). Поточна версія v0.7.11.',
+        description: 'Git-клієнт, орієнтований на людину, написаний на Rust. Спрощені команди, pre-commit сканер секретів, локальні снепшоти, мульти-платформне дзеркалення, повний TUI та першокласна CI-поверхня (pipeline / job / package / release). Поточна версія v0.9.1, MIT OR Apache-2.0.',
         tags: ['rust', 'cli', 'tui', 'git', 'ci']
       },
       {

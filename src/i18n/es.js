@@ -90,7 +90,7 @@ export const es = {
       {
         id: 'gitorii',
         title: 'Gitorii',
-        description: 'Un cliente Git centrado en el humano escrito en Rust. Comandos simplificados, escáner de secretos pre-commit, snapshots locales, mirroring multi-plataforma, un TUI completo y superficie CI de primera clase (pipeline / job / package / release). Actualmente v0.7.11.',
+        description: 'Un cliente Git centrado en el humano escrito en Rust. Comandos simplificados, escáner de secretos pre-commit, snapshots locales, mirroring multi-plataforma, un TUI completo y superficie CI de primera clase (pipeline / job / package / release). Actualmente v0.9.1, MIT OR Apache-2.0.',
         tags: ['rust', 'cli', 'tui', 'git', 'ci']
       },
       {

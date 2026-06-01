@@ -90,7 +90,7 @@ export const ar = {
       {
         id: 'gitorii',
         title: 'Gitorii',
-        description: 'عميل Git مكتوب بـ Rust ويُولي الإنسان الأولوية. أوامر مبسّطة، فاحص أسرار قبل الـ commit، لقطات محلية، نسخ متعدد المنصات، واجهة TUI كاملة، وسطح CI من الدرجة الأولى (pipeline / job / package / release). الإصدار الحالي v0.7.11.',
+        description: 'عميل Git مكتوب بـ Rust ويُولي الإنسان الأولوية. أوامر مبسّطة، فاحص أسرار قبل الـ commit، لقطات محلية، نسخ متعدد المنصات، واجهة TUI كاملة، وسطح CI من الدرجة الأولى (pipeline / job / package / release). الإصدار الحالي v0.9.1، MIT OR Apache-2.0.',
         tags: ['rust', 'cli', 'tui', 'git', 'ci']
       },
       {

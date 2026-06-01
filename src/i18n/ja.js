@@ -90,7 +90,7 @@ export const ja = {
       {
         id: 'gitorii',
         title: 'Gitorii',
-        description: 'Rust で書かれた人間中心の Git クライアント。簡素化されたコマンド、コミット前のシークレットスキャナ、ローカルスナップショット、マルチプラットフォームミラーリング、フル TUI、そしてファーストクラスの CI 表面 (pipeline / job / package / release)。現在 v0.7.11。',
+        description: 'Rust で書かれた人間中心の Git クライアント。簡素化されたコマンド、コミット前のシークレットスキャナ、ローカルスナップショット、マルチプラットフォームミラーリング、フル TUI、そしてファーストクラスの CI 表面 (pipeline / job / package / release)。現在 v0.9.1、MIT OR Apache-2.0。',
         tags: ['rust', 'cli', 'tui', 'git', 'ci']
       },
       {

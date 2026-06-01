@@ -90,7 +90,7 @@ export const zh = {
       {
         id: 'gitorii',
         title: 'Gitorii',
-        description: '一款用 Rust 编写的以人为本的 Git 客户端。简化命令、预提交密钥扫描、本地快照、多平台镜像、完整 TUI,以及一流的 CI 命令面 (pipeline / job / package / release)。当前 v0.7.11。',
+        description: '一款用 Rust 编写的以人为本的 Git 客户端。简化命令、预提交密钥扫描、本地快照、多平台镜像、完整 TUI,以及一流的 CI 命令面 (pipeline / job / package / release)。当前 v0.9.1，MIT OR Apache-2.0。',
         tags: ['rust', 'cli', 'tui', 'git', 'ci']
       },
       {
