@@ -116,6 +116,24 @@ export const en = {
         title: 'CV Generator',
         description: 'Live-preview CV editor with multi-CV management, neumorphic palettes, dynamic narrow/wide/full section layout, drag-and-drop reordering and Chromium-headless PDF export. React + Vite frontend, FastAPI + SQLite backend.',
         tags: ['react', 'fastapi', 'sqlite', 'pdf']
+      },
+      {
+        id: 'gate-go',
+        title: 'gate-go',
+        description: 'Go toolkit for the Gate schema dialect. Parses .gate files and emits Go structs + scan helpers + scoped CRUD driven by annotations (@go_name, @scoped, @go_type, @only). In production in svitrio/billing since May 2026 (−62% hand-maintained LOC across five tables). v0.8.0.',
+        tags: ['go', 'dsl', 'codegen', 'schema']
+      },
+      {
+        id: 'tributo',
+        title: 'Tributo',
+        description: 'Spanish tax TUI calculator: net take-home, IRPF, Social Security (employed and self-employed), Corporate Tax and one-off events. Built with ratatui + Gruvbox, keyboard and mouse navigation. Not tax advice. v0.1.0 on crates.io.',
+        tags: ['rust', 'tui', 'taxes', 'spain', 'fiscal']
+      },
+      {
+        id: 'trazo',
+        title: 'Trazo',
+        description: 'Enhanced chart widgets for ratatui: stacked and grouped bars, candlesticks, heatmaps, area plots and richer axes with auto-tick + date formatting. Drop-in for any ratatui app. v0.0.x published on crates.io to claim the name; no usable widgets yet.',
+        tags: ['rust', 'ratatui', 'tui', 'charts', 'visualization']
       }
     ]
   },

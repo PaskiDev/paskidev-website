@@ -116,6 +116,24 @@ export const ar = {
         title: 'CV Generator',
         description: 'محرر سير ذاتية بمعاينة فورية، إدارة لعدة سير ذاتية، لوحات ألوان نيومورفية، تخطيط ديناميكي narrow/wide/full، سحب وإفلات، وتصدير PDF عبر Chromium بلا واجهة. واجهة React + Vite وخلفية FastAPI + SQLite.',
         tags: ['react', 'fastapi', 'sqlite', 'pdf']
+      },
+      {
+        id: 'gate-go',
+        title: 'gate-go',
+        description: 'مجموعة أدوات Go للهجة المخطط من Gate. تحلِّل ملفات .gate وتولِّد بنى Go ومساعِدات scan و CRUD محدودة النطاق مدفوعة بالتوصيفات (@go_name، @scoped، @go_type، @only). تعمل في الإنتاج في svitrio/billing منذ مايو 2026 (تقليل −62% في الأسطر اليدوية عبر خمسة جداول). v0.8.0.',
+        tags: ['go', 'dsl', 'codegen', 'schema']
+      },
+      {
+        id: 'tributo',
+        title: 'Tributo',
+        description: 'حاسبة TUI ضريبية لإسبانيا: الصافي بعد الضرائب، IRPF، الضمان الاجتماعي (للموظف والعامل لحسابه الخاص)، ضريبة الشركات والأحداث العَرَضية. مبنية بـ ratatui + Gruvbox، تنقل بلوحة المفاتيح والفأرة. ليست استشارة ضريبية. v0.1.0 على crates.io.',
+        tags: ['rust', 'tui', 'taxes', 'spain', 'fiscal']
+      },
+      {
+        id: 'trazo',
+        title: 'Trazo',
+        description: 'أدوات رسم بياني محسَّنة لـ ratatui: أعمدة مكدسة ومجمَّعة، شموع يابانية، خرائط حرارية، مخططات مساحة، ومحاور غنية بـ auto-tick وتنسيق التواريخ. تُستخدم drop-in في أي تطبيق ratatui. تم نشر v0.0.x على crates.io للحجز؛ لا توجد widgets قابلة للاستخدام بعد.',
+        tags: ['rust', 'ratatui', 'tui', 'charts', 'visualization']
       }
     ]
   },

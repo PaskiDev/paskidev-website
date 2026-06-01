@@ -116,6 +116,24 @@ export const ca = {
         title: 'CV Generator',
         description: 'Editor de CVs amb preview en viu, gestió multi-CV, paletes neumòrfiques, layout dinàmic narrow/wide/full, drag-and-drop i exportació PDF amb Chromium headless. Frontend React + Vite, backend FastAPI + SQLite.',
         tags: ['react', 'fastapi', 'sqlite', 'pdf']
+      },
+      {
+        id: 'gate-go',
+        title: 'gate-go',
+        description: 'Toolkit Go del dialecte schema de Gate. Parseja fitxers .gate i emet structs Go + helpers de scan + CRUD scoped guiats per anotacions (@go_name, @scoped, @go_type, @only). En producció a svitrio/billing des de maig de 2026 (−62% LOC mantingudes a mà sobre cinc taules). v0.8.0.',
+        tags: ['go', 'dsl', 'codegen', 'schema']
+      },
+      {
+        id: 'tributo',
+        title: 'Tributo',
+        description: 'Calculadora TUI fiscal per a Espanya: ingressos nets, IRPF, Seguretat Social (assalariat i autònom), Impost de Societats i esdeveniments puntuals. Construïda amb ratatui + Gruvbox, navegació per teclat i ratolí. No és assessorament fiscal. v0.1.0 a crates.io.',
+        tags: ['rust', 'tui', 'taxes', 'spain', 'fiscal']
+      },
+      {
+        id: 'trazo',
+        title: 'Trazo',
+        description: 'Widgets de charts millorats per a ratatui: barres apilades i agrupades, candlesticks, heatmaps, àrees i eixos amb auto-tick + format de dates. Drop-in per a qualsevol app ratatui. v0.0.x publicada a crates.io per reservar el nom; encara sense widgets utilitzables.',
+        tags: ['rust', 'ratatui', 'tui', 'charts', 'visualization']
       }
     ]
   },

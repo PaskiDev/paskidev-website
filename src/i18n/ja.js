@@ -116,6 +116,24 @@ export const ja = {
         title: 'CV Generator',
         description: 'ライブプレビュー、マルチCV管理、ニューモーフィックパレット、動的な narrow/wide/full レイアウト、ドラッグ&ドロップ、Chromium ヘッドレス PDF 出力を備えた CV エディタ。フロント React + Vite、バック FastAPI + SQLite。',
         tags: ['react', 'fastapi', 'sqlite', 'pdf']
+      },
+      {
+        id: 'gate-go',
+        title: 'gate-go',
+        description: 'Gate schema 方言の Go ツールキット。.gate ファイルをパースし、アノテーション (@go_name、@scoped、@go_type、@only) に基づいて Go の structs、scan ヘルパー、スコープ付き CRUD を出力します。2026 年 5 月から svitrio/billing で本番稼働 (5 テーブルにわたり手で保守する LOC が −62%)。v0.8.0。',
+        tags: ['go', 'dsl', 'codegen', 'schema']
+      },
+      {
+        id: 'tributo',
+        title: 'Tributo',
+        description: 'スペインの税金 TUI 計算機: 手取り、IRPF、社会保険 (給与所得者と自営業者)、法人税、一時的なイベント。ratatui + Gruvbox で構築、キーボードとマウスの両ナビゲーション。税務助言ではありません。v0.1.0 が crates.io にあります。',
+        tags: ['rust', 'tui', 'taxes', 'spain', 'fiscal']
+      },
+      {
+        id: 'trazo',
+        title: 'Trazo',
+        description: 'ratatui 向けの拡張チャートウィジェット: スタックバーとグループバー、ローソク足、ヒートマップ、エリアプロット、auto-tick と日付フォーマット付きのリッチな軸。任意の ratatui アプリにドロップインで使えます。v0.0.x を crates.io に公開して名前を確保しましたが、まだ使えるウィジェットはありません。',
+        tags: ['rust', 'ratatui', 'tui', 'charts', 'visualization']
       }
     ]
   },

@@ -116,6 +116,24 @@ export const uk = {
         title: 'CV Generator',
         description: 'Редактор резюме з живим прев\'ю, керуванням кількома резюме, неоморфними палітрами, динамічним layout narrow/wide/full, drag-and-drop та експортом у PDF через headless Chromium. Фронт React + Vite, бек FastAPI + SQLite.',
         tags: ['react', 'fastapi', 'sqlite', 'pdf']
+      },
+      {
+        id: 'gate-go',
+        title: 'gate-go',
+        description: 'Go-тулкіт для діалекту схеми Gate. Парсить .gate-файли та емітує Go structs + scan-helpers + scoped CRUD, керовані анотаціями (@go_name, @scoped, @go_type, @only). У продакшені в svitrio/billing з травня 2026 (−62% LOC, що підтримуються вручну, по п\'яти таблицях). v0.8.0.',
+        tags: ['go', 'dsl', 'codegen', 'schema']
+      },
+      {
+        id: 'tributo',
+        title: 'Tributo',
+        description: 'Іспанський податковий TUI-калькулятор: чистий дохід, IRPF, соціальне страхування (найманий працівник і самозайнятий), корпоративний податок та разові події. Зроблений на ratatui + Gruvbox, навігація з клавіатури та миші. Не є податковою консультацією. v0.1.0 на crates.io.',
+        tags: ['rust', 'tui', 'taxes', 'spain', 'fiscal']
+      },
+      {
+        id: 'trazo',
+        title: 'Trazo',
+        description: 'Покращені chart-віджети для ratatui: стек і групові стовпчики, свічки, теплові карти, area-графіки та насиченіші осі з auto-tick + форматуванням дат. Drop-in для будь-якого ratatui-застосунку. v0.0.x опублікована на crates.io, щоб зайняти ім\'я; придатних до використання віджетів ще немає.',
+        tags: ['rust', 'ratatui', 'tui', 'charts', 'visualization']
       }
     ]
   },

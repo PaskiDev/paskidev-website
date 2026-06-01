@@ -116,6 +116,24 @@ export const zh = {
         title: 'CV Generator',
         description: '具有实时预览、多份 CV 管理、新拟物化调色板、动态 narrow/wide/full 布局、拖拽排序及 Chromium 无头 PDF 导出的 CV 编辑器。前端 React + Vite,后端 FastAPI + SQLite。',
         tags: ['react', 'fastapi', 'sqlite', 'pdf']
+      },
+      {
+        id: 'gate-go',
+        title: 'gate-go',
+        description: 'Gate schema 方言的 Go 工具包。解析 .gate 文件并基于注解 (@go_name、@scoped、@go_type、@only) 发出 Go structs + scan 助手 + 范围化 CRUD。自 2026 年 5 月起在 svitrio/billing 生产运行 (五个表上手工维护的 LOC 减少 −62%)。v0.8.0。',
+        tags: ['go', 'dsl', 'codegen', 'schema']
+      },
+      {
+        id: 'tributo',
+        title: 'Tributo',
+        description: '西班牙税务 TUI 计算器: 实得收入、IRPF、社保 (受雇者和自雇者)、企业税及一次性事件。用 ratatui + Gruvbox 构建,键盘和鼠标导航。这不是税务建议。v0.1.0 已在 crates.io。',
+        tags: ['rust', 'tui', 'taxes', 'spain', 'fiscal']
+      },
+      {
+        id: 'trazo',
+        title: 'Trazo',
+        description: '为 ratatui 设计的增强图表组件: 堆叠和分组条形图、蜡烛图、热力图、面积图,以及带自动刻度 + 日期格式化的更丰富坐标轴。可在任何 ratatui 应用中即插即用。v0.0.x 已发布到 crates.io 以预留名称; 尚无可用组件。',
+        tags: ['rust', 'ratatui', 'tui', 'charts', 'visualization']
       }
     ]
   },
