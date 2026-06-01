@@ -123,6 +123,50 @@ export const en = {
     empty: 'nothing logged yet.',
     entries: [
       {
+        id: 'gitorii-mit-apache',
+        date: '2026-06-01',
+        title: 'Gitorii is now MIT OR Apache-2.0',
+        excerpt: 'The torii binary and the full CLI/TUI core move to the Rust ecosystem standard dual MIT/Apache license. Commercial features (CI/CD unification via transpiler, hosted snapshots) live in gitorii-cloud and stay proprietary. Open core, no gymnastics.',
+        body: [
+          { kind: 'p', text: 'Today I relicensed gitorii. The torii binary and the full CLI/TUI core drop TSAL-1.0 and move to MIT OR Apache-2.0, the standard dual license of the Rust ecosystem. The commercial pieces — unified CI/CD via a transpiler for enterprises, hosted snapshots, other enterprise verticals — live in gitorii-cloud and remain proprietary. It is open core, without the "personal use only" or "90-day evaluation" clauses the previous license carried.' },
+          { kind: 'h', text: 'why now' },
+          { kind: 'p', text: 'TSAL protected the commercial lever on the binary, but the cost of that protection was a yellow flag on crates.io, exclusion from listings like awesome-rust or awesome-tui, and an automatic block on any contribution from devs whose corporate CLAs reject non-OSS licenses. With 817 downloads on crates.io over the last six weeks, that cost was starting to bite. The binary is the funnel, not the cheque.' },
+          { kind: 'h', text: 'what changes for users' },
+          { kind: 'p', text: 'Probably nothing visible. If you were already using torii under TSAL, you lived in "Personal Use", which was always what the license allowed. The difference now is that you can run it in production inside your organisation without any negotiation, contribute from your corporate account, and show up in listings that filtered for OSS.' },
+          { kind: 'h', text: 'what does NOT change' },
+          { kind: 'p', text: 'Gitorii-cloud remains the revenue model of the line. Unified CI/CD, centralised snapshots, runner fleet management, enterprise integrations — all of that lives in a proprietary layer that orchestrates on top of Svitrio. The binary is deliberately open so that adoption has no friction; when an organisation moves from "I use it" to "we use it as centralised infra", cloud appears as the natural next step.' },
+          { kind: 'h', text: 'trademarks' },
+          { kind: 'p', text: 'The Torii and Gitorii names remain mine as trademarks. There is an explicit note in the README: the code can be redistributed, forks can exist, but they cannot call themselves Torii. To avoid the classic "rebranded commercial fork" that cannibalises the name before the brand has any weight.' },
+          { kind: 'h', text: 'how to contribute' },
+          { kind: 'p', text: 'Pull requests under the Developer Certificate of Origin 1.1. Sign with git commit -s or add the sign-off manually at the end of the commit message. No CLA, no extra friction. This keeps the legal posture while not turning every PR into a negotiation.' },
+          { kind: 'h', text: 'technical note of the day (v0.9.1)' },
+          { kind: 'p', text: 'On the same day I was able to drop rust-toolchain.toml, which pinned the build to rustc 1.94.0. It had been there since March to avoid rustc 1.95\'s ICE in the crypto chain russh pulled in. Upstream has settled: russh 0.61.1, ed25519 / signature / pkcs8 / spki / password-hash / ml-kem out of RC, ssh-key out of the internal fork. The build is clean on stable rustc, no extra nasm, no ancient toolchain. New users now just run cargo install gitorii --locked and that\'s it.' },
+          { kind: 'h', text: 'what is next' },
+          { kind: 'p', text: 'Next months: structured docs (the README ones are good but docs/ debt has piled up), more tests, deciding the stability contract for the CLI. v1.0 is on a realistic horizon between September and October 2026 — the codebase is already more mature than the 0.x version number suggests; what remains is hardening and documentation work, not large features.' }
+        ]
+      },
+      {
+        id: 'svitrio-gate-go-billing',
+        date: '2026-05-31',
+        title: 'Svitrio + gate-go — the first schema in production',
+        excerpt: 'The Go emitter of gate-go goes to production in svitrio/billing. Five core types (customer, plan, subscription, invoice, event) generate struct + scan + CRUD from billing.gate. Hand-maintained LOC: 1248 → 469, −62%. First cross-repo validation of the schema-as-source-of-truth bet.',
+        body: [
+          { kind: 'p', text: 'Yesterday closed a milestone months in the making: Svitrio\'s billing module stopped hand-maintaining the structs and the core store of its five central tables. All of that is now generated from billing.gate at go generate time, via the gate-go Go emitter.' },
+          { kind: 'h', text: 'what gets generated' },
+          { kind: 'p', text: 'The five core types — customer, plan, subscription, invoice, event — now have their structs, scan helpers and scoped CRUD (everything filtered by project_id automatically) emitted into billing_generated.go. The real definitions live in pkg/module/billing/billing.gate, with @go_name for struct names, @scoped(project_id) for per-tenant isolation, and @go_type for typed enums (SubscriptionStatus, InvoiceStatus, and so on).' },
+          { kind: 'h', text: 'the line count effect' },
+          { kind: 'p', text: 'Hand-maintained LOC across those five tables: 1248 → 469, a −62% drop. The 947 generated lines become owned by the schema, regenerated on every change. It is not "less code" in a vacuum — it is code that changes by editing a single declarative file rather than by round-tripping through five tightly coupled Go files.' },
+          { kind: 'h', text: 'why it matters' },
+          { kind: 'p', text: 'I had been defending the schema-as-source-of-truth bet for months without hard production proof. This commit is the first one. It crosses two repos: gate-go (the emitter) and svitrio (the real consumer). Any divergence between the declared schema and the handlers writing rows is now caught by go build; any field you add to the .gate file appears in the struct without touching anything else.' },
+          { kind: 'h', text: 'the gate-go releases this forced' },
+          { kind: 'p', text: 'The emitter was not ready for this in May. Five versions shipped in direct response to what billing needed: v0.3 with @go_name, StoreType, idiomatic NotFoundError; v0.4 with JSONType plus --only / --output flags (mixing generated + hand-written in the same package); v0.5 with @go_type for enums and typed slices; v0.6 with CreateValidation and CreateDefaults (required fields and defaults like EUR / month / active); v0.6.2 with a fix to the UpdateX datetime patch codegen. The UpdateEvent datetime bug (fixed in v0.7) I regenerated after the fact.' },
+          { kind: 'h', text: 'the hard one: ai_provider' },
+          { kind: 'p', text: 'Today I tried the same pattern on the ai_provider table in the AI module. This one has an invariant the generator cannot express: "exactly one default provider per project". Create or update needs a COUNT + cross-row clearDefault before writing. The v0.8 emitter with --store-ops let me generate only read and delete (--store-ops=get,list,delete), leaving Create / Update hand-written against the generated struct. LOC: 308 → 245, −21%. That less spectacular gradient is the expected one: invariant-heavy logic carries weight, and the saving shows it.' },
+          { kind: 'h', text: 'what is next' },
+          { kind: 'p', text: 'Four modules left to migrate: system_auth, opsettings, usage and webhooks. Content has the most complex logic because of the JSONMap migration across schema versions. Translations is trivial. The strategy is to chew through one module at a time and let real usage pressure inform the next gate-go release. The emitter exists today because billing needed it, not because someone drew a roadmap.' }
+        ]
+      },
+      {
         id: 'gitorii-pipelines',
         title: 'Gitorii 0.7 — pipelines, jobs, packages and releases from the CLI',
         excerpt: 'The 0.7 line closes the CI gap: torii pipeline / job / package / release, all multi-platform via --remote. Yesterday\'s release pipeline ran end-to-end without any human touching it.',

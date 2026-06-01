@@ -123,6 +123,50 @@ export const es = {
     empty: 'aún no hay entradas.',
     entries: [
       {
+        id: 'gitorii-mit-apache',
+        date: '2026-06-01',
+        title: 'Gitorii ahora es MIT OR Apache-2.0',
+        excerpt: 'El binario torii y todo el core CLI/TUI pasan a la licencia dual MIT/Apache estándar del ecosistema Rust. Los features comerciales (CI/CD unificado vía transpilador, snapshots hosted) viven en gitorii-cloud y se mantienen propietarios. Open core, sin gimnasia.',
+        body: [
+          { kind: 'p', text: 'Hoy he relicenciado gitorii. El binario torii y todo el core CLI/TUI dejan de estar bajo TSAL-1.0 y pasan a MIT OR Apache-2.0, el dual estándar del ecosistema Rust. Los features comerciales — CI/CD unificado vía transpilador para empresas, snapshots hosted, otros verticales enterprise — viven en gitorii-cloud y siguen propietarios. Es open core, sin las cláusulas de "uso personal solamente" o "evaluación 90 días" que tenía la licencia anterior.' },
+          { kind: 'h', text: 'por qué ahora' },
+          { kind: 'p', text: 'La TSAL me protegía la palanca comercial del binario, pero el coste de esa protección era yellow flag en crates.io, exclusión de listados como awesome-rust o awesome-tui, y bloqueo automático de cualquier contribución de devs cuyos CLAs corporativos rechazan licencias non-OSS. Con 817 descargas en crates.io en el último mes y medio, ese coste empezaba a doler. El binario es el funnel, no el cheque.' },
+          { kind: 'h', text: 'qué cambia para los usuarios' },
+          { kind: 'p', text: 'Probablemente nada visible. Si ya estabas usando torii bajo TSAL, vivías en "Personal Use", que era lo que la licencia siempre permitía. La diferencia ahora es que puedes meterlo en producción dentro de tu organización sin negociar nada, contribuir desde tu cuenta corporativa, y aparecer en listados que filtraban por OSS.' },
+          { kind: 'h', text: 'qué NO cambia' },
+          { kind: 'p', text: 'Gitorii-cloud sigue siendo el modelo monetizable de la línea. CI/CD unificado, snapshots centralizados, fleet management de runners, integraciones enterprise — todo eso vive en una capa propietaria que orquesta sobre Svitrio. El binario es deliberadamente open para que adoptarlo no tenga fricciones; cuando una organización pasa de "lo uso yo" a "lo usamos como infra centralizada", cloud aparece como el siguiente paso natural.' },
+          { kind: 'h', text: 'trademarks' },
+          { kind: 'p', text: 'Los nombres Torii y Gitorii siguen siendo míos como marcas. Hay nota explícita en el README: el código se redistribuye, los forks pueden vivir, pero no se llaman Torii. Para evitar el clásico "fork rebranded comercial" que canibaliza nombre antes de que la marca tenga peso.' },
+          { kind: 'h', text: 'cómo se contribuye' },
+          { kind: 'p', text: 'Pull requests bajo Developer Certificate of Origin 1.1. Firmar con git commit -s o sign-off manual al final del mensaje del commit. Sin CLA, sin fricción extra. Esto preserva la garantía legal sin convertir cada PR en una negociación.' },
+          { kind: 'h', text: 'nota técnica del día (v0.9.1)' },
+          { kind: 'p', text: 'El mismo día he podido quitar el rust-toolchain.toml que pinaba el build a rustc 1.94.0. Llevaba allí desde marzo para evitar el ICE de rustc 1.95 en la cadena crypto que tiraba russh. El upstream se ha calmado: russh 0.61.1 + ed25519 / signature / pkcs8 / spki / password-hash / ml-kem fuera de RC + ssh-key fuera del fork interno. El build pasa limpio con stable rustc, sin nasm extra ni toolchain antigua. Quien venga nuevo ahora hace cargo install gitorii --locked y se acabó.' },
+          { kind: 'h', text: 'hacia dónde va' },
+          { kind: 'p', text: 'Próximos meses: docs estructuradas (las del README son buenas pero la deuda de docs/ está acumulada), más tests, decidir el contrato de estabilidad de la CLI. v1.0 está en horizonte realista entre septiembre y octubre de 2026 — el codebase ya está más maduro de lo que la versión 0.x sugiere; lo que queda son piezas de hardening y documentación, no features grandes.' }
+        ]
+      },
+      {
+        id: 'svitrio-gate-go-billing',
+        date: '2026-05-31',
+        title: 'Svitrio + gate-go — el primer schema en producción',
+        excerpt: 'El emitter Go de gate-go va a producción en svitrio/billing. Cinco tipos core (customer, plan, subscription, invoice, event) generan struct + scan + CRUD desde billing.gate. LOC mantenidas a mano: 1248 → 469, −62%. Primera validación cruzada del bet schema-as-source-of-truth.',
+        body: [
+          { kind: 'p', text: 'Ayer cerré un milestone que llevaba meses gestándose: el módulo de billing de Svitrio dejó de mantener a mano los structs y el store core de las cinco tablas centrales. Todo eso ahora se genera desde billing.gate al hacer go generate, vía el Go emitter de gate-go.' },
+          { kind: 'h', text: 'qué se genera' },
+          { kind: 'p', text: 'Los cinco tipos centrales — customer, plan, subscription, invoice, event — tienen ahora sus structs, helpers de scan y CRUD scoped (todo lo que filtra por project_id automáticamente) emitidos en billing_generated.go. Las definiciones reales viven en pkg/module/billing/billing.gate, con @go_name para los nombres del struct, @scoped(project_id) para el aislamiento por tenant y @go_type para los enums tipados (SubscriptionStatus, InvoiceStatus, etc.).' },
+          { kind: 'h', text: 'el efecto en líneas' },
+          { kind: 'p', text: 'LOC mantenidas a mano en esas cinco tablas: 1248 → 469, un −62%. Las 947 líneas generadas pasan a ser propiedad del schema, regeneradas en cada cambio. No es "menos código" sin más — es código que cambia con un edit a un fichero declarativo en vez de con un round-trip a cinco archivos Go acoplados.' },
+          { kind: 'h', text: 'por qué importa' },
+          { kind: 'p', text: 'Llevaba meses defendiendo el bet schema-as-source-of-truth sin pruebas duras de producción. Este commit es la primera. Cruza dos repos: gate-go (el emitter) y svitrio (el consumidor real). Cualquier divergencia entre el schema declarado y los handlers que escriben rows queda quemada en go build; cualquier campo que añadas al .gate aparece en el struct sin que toque nada más.' },
+          { kind: 'h', text: 'los releases de gate-go que esto forzó' },
+          { kind: 'p', text: 'El emitter no estaba listo para esto en mayo. Salieron cinco versiones en respuesta directa a lo que billing necesitaba: v0.3 con @go_name, StoreType, NotFoundError idiomático; v0.4 con JSONType y los flags --only / --output (la mezcla generated + hand-written en el mismo paquete); v0.5 con @go_type para enums + slices tipados; v0.6 con CreateValidation y CreateDefaults (required fields y defaults como EUR / month / active); v0.6.2 con un fix puntual al codegen de UpdateX para datetimes. El bug del UpdateEvent datetime (corregido en v0.7) lo regeneré después.' },
+          { kind: 'h', text: 'la cara dura: ai_provider' },
+          { kind: 'p', text: 'Hoy intenté el mismo patrón sobre la tabla ai_provider del módulo AI. Esta tiene una invariante que el generador no puede expresar: "un solo provider por defecto por proyecto". Crear o actualizar requiere COUNT + clearDefault cross-row antes de escribir. El emitter v0.8 con --store-ops permitió generar solo read y delete (--store-ops=get,list,delete), dejando Create / Update a mano contra el struct generado. LOC: 308 → 245, −21%. Ese gradiente menos espectacular es el esperado: la lógica de invariantes pesa, y se ve en el ahorro.' },
+          { kind: 'h', text: 'hacia dónde va' },
+          { kind: 'p', text: 'Quedan cuatro módulos por migrar: system_auth, opsettings, usage y webhooks. Content tiene la lógica más compleja por la migración de JSONMap entre versiones del schema. Translations es trivial. La estrategia es ir comiendo módulo a módulo y dejar que la presión de uso real informe la siguiente release de gate-go. El emitter existe hoy porque billing lo necesitaba, no porque alguien dibujó un roadmap.' }
+        ]
+      },
+      {
         id: 'gitorii-pipelines',
         title: 'Gitorii 0.7 — pipelines, jobs, packages y releases desde la CLI',
         excerpt: 'La línea 0.7 cierra la brecha de CI: torii pipeline / job / package / release, todo multi-plataforma vía --remote. Ayer la pipeline de release corrió end-to-end sin que nadie la tocase.',

@@ -123,6 +123,50 @@ export const ca = {
     empty: 'encara no hi ha entrades.',
     entries: [
       {
+        id: 'gitorii-mit-apache',
+        date: '2026-06-01',
+        title: 'Gitorii ara és MIT OR Apache-2.0',
+        excerpt: 'El binari torii i tot el core CLI/TUI passen a la llicència dual MIT/Apache estàndard de l\'ecosistema Rust. Les funcionalitats comercials (CI/CD unificat via transpilador, snapshots hosted) viuen a gitorii-cloud i es mantenen propietàries. Open core, sense gimnàstica.',
+        body: [
+          { kind: 'p', text: 'Avui he rellicenciat gitorii. El binari torii i tot el core CLI/TUI deixen d\'estar sota TSAL-1.0 i passen a MIT OR Apache-2.0, el dual estàndard de l\'ecosistema Rust. Les peces comercials — CI/CD unificat via transpilador per a empreses, snapshots hosted, altres verticals enterprise — viuen a gitorii-cloud i continuen propietàries. És open core, sense les clàusules d\'"ús personal només" o "avaluació 90 dies" que tenia la llicència anterior.' },
+          { kind: 'h', text: 'per què ara' },
+          { kind: 'p', text: 'La TSAL em protegia la palanca comercial del binari, però el cost d\'aquesta protecció era yellow flag a crates.io, exclusió de llistats com awesome-rust o awesome-tui, i bloqueig automàtic de qualsevol contribució de devs els CLAs corporatius dels quals rebutgen llicències non-OSS. Amb 817 descàrregues a crates.io durant l\'últim mes i mig, aquest cost començava a doldre. El binari és el funnel, no el xec.' },
+          { kind: 'h', text: 'què canvia per als usuaris' },
+          { kind: 'p', text: 'Probablement res visible. Si ja estaves fent servir torii sota TSAL, vivies en "Personal Use", que era el que la llicència sempre permetia. La diferència ara és que pots ficar-lo en producció dins de la teva organització sense negociar res, contribuir des del teu compte corporatiu, i aparèixer en llistats que filtraven per OSS.' },
+          { kind: 'h', text: 'què NO canvia' },
+          { kind: 'p', text: 'Gitorii-cloud segueix sent el model monetitzable de la línia. CI/CD unificat, snapshots centralitzats, fleet management de runners, integracions enterprise — tot això viu en una capa propietària que orquestra sobre Svitrio. El binari és deliberadament obert perquè adoptar-lo no tingui friccions; quan una organització passa de "el faig servir jo" a "el fem servir com a infra centralitzada", cloud apareix com el següent pas natural.' },
+          { kind: 'h', text: 'trademarks' },
+          { kind: 'p', text: 'Els noms Torii i Gitorii continuen sent meus com a marques. Hi ha nota explícita al README: el codi es redistribueix, els forks poden viure, però no es diuen Torii. Per evitar el clàssic "fork rebranded comercial" que canibalitza nom abans que la marca tingui pes.' },
+          { kind: 'h', text: 'com es contribueix' },
+          { kind: 'p', text: 'Pull requests sota Developer Certificate of Origin 1.1. Firmar amb git commit -s o sign-off manual al final del missatge del commit. Sense CLA, sense fricció extra. Això preserva la garantia legal sense convertir cada PR en una negociació.' },
+          { kind: 'h', text: 'nota tècnica del dia (v0.9.1)' },
+          { kind: 'p', text: 'El mateix dia he pogut treure el rust-toolchain.toml que pinava la build a rustc 1.94.0. Hi era des de març per evitar l\'ICE de rustc 1.95 a la cadena crypto que tirava russh. L\'upstream s\'ha calmat: russh 0.61.1 + ed25519 / signature / pkcs8 / spki / password-hash / ml-kem fora de RC + ssh-key fora del fork intern. La build passa neta amb stable rustc, sense nasm extra ni toolchain antiga. Qui vingui nou ara fa cargo install gitorii --locked i prou.' },
+          { kind: 'h', text: 'cap on va' },
+          { kind: 'p', text: 'Pròxims mesos: docs estructurades (les del README són bones però el deute de docs/ està acumulat), més tests, decidir el contracte d\'estabilitat de la CLI. v1.0 està en horitzó realista entre setembre i octubre de 2026 — el codebase ja és més madur del que la versió 0.x suggereix; el que queda són peces de hardening i documentació, no features grans.' }
+        ]
+      },
+      {
+        id: 'svitrio-gate-go-billing',
+        date: '2026-05-31',
+        title: 'Svitrio + gate-go — el primer schema en producció',
+        excerpt: 'L\'emitter Go de gate-go va a producció a svitrio/billing. Cinc tipus core (customer, plan, subscription, invoice, event) generen struct + scan + CRUD des de billing.gate. LOC mantingudes a mà: 1248 → 469, −62%. Primera validació creuada del bet schema-as-source-of-truth.',
+        body: [
+          { kind: 'p', text: 'Ahir vaig tancar un milestone que portava mesos gestant-se: el mòdul de billing de Svitrio va deixar de mantenir a mà els structs i el store core de les cinc taules centrals. Tot això ara es genera des de billing.gate fent go generate, via l\'emitter Go de gate-go.' },
+          { kind: 'h', text: 'què es genera' },
+          { kind: 'p', text: 'Els cinc tipus centrals — customer, plan, subscription, invoice, event — tenen ara els seus structs, helpers de scan i CRUD scoped (tot el que filtra per project_id automàticament) emesos a billing_generated.go. Les definicions reals viuen a pkg/module/billing/billing.gate, amb @go_name per als noms del struct, @scoped(project_id) per a l\'aïllament per tenant i @go_type per als enums tipats (SubscriptionStatus, InvoiceStatus, etc.).' },
+          { kind: 'h', text: 'l\'efecte en línies' },
+          { kind: 'p', text: 'LOC mantingudes a mà en aquelles cinc taules: 1248 → 469, un −62%. Les 947 línies generades passen a ser propietat del schema, regenerades a cada canvi. No és "menys codi" sense més — és codi que canvia amb un edit a un fitxer declaratiu en comptes de amb un round-trip a cinc fitxers Go acoblats.' },
+          { kind: 'h', text: 'per què importa' },
+          { kind: 'p', text: 'Portava mesos defensant el bet schema-as-source-of-truth sense proves dures de producció. Aquest commit és la primera. Creua dos repos: gate-go (l\'emitter) i svitrio (el consumidor real). Qualsevol divergència entre el schema declarat i els handlers que escriuen rows queda cremada en go build; qualsevol camp que afegeixis al .gate apareix al struct sense tocar res més.' },
+          { kind: 'h', text: 'els releases de gate-go que això va forçar' },
+          { kind: 'p', text: 'L\'emitter no estava llest per a això al maig. Van sortir cinc versions en resposta directa al que billing necessitava: v0.3 amb @go_name, StoreType, NotFoundError idiomàtic; v0.4 amb JSONType i els flags --only / --output (la barreja generated + hand-written en el mateix paquet); v0.5 amb @go_type per a enums + slices tipats; v0.6 amb CreateValidation i CreateDefaults (required fields i defaults com EUR / month / active); v0.6.2 amb un fix puntual al codegen d\'UpdateX per a datetimes. El bug de l\'UpdateEvent datetime (corregit a v0.7) el vaig regenerar després.' },
+          { kind: 'h', text: 'la cara dura: ai_provider' },
+          { kind: 'p', text: 'Avui he provat el mateix patró sobre la taula ai_provider del mòdul AI. Aquesta té una invariant que el generador no pot expressar: "un sol provider per defecte per projecte". Crear o actualitzar requereix COUNT + clearDefault cross-row abans d\'escriure. L\'emitter v0.8 amb --store-ops va permetre generar només read i delete (--store-ops=get,list,delete), deixant Create / Update a mà contra l\'struct generat. LOC: 308 → 245, −21%. Aquest gradient menys espectacular és l\'esperat: la lògica d\'invariants pesa, i es veu en l\'estalvi.' },
+          { kind: 'h', text: 'cap on va' },
+          { kind: 'p', text: 'Queden quatre mòduls per migrar: system_auth, opsettings, usage i webhooks. Content té la lògica més complexa per la migració de JSONMap entre versions del schema. Translations és trivial. L\'estratègia és anar menjant mòdul a mòdul i deixar que la pressió d\'ús real informi la següent release de gate-go. L\'emitter existeix avui perquè billing el necessitava, no perquè algú dibuixés un roadmap.' }
+        ]
+      },
+      {
         id: 'gitorii-pipelines',
         title: 'Gitorii 0.7 — pipelines, jobs, packages i releases des de la CLI',
         excerpt: 'La línia 0.7 tanca el forat de CI: torii pipeline / job / package / release, tot multi-plataforma via --remote. Ahir el pipeline de release va córrer end-to-end sense que ningú el toqués.',

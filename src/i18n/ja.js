@@ -123,6 +123,50 @@ export const ja = {
     empty: 'まだ記録はありません。',
     entries: [
       {
+        id: 'gitorii-mit-apache',
+        date: '2026-06-01',
+        title: 'Gitorii は MIT OR Apache-2.0 になりました',
+        excerpt: 'torii バイナリと CLI/TUI コア全体が Rust エコシステム標準のデュアル MIT/Apache ライセンスに移行します。商用機能 (トランスパイラ経由の統一 CI/CD、ホステッドスナップショット) は gitorii-cloud に残り、プロプライエタリのままです。オープンコア、余計な体操なし。',
+        body: [
+          { kind: 'p', text: '今日 gitorii を再ライセンスしました。torii バイナリと CLI/TUI コア全体が TSAL-1.0 を離れ、Rust エコシステム標準のデュアルライセンス MIT OR Apache-2.0 に移ります。商用ピース — 企業向けトランスパイラ経由の統一 CI/CD、ホステッドスナップショット、その他のエンタープライズ縦軸 — は gitorii-cloud にあり、プロプライエタリのままです。オープンコアであり、以前のライセンスにあった「個人利用のみ」や「90 日間の評価」のような条項はもうありません。' },
+          { kind: 'h', text: 'なぜ今' },
+          { kind: 'p', text: 'TSAL はバイナリの商用レバーを守ってくれていましたが、その保護のコストは crates.io 上での「カスタムライセンス」表示、awesome-rust や awesome-tui のような一覧からの除外、そして企業 CLA で非 OSS ライセンスを拒否する開発者からの貢献の自動ブロックでした。最近の 6 週間で crates.io に 817 ダウンロードが積み上がるなか、そのコストが効き始めていました。バイナリはファネルであり、小切手ではありません。' },
+          { kind: 'h', text: 'ユーザーには何が変わるか' },
+          { kind: 'p', text: '見える範囲ではおそらく何も変わりません。TSAL のもとで torii を使っていたなら、それは「Personal Use」で、ライセンスがずっと許してきた範囲です。違いは、いま組織内の本番に交渉なしで入れられること、企業アカウントから貢献できること、OSS でフィルタしていた一覧に出ること。' },
+          { kind: 'h', text: '変わらないもの' },
+          { kind: 'p', text: 'gitorii-cloud は引き続きこのラインの収益モデルです。統一 CI/CD、集中スナップショット、ランナーフリート管理、エンタープライズ統合 — それらはすべて Svitrio の上にオーケストレートするプロプライエタリ層に住んでいます。バイナリは意図的にオープンにしてあり、採用に摩擦をなくします; 組織が「私が使う」から「集中インフラとして使う」に進んだとき、cloud が自然な次の一歩として現れます。' },
+          { kind: 'h', text: '商標' },
+          { kind: 'p', text: 'Torii と Gitorii の名前は引き続き私の商標です。README に明示的に書きました: コードは再配布されてよく、フォークも存在してよいが、それを Torii と名乗ってはいけません。ブランドに重みが乗る前に名前を食い荒らす「リブランドされた商用フォーク」を防ぐためです。' },
+          { kind: 'h', text: '貢献の仕方' },
+          { kind: 'p', text: 'プルリクエストは Developer Certificate of Origin 1.1 のもとで。コミットメッセージの末尾に git commit -s か手動の sign-off で署名するだけ。CLA なし、追加の摩擦なし。法的な姿勢を保ちながら、すべての PR を交渉に変えずに済みます。' },
+          { kind: 'h', text: '今日の技術ノート (v0.9.1)' },
+          { kind: 'p', text: '同じ日、ビルドを rustc 1.94.0 にピンしていた rust-toolchain.toml を外せました。これは russh が引いていた暗号チェーンでの rustc 1.95 の ICE を避けるため 3 月から置いてあったものです。アップストリームが落ち着きました: russh 0.61.1、ed25519 / signature / pkcs8 / spki / password-hash / ml-kem が RC を抜け、ssh-key が内部フォークを抜けました。安定版 rustc でビルドがクリーンに通り、追加の nasm も古いツールチェーンも不要です。新規ユーザーは cargo install gitorii --locked だけで済みます。' },
+          { kind: 'h', text: 'これからの方向' },
+          { kind: 'p', text: '今後数ヶ月: 構造化されたドキュメント (README のドキュメントは良いが docs/ の負債が積み上がっています)、テストの増強、CLI の安定性契約の確定。v1.0 は 2026 年 9〜10 月の現実的な地平にあります — コードベースは 0.x という番号が示唆するよりすでに成熟しており、残るのはハードニングとドキュメントの作業であって大きな機能ではありません。' }
+        ]
+      },
+      {
+        id: 'svitrio-gate-go-billing',
+        date: '2026-05-31',
+        title: 'Svitrio + gate-go — 本番で動く最初のスキーマ',
+        excerpt: 'gate-go の Go エミッタが svitrio/billing で本番に入りました。コア 5 型 (customer、plan、subscription、invoice、event) の struct + scan + CRUD が billing.gate から生成されます。手で保つ LOC: 1248 → 469、−62%。schema-as-source-of-truth の賭けに対する初のクロスリポ検証。',
+        body: [
+          { kind: 'p', text: '昨日、何ヶ月もかけて温めてきたマイルストーンが閉じました: Svitrio の billing モジュールが、中央 5 テーブルの struct とコア store を手で保つのをやめました。それらはすべて、gate-go の Go エミッタを介して go generate 時に billing.gate から生成されるようになります。' },
+          { kind: 'h', text: '生成されるもの' },
+          { kind: 'p', text: '中央 5 型 — customer、plan、subscription、invoice、event — は、その struct、scan ヘルパー、scoped CRUD (project_id で自動フィルタされるもの全部) が billing_generated.go に出力されます。実際の定義は pkg/module/billing/billing.gate に住み、struct 名は @go_name、テナント分離は @scoped(project_id)、型付き enum (SubscriptionStatus、InvoiceStatus など) は @go_type で表現されます。' },
+          { kind: 'h', text: '行数への効果' },
+          { kind: 'p', text: 'この 5 テーブルで手で保っていた LOC: 1248 → 469、−62%。生成された 947 行はスキーマの所有になり、変更ごとに再生成されます。「単にコードが減った」のではなく、5 つの密結合した Go ファイルを行き来する代わりに、宣言的ファイル一つの編集で変わるコードになったということです。' },
+          { kind: 'h', text: 'なぜ重要か' },
+          { kind: 'p', text: '何ヶ月も schema-as-source-of-truth の賭けを本番の硬い証拠なしに擁護してきました。このコミットがその最初です。二つのリポをまたぎます: gate-go (エミッタ) と svitrio (実際のコンシューマ)。宣言されたスキーマと行を書くハンドラの間のどんな乖離も go build で焼き切られます; .gate ファイルに加えたフィールドは何も触らずに struct に現れます。' },
+          { kind: 'h', text: 'これを強いた gate-go のリリース' },
+          { kind: 'p', text: 'エミッタは 5 月にはこれに対応できていませんでした。billing が必要としたものに直接応答して、5 つのバージョンが出ました: v0.3 で @go_name、StoreType、慣用的な NotFoundError; v0.4 で JSONType と --only / --output フラグ (同じパッケージ内で生成と手書きを混在させるため); v0.5 で enum 用の @go_type と型付きスライス; v0.6 で CreateValidation と CreateDefaults (必須フィールドと EUR / month / active のようなデフォルト); v0.6.2 で UpdateX datetime patch コード生成へのピンポイント修正。UpdateEvent datetime のバグ (v0.7 で修正) は後から再生成しました。' },
+          { kind: 'h', text: '難しい方: ai_provider' },
+          { kind: 'p', text: '今日、AI モジュールの ai_provider テーブルに同じパターンを試しました。これは生成器が表現できない不変条件を持っています: 「プロジェクトごとにデフォルトプロバイダはちょうど一つ」。Create や Update は書き込み前に COUNT + cross-row clearDefault が必要です。v0.8 エミッタの --store-ops で read と delete のみを生成 (--store-ops=get,list,delete) し、Create / Update は生成された struct に対して手書きで残しました。LOC: 308 → 245、−21%。この控えめな勾配が期待値です: 不変条件の多いロジックは重く、節約幅にそれが現れます。' },
+          { kind: 'h', text: 'これからの方向' },
+          { kind: 'p', text: '移行すべきモジュールが 4 つ残ります: system_auth、opsettings、usage、webhooks。Content はスキーマバージョン間の JSONMap マイグレーションのため最も複雑なロジックを持ちます。Translations は些細です。戦略は一つずつモジュールを噛みこなし、実使用の圧力に次の gate-go リリースを語らせること。エミッタが今日存在するのは billing が必要としたからで、誰かがロードマップを描いたからではありません。' }
+        ]
+      },
+      {
         id: 'gitorii-pipelines',
         title: 'Gitorii 0.7 — CLI からの pipeline、job、package、release',
         excerpt: '0.7 ラインは CI のギャップを閉じます: torii pipeline / job / package / release、すべて --remote によるマルチプラットフォーム対応。昨日のリリースパイプラインは誰も触らずに end-to-end で走り切りました。',

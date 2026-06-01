@@ -123,6 +123,50 @@ export const zh = {
     empty: '尚无记录。',
     entries: [
       {
+        id: 'gitorii-mit-apache',
+        date: '2026-06-01',
+        title: 'Gitorii 现在采用 MIT OR Apache-2.0',
+        excerpt: 'torii 二进制和整个 CLI/TUI 核心改用 Rust 生态系统标准的 MIT/Apache 双许可证。商业功能（通过转译器的统一 CI/CD、托管快照）保留在 gitorii-cloud 中，仍为专有。开放核心，没有额外体操。',
+        body: [
+          { kind: 'p', text: '今天我重新授权了 gitorii。torii 二进制和整个 CLI/TUI 核心不再使用 TSAL-1.0，改用 Rust 生态系统标准的 MIT OR Apache-2.0 双许可证。商业部分 — 面向企业的通过转译器的统一 CI/CD、托管快照、其他企业垂直功能 — 保留在 gitorii-cloud，仍为专有。这是开放核心，没有以前许可证中的"仅限个人使用"或"90 天评估"条款。' },
+          { kind: 'h', text: '为什么是现在' },
+          { kind: 'p', text: 'TSAL 为我保护了二进制的商业杠杆，但这种保护的代价是 crates.io 上的"自定义许可证"警示、awesome-rust 或 awesome-tui 等清单的排除，以及来自其 CLA 拒绝非 OSS 许可证的开发者贡献的自动阻塞。在过去六周里 crates.io 上累积了 817 次下载，这个代价开始显现。二进制是漏斗，不是支票。' },
+          { kind: 'h', text: '对用户有什么改变' },
+          { kind: 'p', text: '可能没有可见的变化。如果你已经在 TSAL 下使用 torii，你处于"个人使用"，这一直是许可证允许的范围。现在的区别是，你可以在你的组织内的生产环境中运行它而无需任何谈判，从你的企业账户贡献，并出现在按 OSS 过滤的清单中。' },
+          { kind: 'h', text: '什么没有改变' },
+          { kind: 'p', text: 'Gitorii-cloud 仍然是这条线的收入模式。统一 CI/CD、集中快照、运行器舰队管理、企业集成 — 所有这些都存在于在 Svitrio 之上编排的专有层中。二进制是有意开放的，这样采用就没有摩擦; 当一个组织从"我使用它"发展到"我们将其作为集中基础设施使用"时，cloud 就作为自然的下一步出现。' },
+          { kind: 'h', text: '商标' },
+          { kind: 'p', text: 'Torii 和 Gitorii 这两个名字仍是我的商标。README 中有明确的说明: 代码可以再分发，分叉可以存在，但不能自称 Torii。这是为了避免在品牌有分量之前就被吃掉名字的经典"重新品牌化的商业分叉"。' },
+          { kind: 'h', text: '如何贡献' },
+          { kind: 'p', text: '在 Developer Certificate of Origin 1.1 下的拉取请求。用 git commit -s 签名，或在提交消息末尾手动添加 sign-off。没有 CLA，没有额外摩擦。这在保留法律姿态的同时不会把每个 PR 变成谈判。' },
+          { kind: 'h', text: '当日技术说明 (v0.9.1)' },
+          { kind: 'p', text: '同一天我得以删除将构建固定在 rustc 1.94.0 的 rust-toolchain.toml。它从 3 月起就在那里，用于避免 rustc 1.95 在 russh 引入的加密链上的 ICE。上游已经稳定: russh 0.61.1、ed25519 / signature / pkcs8 / spki / password-hash / ml-kem 脱离 RC、ssh-key 脱离内部分叉。构建在稳定版 rustc 上干净通过，无需额外的 nasm 或旧工具链。新用户现在只需运行 cargo install gitorii --locked 即可。' },
+          { kind: 'h', text: '走向' },
+          { kind: 'p', text: '接下来几个月: 结构化文档 (README 中的不错，但 docs/ 的债务已经积累)、更多测试、决定 CLI 的稳定性契约。v1.0 在 2026 年 9 月到 10 月之间是现实的地平线 — 代码库已经比 0.x 版本号所暗示的更成熟; 剩下的是加固和文档工作，而不是大功能。' }
+        ]
+      },
+      {
+        id: 'svitrio-gate-go-billing',
+        date: '2026-05-31',
+        title: 'Svitrio + gate-go — 生产中的第一个模式',
+        excerpt: 'gate-go 的 Go 发射器进入 svitrio/billing 的生产环境。五个核心类型 (customer、plan、subscription、invoice、event) 从 billing.gate 生成 struct + scan + CRUD。手工维护的 LOC: 1248 → 469，−62%。schema-as-source-of-truth 赌注的首次跨仓库验证。',
+        body: [
+          { kind: 'p', text: '昨天关闭了一个酝酿了几个月的里程碑: Svitrio 的 billing 模块停止手工维护五个中心表的 struct 和核心 store。所有这些现在通过 gate-go 的 Go 发射器在 go generate 时从 billing.gate 生成。' },
+          { kind: 'h', text: '生成什么' },
+          { kind: 'p', text: '五个核心类型 — customer、plan、subscription、invoice、event — 现在它们的 struct、scan 助手和 scoped CRUD (一切按 project_id 自动过滤的内容) 被发射到 billing_generated.go。真正的定义存在于 pkg/module/billing/billing.gate，结构体名使用 @go_name，按租户隔离使用 @scoped(project_id)，类型化枚举 (SubscriptionStatus、InvoiceStatus 等) 使用 @go_type。' },
+          { kind: 'h', text: '对行数的影响' },
+          { kind: 'p', text: '在这五个表上手工维护的 LOC: 1248 → 469，下降 −62%。生成的 947 行成为模式的所有物，每次变更时重新生成。这不是空泛的"更少代码" — 而是通过编辑一个声明性文件而变化的代码，而不是通过往返于五个紧密耦合的 Go 文件之间。' },
+          { kind: 'h', text: '为什么重要' },
+          { kind: 'p', text: '我几个月来一直在没有硬性生产证据的情况下捍卫 schema-as-source-of-truth 的赌注。这个提交是第一个。它跨越两个仓库: gate-go (发射器) 和 svitrio (真正的消费者)。声明的模式与写入行的处理程序之间的任何分歧现在都会在 go build 中被烧掉; 添加到 .gate 文件的任何字段都会出现在 struct 中，无需触碰任何其他东西。' },
+          { kind: 'h', text: '这迫使的 gate-go 发布' },
+          { kind: 'p', text: '5 月份发射器还没准备好。直接响应 billing 需要的内容，发布了五个版本: v0.3 带 @go_name、StoreType、惯用的 NotFoundError; v0.4 带 JSONType 和 --only / --output 标志 (在同一包中混合生成 + 手写); v0.5 带 @go_type 用于枚举和类型化切片; v0.6 带 CreateValidation 和 CreateDefaults (必需字段和像 EUR / month / active 这样的默认值); v0.6.2 带对 UpdateX datetime patch 代码生成的精确修复。UpdateEvent datetime 的 bug (在 v0.7 中修复) 我后来重新生成了。' },
+          { kind: 'h', text: '困难的: ai_provider' },
+          { kind: 'p', text: '今天我在 AI 模块的 ai_provider 表上尝试了同样的模式。这个有一个生成器无法表达的不变量: "每个项目恰好一个默认提供者"。创建或更新需要在写入前进行 COUNT + 跨行 clearDefault。v0.8 发射器的 --store-ops 允许只生成 read 和 delete (--store-ops=get,list,delete)，将 Create / Update 留给手写代码对抗生成的 struct。LOC: 308 → 245，−21%。这种不那么壮观的梯度是预期的: 不变量繁重的逻辑很有分量，节省体现了这一点。' },
+          { kind: 'h', text: '走向' },
+          { kind: 'p', text: '剩下四个模块需要迁移: system_auth、opsettings、usage 和 webhooks。Content 由于跨模式版本的 JSONMap 迁移而具有最复杂的逻辑。Translations 是简单的。策略是一次咀嚼一个模块，让真实使用压力告知下一个 gate-go 发布。发射器今天存在是因为 billing 需要它，而不是因为有人画了路线图。' }
+        ]
+      },
+      {
         id: 'gitorii-pipelines',
         title: 'Gitorii 0.7 — 在 CLI 里完成 pipeline、job、package 和 release',
         excerpt: '0.7 系列补齐了 CI 的缺口: torii pipeline / job / package / release,全部通过 --remote 支持多平台。昨天的发布流水线在没人触碰的情况下端到端跑完。',
