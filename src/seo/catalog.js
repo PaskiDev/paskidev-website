@@ -326,4 +326,14 @@ export const ALL_ROUTES = (() => {
   return out
 })()
 
+// Realtime overlay: server.js calls this whenever it refreshes the CMS nodes,
+// so resolveSeo answers with current titles/descriptions without a rebuild.
+// New keys are added in place; the static maps act as fallback.
+export const applyCmsSeo = ({ site, devlog, projects, dates }) => {
+  Object.assign(SITE_BY_LANG.en, site)
+  Object.assign(DEVLOG_BY_LANG.en, devlog)
+  Object.assign(PROJECTS_BY_LANG.en, projects)
+  Object.assign(DEVLOG_DATES, dates)
+}
+
 export { SITE_URL, SUPPORTED_LANGS, DEFAULT_LANG, parsePath, buildUrl, buildAlternates, DEVLOG_DATES }

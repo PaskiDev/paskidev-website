@@ -9,6 +9,7 @@ import { createRoot, hydrateRoot } from 'react-dom/client'
 import './index.css'
 import './i18n'
 import App from './App.jsx'
+import { initLiveCms } from './cms/live.js'
 
 const root = document.getElementById('root')
 const tree = (
@@ -24,3 +25,6 @@ if (root.hasChildNodes()) {
 } else {
   createRoot(root).render(tree)
 }
+
+// Fire-and-forget: overlay the baked EN copy with the live CMS state
+initLiveCms()

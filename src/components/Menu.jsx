@@ -106,7 +106,7 @@ const Menu = () => {
   const aboutBody = t('about.body', { returnObjects: true }) || []
   const devlogEntries = ((t('devlog.entries', { returnObjects: true }) || [])).map(e => ({
     ...e,
-    date: DEVLOG_DATES[e.id] ?? ''
+    date: e.date ?? DEVLOG_DATES[e.id] ?? ''
   }))
   const projectsItems = ((t('projects.items', { returnObjects: true }) || [])).map(p => ({
     ...p,

@@ -399,6 +399,7 @@ export const en = {
       {
         "id": "gitorii-pipelines",
         "title": "Gitorii 0.7 — pipelines, jobs, packages and releases from the CLI",
+        "date": "2026-05-20",
         "excerpt": "The 0.7 line closes the CI gap: torii pipeline / job / package / release, all multi-platform via --remote. Yesterday's release pipeline ran end-to-end without any human touching it.",
         "body": [
           {
@@ -466,6 +467,7 @@ export const en = {
       {
         "id": "svitrio",
         "title": "Svitrio — the operator console",
+        "date": "2026-05-16",
         "excerpt": "First note on Svitrio: a self-hostable admin you point at every SaaS you ship — content, members, billing, plugins. Built at Syrakon. Schema-as-code via Gate. This week the operator scope landed: cross-tenant users, sessions, magic-links log, branding per tenant.",
         "body": [
           {
@@ -529,6 +531,7 @@ export const en = {
       {
         "id": "gitorii-0-5",
         "title": "Gitorii 0.5 — private ignore overlay, declarative gates, tighter CLI",
+        "date": "2026-04-28",
         "excerpt": "The biggest release since 0.1: a machine-private .toriignore.local overlay, declarative [secrets]/[size]/[hooks] gates, an update notifier, and a tightened command surface.",
         "body": [
           {
@@ -600,6 +603,7 @@ export const en = {
       {
         "id": "cv-generator",
         "title": "CV Generator — live-preview, neumorphic, multi-CV",
+        "date": "2026-04-29",
         "excerpt": "A React + FastAPI CV editor with drag-and-drop, neumorphic palettes, dynamic narrow/wide/full layout, multi-CV templates and Chromium-headless PDF export.",
         "body": [
           {
@@ -667,6 +671,7 @@ export const en = {
       {
         "id": "building-paskidev",
         "title": "Building paskidev.com",
+        "date": "2026-04-27",
         "excerpt": "A landing page that pretends to be a universe. No routing, no scroll, no pages — just a single canvas you can talk to.",
         "body": [
           {
@@ -706,6 +711,7 @@ export const en = {
       {
         "id": "gitorii",
         "title": "Gitorii — a human-first Git client",
+        "date": "2026-04-23",
         "excerpt": "A Git client written in Rust with simplified verbs, a built-in secret scanner, snapshots, and multi-platform mirroring.",
         "body": [
           {
@@ -765,6 +771,7 @@ export const en = {
       {
         "id": "gate",
         "title": "Gate — a DSL for VCS workflow automation",
+        "date": "2026-04-15",
         "excerpt": "Replacing Makefiles and CI/CD YAML with a small, readable language built around tasks, dependencies, and parallel execution.",
         "body": [
           {

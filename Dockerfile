@@ -33,6 +33,7 @@ RUN addgroup -S app && adduser -S -G app app
 COPY --from=builder --chown=app:app /src/dist ./dist
 COPY --from=builder --chown=app:app /src/server.js ./server.js
 COPY --from=builder --chown=app:app /src/src/seo ./src/seo
+COPY --from=builder --chown=app:app /src/src/cms ./src/cms
 
 # Pre-create writable data dir for sqlite persistence (mounted as volume in compose)
 RUN mkdir -p /app/data && chown -R app:app /app/data

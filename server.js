@@ -7,7 +7,8 @@
 import { join, normalize } from 'node:path'
 import { mkdirSync } from 'node:fs'
 import { Database } from 'bun:sqlite'
-import { resolveSeo } from './src/seo/catalog.js'
+import { resolveSeo, applyCmsSeo } from './src/seo/catalog.js'
+import { transformNodes } from './src/cms/transform.js'
 
 const PORT = Number(process.env.PORT ?? 3001)
 const HOST = process.env.HOST ?? '0.0.0.0'
@@ -188,6 +189,37 @@ const handleStats = () => {
   })
 }
 
+// ── CMS proxy (realtime copy + SEO) ──────────────────────
+// Serves the svitrio Delivery API nodes to the SPA from same origin, cached
+// for CMS_TTL_MS with stale-on-error. Each refresh also feeds the SEO
+// catalog so server-rendered titles/descriptions track the CMS live.
+const CMS_API = process.env.SVITRIO_DELIVERY_API ?? 'https://paskidev-api.svitrio.com'
+const CMS_TTL_MS = 30_000
+let cmsCache = { body: null, at: 0 }
+
+const handleCmsNodes = async () => {
+  const now = Date.now()
+  if (!cmsCache.body || now - cmsCache.at > CMS_TTL_MS) {
+    try {
+      const res = await fetch(`${CMS_API}/api/p/web/nodes`)
+      if (res.ok) {
+        const body = await res.text()
+        const result = transformNodes(JSON.parse(body).data ?? [])
+        if (result) applyCmsSeo(result.seo)
+        cmsCache = { body, at: now }
+      } else if (cmsCache.body) {
+        cmsCache.at = now // upstream unhappy: serve stale, retry after TTL
+      }
+    } catch {
+      if (cmsCache.body) cmsCache.at = now
+    }
+  }
+  if (!cmsCache.body) return new Response('{"data":[]}', { status: 503, headers: { 'Content-Type': 'application/json' } })
+  return new Response(cmsCache.body, {
+    headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }
+  })
+}
+
 // ── Server ───────────────────────────────────────────────
 const server = Bun.serve({
   hostname: HOST,
@@ -199,6 +231,7 @@ const server = Bun.serve({
     // API
     if (pathname === '/api/visit' && req.method === 'POST') return handleVisit(req)
     if (pathname === '/api/stats' && req.method === 'GET') return handleStats()
+    if (pathname === '/api/cms/nodes' && req.method === 'GET') return handleCmsNodes()
 
     // Root and SPA-style routes always get SEO-injected index.html
     const SUPPORTED_LANG_PREFIXES = ['/es', '/ca', '/ja', '/zh', '/ar', '/uk']
