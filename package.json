@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "prebuild": "bun scripts/generate-sitemap.js",
+    "fetch:cms": "bun scripts/fetch-cms.mjs",
+    "prebuild": "bun scripts/fetch-cms.mjs && bun scripts/generate-sitemap.js",
     "build": "vite build",
     "prerender": "react-snap",
     "build:full": "bun run build && bun run prerender",

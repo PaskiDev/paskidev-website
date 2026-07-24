@@ -275,6 +275,202 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/devlog" />
   </url>
   <url>
+    <loc>https://paski.dev/devlog/gitorii-mit-apache</loc>
+    <lastmod>2026-06-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/devlog/gitorii-mit-apache" />
+  </url>
+  <url>
+    <loc>https://paski.dev/es/devlog/gitorii-mit-apache</loc>
+    <lastmod>2026-06-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/devlog/gitorii-mit-apache" />
+  </url>
+  <url>
+    <loc>https://paski.dev/ca/devlog/gitorii-mit-apache</loc>
+    <lastmod>2026-06-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/devlog/gitorii-mit-apache" />
+  </url>
+  <url>
+    <loc>https://paski.dev/ja/devlog/gitorii-mit-apache</loc>
+    <lastmod>2026-06-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/devlog/gitorii-mit-apache" />
+  </url>
+  <url>
+    <loc>https://paski.dev/zh/devlog/gitorii-mit-apache</loc>
+    <lastmod>2026-06-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/devlog/gitorii-mit-apache" />
+  </url>
+  <url>
+    <loc>https://paski.dev/ar/devlog/gitorii-mit-apache</loc>
+    <lastmod>2026-06-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/devlog/gitorii-mit-apache" />
+  </url>
+  <url>
+    <loc>https://paski.dev/uk/devlog/gitorii-mit-apache</loc>
+    <lastmod>2026-06-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/devlog/gitorii-mit-apache" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/devlog/gitorii-mit-apache" />
+  </url>
+  <url>
+    <loc>https://paski.dev/devlog/svitrio-gate-go-billing</loc>
+    <lastmod>2026-05-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/devlog/svitrio-gate-go-billing" />
+  </url>
+  <url>
+    <loc>https://paski.dev/es/devlog/svitrio-gate-go-billing</loc>
+    <lastmod>2026-05-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/devlog/svitrio-gate-go-billing" />
+  </url>
+  <url>
+    <loc>https://paski.dev/ca/devlog/svitrio-gate-go-billing</loc>
+    <lastmod>2026-05-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/devlog/svitrio-gate-go-billing" />
+  </url>
+  <url>
+    <loc>https://paski.dev/ja/devlog/svitrio-gate-go-billing</loc>
+    <lastmod>2026-05-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/devlog/svitrio-gate-go-billing" />
+  </url>
+  <url>
+    <loc>https://paski.dev/zh/devlog/svitrio-gate-go-billing</loc>
+    <lastmod>2026-05-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/devlog/svitrio-gate-go-billing" />
+  </url>
+  <url>
+    <loc>https://paski.dev/ar/devlog/svitrio-gate-go-billing</loc>
+    <lastmod>2026-05-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/devlog/svitrio-gate-go-billing" />
+  </url>
+  <url>
+    <loc>https://paski.dev/uk/devlog/svitrio-gate-go-billing</loc>
+    <lastmod>2026-05-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/devlog/svitrio-gate-go-billing" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/devlog/svitrio-gate-go-billing" />
+  </url>
+  <url>
     <loc>https://paski.dev/devlog/gitorii-pipelines</loc>
     <lastmod>2026-05-20</lastmod>
     <changefreq>monthly</changefreq>
@@ -471,104 +667,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/devlog/svitrio" />
   </url>
   <url>
-    <loc>https://paski.dev/devlog/cv-generator</loc>
-    <lastmod>2026-04-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/devlog/cv-generator" />
-  </url>
-  <url>
-    <loc>https://paski.dev/es/devlog/cv-generator</loc>
-    <lastmod>2026-04-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/devlog/cv-generator" />
-  </url>
-  <url>
-    <loc>https://paski.dev/ca/devlog/cv-generator</loc>
-    <lastmod>2026-04-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/devlog/cv-generator" />
-  </url>
-  <url>
-    <loc>https://paski.dev/ja/devlog/cv-generator</loc>
-    <lastmod>2026-04-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/devlog/cv-generator" />
-  </url>
-  <url>
-    <loc>https://paski.dev/zh/devlog/cv-generator</loc>
-    <lastmod>2026-04-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/devlog/cv-generator" />
-  </url>
-  <url>
-    <loc>https://paski.dev/ar/devlog/cv-generator</loc>
-    <lastmod>2026-04-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/devlog/cv-generator" />
-  </url>
-  <url>
-    <loc>https://paski.dev/uk/devlog/cv-generator</loc>
-    <lastmod>2026-04-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/devlog/cv-generator" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/devlog/cv-generator" />
-  </url>
-  <url>
     <loc>https://paski.dev/devlog/gitorii-0-5</loc>
     <lastmod>2026-04-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -665,6 +763,104 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/devlog/gitorii-0-5" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/devlog/gitorii-0-5" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/devlog/gitorii-0-5" />
+  </url>
+  <url>
+    <loc>https://paski.dev/devlog/cv-generator</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/devlog/cv-generator" />
+  </url>
+  <url>
+    <loc>https://paski.dev/es/devlog/cv-generator</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/devlog/cv-generator" />
+  </url>
+  <url>
+    <loc>https://paski.dev/ca/devlog/cv-generator</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/devlog/cv-generator" />
+  </url>
+  <url>
+    <loc>https://paski.dev/ja/devlog/cv-generator</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/devlog/cv-generator" />
+  </url>
+  <url>
+    <loc>https://paski.dev/zh/devlog/cv-generator</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/devlog/cv-generator" />
+  </url>
+  <url>
+    <loc>https://paski.dev/ar/devlog/cv-generator</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/devlog/cv-generator" />
+  </url>
+  <url>
+    <loc>https://paski.dev/uk/devlog/cv-generator</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/devlog/cv-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/devlog/cv-generator" />
   </url>
   <url>
     <loc>https://paski.dev/devlog/building-paskidev</loc>
@@ -1234,6 +1430,97 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/projects/gate" />
   </url>
   <url>
+    <loc>https://paski.dev/projects/svitrio</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/projects/svitrio" />
+  </url>
+  <url>
+    <loc>https://paski.dev/es/projects/svitrio</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/projects/svitrio" />
+  </url>
+  <url>
+    <loc>https://paski.dev/ca/projects/svitrio</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/projects/svitrio" />
+  </url>
+  <url>
+    <loc>https://paski.dev/ja/projects/svitrio</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/projects/svitrio" />
+  </url>
+  <url>
+    <loc>https://paski.dev/zh/projects/svitrio</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/projects/svitrio" />
+  </url>
+  <url>
+    <loc>https://paski.dev/ar/projects/svitrio</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/projects/svitrio" />
+  </url>
+  <url>
+    <loc>https://paski.dev/uk/projects/svitrio</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/projects/svitrio" />
+  </url>
+  <url>
     <loc>https://paski.dev/projects/paskidev</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -1416,94 +1703,276 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/projects/cv-generator" />
   </url>
   <url>
-    <loc>https://paski.dev/projects/svitrio</loc>
+    <loc>https://paski.dev/projects/gate-go</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/projects/gate-go" />
   </url>
   <url>
-    <loc>https://paski.dev/es/projects/svitrio</loc>
+    <loc>https://paski.dev/es/projects/gate-go</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/projects/gate-go" />
   </url>
   <url>
-    <loc>https://paski.dev/ca/projects/svitrio</loc>
+    <loc>https://paski.dev/ca/projects/gate-go</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/projects/gate-go" />
   </url>
   <url>
-    <loc>https://paski.dev/ja/projects/svitrio</loc>
+    <loc>https://paski.dev/ja/projects/gate-go</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/projects/gate-go" />
   </url>
   <url>
-    <loc>https://paski.dev/zh/projects/svitrio</loc>
+    <loc>https://paski.dev/zh/projects/gate-go</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/projects/gate-go" />
   </url>
   <url>
-    <loc>https://paski.dev/ar/projects/svitrio</loc>
+    <loc>https://paski.dev/ar/projects/gate-go</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/projects/gate-go" />
   </url>
   <url>
-    <loc>https://paski.dev/uk/projects/svitrio</loc>
+    <loc>https://paski.dev/uk/projects/gate-go</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/projects/svitrio" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/projects/svitrio" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/projects/gate-go" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/projects/gate-go" />
+  </url>
+  <url>
+    <loc>https://paski.dev/projects/tributo</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/projects/tributo" />
+  </url>
+  <url>
+    <loc>https://paski.dev/es/projects/tributo</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/projects/tributo" />
+  </url>
+  <url>
+    <loc>https://paski.dev/ca/projects/tributo</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/projects/tributo" />
+  </url>
+  <url>
+    <loc>https://paski.dev/ja/projects/tributo</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/projects/tributo" />
+  </url>
+  <url>
+    <loc>https://paski.dev/zh/projects/tributo</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/projects/tributo" />
+  </url>
+  <url>
+    <loc>https://paski.dev/ar/projects/tributo</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/projects/tributo" />
+  </url>
+  <url>
+    <loc>https://paski.dev/uk/projects/tributo</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/projects/tributo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/projects/tributo" />
+  </url>
+  <url>
+    <loc>https://paski.dev/projects/trazo</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/projects/trazo" />
+  </url>
+  <url>
+    <loc>https://paski.dev/es/projects/trazo</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/projects/trazo" />
+  </url>
+  <url>
+    <loc>https://paski.dev/ca/projects/trazo</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/projects/trazo" />
+  </url>
+  <url>
+    <loc>https://paski.dev/ja/projects/trazo</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/projects/trazo" />
+  </url>
+  <url>
+    <loc>https://paski.dev/zh/projects/trazo</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/projects/trazo" />
+  </url>
+  <url>
+    <loc>https://paski.dev/ar/projects/trazo</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/projects/trazo" />
+  </url>
+  <url>
+    <loc>https://paski.dev/uk/projects/trazo</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paski.dev/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://paski.dev/es/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="ca" href="https://paski.dev/ca/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://paski.dev/ja/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://paski.dev/zh/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://paski.dev/ar/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="uk" href="https://paski.dev/uk/projects/trazo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://paski.dev/projects/trazo" />
   </url>
 </urlset>
