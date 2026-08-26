@@ -1,7 +1,5 @@
 <script>
-	import { NOTES, WORK } from '$lib/content.js';
-
-	const latest = NOTES.slice(0, 3);
+	let { data } = $props();
 </script>
 
 <svelte:head>
@@ -15,11 +13,11 @@
 <section>
 	<h2 class="section-head">Notes</h2>
 	<ul class="entries">
-		{#each latest as note (note.slug)}
+		{#each data.notes as note (note.slug)}
 			<li>
 				<h3><a class="link" href="/notes/{note.slug}">{note.title}</a></h3>
 				<p class="what">{note.summary}</p>
-				<p class="figures">{note.figures}</p>
+				{#if note.figures}<p class="figures">{note.figures}</p>{/if}
 				<p class="meta">{note.tag}</p>
 			</li>
 		{/each}
@@ -30,9 +28,13 @@
 <section>
 	<h2 class="section-head">Work</h2>
 	<ul class="rows">
-		{#each WORK as item (item.name)}
+		{#each data.work as item (item.name)}
 			<li>
-				<a class="link mono" href="https://{item.host}">{item.name}</a>
+				{#if item.host}
+					<a class="link mono" href="https://{item.host}">{item.name}</a>
+				{:else}
+					<span class="mono">{item.name}</span>
+				{/if}
 				<p class="what">{item.line}</p>
 				<p class="meta">{item.lang}</p>
 			</li>

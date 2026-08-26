@@ -1,5 +1,5 @@
 <script>
-	import { NOTES } from '$lib/content.js';
+	let { data } = $props();
 </script>
 
 <svelte:head>
@@ -13,11 +13,11 @@
 <section>
 	<h2 class="section-head">Notes</h2>
 	<ul class="entries">
-		{#each NOTES as note (note.slug)}
+		{#each data.notes as note (note.slug)}
 			<li>
 				<h3><a class="link" href="/notes/{note.slug}">{note.title}</a></h3>
 				<p class="what">{note.summary}</p>
-				<p class="figures">{note.figures}</p>
+				{#if note.figures}<p class="figures">{note.figures}</p>{/if}
 				<p class="meta">{note.tag}</p>
 			</li>
 		{/each}

@@ -13,7 +13,7 @@
 <article>
 	<p class="meta top">{note.tag}</p>
 	<h2>{note.title}</h2>
-	<p class="figures">{note.figures}</p>
+	{#if note.figures}<p class="figures">{note.figures}</p>{/if}
 
 	<div class="body">
 		<Prose blocks={data.blocks} />

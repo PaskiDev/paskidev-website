@@ -1,3 +1,7 @@
+<script>
+	let { data } = $props();
+</script>
+
 <svelte:head>
 	<title>About — PaskiDev</title>
 	<meta
@@ -10,6 +14,11 @@
 	<h2 class="section-head">About me</h2>
 
 	<div class="prose">
+		{#if data.about}
+			{#each data.about.body as paragraph, index (index)}
+				<p>{paragraph}</p>
+			{/each}
+		{:else}
 		<p>
 			I am Pasqual Peñalver, a lead full stack developer in Barcelona. Most of what I build sits
 			underneath other people's software: database engines, version control, and the plumbing
@@ -24,6 +33,7 @@
 			Rust and Go for the engines, Elixir and Svelte for the parts people touch. I follow what AI
 			tooling is doing closely and use it where it earns its place.
 		</p>
+		{/if}
 	</div>
 
 	<dl class="facts">

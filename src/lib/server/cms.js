@@ -1,0 +1,124 @@
+import { env } from '$env/dynamic/private';
+import { NOTES as BAKED_NOTES, WORK as BAKED_WORK } from '$lib/content.js';
+
+// Content comes from the svitrio CMS of this tenant. Two rules shape everything
+// below:
+//
+//  1. The CMS must never be able to take the site down. Every read has a
+//     timeout and a fallback to the copy baked into the bundle.
+//  2. The public Delivery API serves everything *published*, of every project.
+//     So nothing gated may ever be published — gated copy stays in `draft` and
+//     is read with the Admin API instead. Nothing here reads drafts yet.
+const base = () => (env.CMS_URL ?? 'http://172.20.0.1:8100').replace(/\/+$/, '');
+const project = () => env.CMS_PROJECT ?? 'web';
+
+const TTL = 30_000;
+const TIMEOUT = 2_000;
+
+let cache = { at: 0, value: null };
+
+// The blocks are TipTap documents. The site sets prose as plain paragraphs, so
+// the tree is flattened to the text of its top-level blocks and nothing else.
+const textOf = (node) => {
+	if (typeof node?.text === 'string') return node.text;
+	if (!Array.isArray(node?.content)) return '';
+	return node.content.map(textOf).join('');
+};
+
+const paragraphsOf = (blocks = []) =>
+	blocks
+		.filter((block) => block.type === 'rich_text')
+		.flatMap((block) => block.data?.doc?.content ?? [])
+		.filter((node) => node.type === 'paragraph' || node.type === 'heading')
+		.map(textOf)
+		.map((line) => line.trim())
+		.filter(Boolean);
+
+// `source_path` is the only honest discriminator the export left behind: the
+// folder ids are opaque and one of them is a duplicate of another.
+const familyOf = (node) => {
+	const from = node.meta?.source_path ?? '';
+	if (from.includes('devlog.entries')) return 'note';
+	if (from.includes('projects.items')) return 'work';
+	if (from.includes('about.body')) return 'about';
+	return null;
+};
+
+// The same slug appears under more than one folder. Newest write wins, so a
+// correction made in the panel is what shows up.
+const newestBySlug = (nodes) => {
+	const best = new Map();
+	for (const node of nodes) {
+		const held = best.get(node.slug);
+		if (!held || (node.updated_at ?? '') > (held.updated_at ?? '')) best.set(node.slug, node);
+	}
+	return [...best.values()];
+};
+
+const byOrder = (a, b) => (a.meta?.order ?? 0) - (b.meta?.order ?? 0);
+
+const shape = (nodes) => {
+	// `kind: 'entry'` is what separates a piece of content from the page that
+	// holds it — the section landing pages carry the same source_path as their
+	// children and would otherwise list themselves.
+	const published = nodes.filter(
+		(node) => node.status === 'published' && node.kind === 'entry'
+	);
+
+	const notes = newestBySlug(published.filter((n) => familyOf(n) === 'note'))
+		.sort((a, b) => (b.meta?.date ?? '').localeCompare(a.meta?.date ?? ''))
+		.map((node) => ({
+			slug: node.slug,
+			title: node.title,
+			tag: node.meta?.date ?? '',
+			summary: node.meta?.excerpt ?? '',
+			figures: node.meta?.figures ?? null,
+			body: paragraphsOf(node.blocks)
+		}));
+
+	const work = newestBySlug(published.filter((n) => familyOf(n) === 'work'))
+		.sort(byOrder)
+		.map((node) => ({
+			name: node.title,
+			line: node.meta?.excerpt ?? paragraphsOf(node.blocks)[0] ?? '',
+			lang: (node.meta?.tags ?? [])[0] ?? '—',
+			host: node.meta?.host ?? null
+		}));
+
+	const about =
+		newestBySlug(
+			nodes.filter((node) => node.status === 'published' && familyOf(node) === 'about')
+		)[0] ?? null;
+
+	return {
+		notes: notes.length ? notes : BAKED_NOTES,
+		work: work.length ? work : BAKED_WORK,
+		about: about ? { title: about.title, body: paragraphsOf(about.blocks) } : null,
+		live: true
+	};
+};
+
+const baked = () => ({ notes: BAKED_NOTES, work: BAKED_WORK, about: null, live: false });
+
+/** The whole site's content, cached briefly and never allowed to fail. */
+export const content = async (fetcher = fetch) => {
+	const now = Date.now();
+	if (cache.value && now - cache.at < TTL) return cache.value;
+
+	try {
+		const response = await fetcher(`${base()}/api/p/${project()}/nodes`, {
+			signal: AbortSignal.timeout(TIMEOUT)
+		});
+		if (!response.ok) throw new Error(`cms ${response.status}`);
+
+		const value = shape((await response.json()).data ?? []);
+		cache = { at: now, value };
+		return value;
+	} catch {
+		// Serve a stale copy over no copy, and the bundled copy over nothing.
+		return cache.value ?? baked();
+	}
+};
+
+export const noteBySlug = async (slug, fetcher) =>
+	(await content(fetcher)).notes.find((note) => note.slug === slug) ?? null;

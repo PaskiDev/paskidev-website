@@ -1,11 +1,12 @@
 import { error } from '@sveltejs/kit';
-import { noteBySlug } from '$lib/content.js';
+import { noteBySlug } from '$lib/server/cms.js';
 import { redactBody } from '$lib/redact.js';
 
-// Notes are open, but a passage inside one need not be. Same walk as the log
-// entries: what the reader has not earned is dropped before it is serialised.
-export const load = ({ params, locals }) => {
-	const note = noteBySlug(params.slug);
+// Passages inside a note can still be gated even though the note is public:
+// the body is walked here and what the reader has not earned is dropped before
+// it is serialised.
+export const load = async ({ params, locals, fetch }) => {
+	const note = await noteBySlug(params.slug, fetch);
 	if (!note) error(404, 'No note under that name.');
 
 	const { blocks, hidden, needs } = redactBody(note.body, locals.customer?.role ?? null);

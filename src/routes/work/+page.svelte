@@ -1,5 +1,5 @@
 <script>
-	import { WORK } from '$lib/content.js';
+	let { data } = $props();
 </script>
 
 <svelte:head>
@@ -10,12 +10,16 @@
 <section>
 	<h2 class="section-head">Work</h2>
 	<ul class="rows">
-		{#each WORK as item (item.name)}
+		{#each data.work as item (item.name)}
 			<li>
-				<a class="link mono" href="https://{item.host}">{item.name}</a>
+				{#if item.host}
+					<a class="link mono" href="https://{item.host}">{item.name}</a>
+				{:else}
+					<span class="mono">{item.name}</span>
+				{/if}
 				<p class="what">{item.line}</p>
 				<p class="meta lang">{item.lang}</p>
-				<p class="meta host">{item.host}</p>
+				{#if item.host}<p class="meta host">{item.host}</p>{/if}
 			</li>
 		{/each}
 	</ul>
