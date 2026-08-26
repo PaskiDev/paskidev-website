@@ -7,14 +7,16 @@
 	import '../app.css';
 	import { page } from '$app/state';
 
-	let { children } = $props();
+	let { children, data } = $props();
 
-	const NAV = [
-		{ href: '/notes', label: 'notes' },
-		{ href: '/work', label: 'work' },
-		{ href: '/about', label: 'about me' },
-		{ href: '/login', label: 'sign in' }
-	];
+	const s = $derived(data.strings);
+
+	const NAV = $derived([
+		{ href: '/notes', label: s['nav.notes'] },
+		{ href: '/work', label: s['nav.work'] },
+		{ href: '/about', label: s['nav.about'] },
+		{ href: '/login', label: s['nav.signin'] }
+	]);
 
 	// The home page carries the name as its own heading; everywhere else the
 	// header is just a way back.
@@ -24,11 +26,11 @@
 <div class="page">
 	<header>
 		{#if atHome}
-			<h1>PaskiDev</h1>
-			<p class="sub">Pasqual Peñalver — lead full stack developer and AI enthusiast, in Barcelona.</p>
-			<p class="stack">Rust · Go · Elixir · Svelte</p>
+			<h1>{s['site.name']}</h1>
+			<p class="sub">{s['site.tagline']}</p>
+			<p class="stack">{s['site.stack']}</p>
 		{:else}
-			<a class="back mono" href="/">PaskiDev</a>
+			<a class="back mono" href="/">{s['site.name']}</a>
 		{/if}
 
 		<nav class="mono">
@@ -43,10 +45,10 @@
 	{@render children()}
 
 	<footer class="mono">
-		<span>paski.dev</span>
-		<a href="/notes">notes</a>
-		<a href="/about">about me</a>
-		<a href="/login">sign in</a>
+		<span>{s['footer.host']}</span>
+		<a href="/notes">{s['nav.notes']}</a>
+		<a href="/about">{s['nav.about']}</a>
+		<a href="/login">{s['nav.signin']}</a>
 	</footer>
 </div>
 

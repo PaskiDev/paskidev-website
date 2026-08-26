@@ -1,7 +1,10 @@
 <script>
 	import { enhance } from '$app/forms';
+	import { t } from '$lib/strings.js';
 
 	let { data, form } = $props();
+
+	const s = $derived(data.strings);
 	let pending = $state(false);
 </script>
 
@@ -11,21 +14,22 @@
 </svelte:head>
 
 <section>
-	<h2 class="section-head">Sign in</h2>
+	<h2 class="section-head">{s['login.title']}</h2>
 
 	{#if data.customer}
-		<p class="what intro">Signed in as <span class="figures">{data.customer.email}</span>.</p>
+		<p class="what intro">
+			{s['login.signedInAs']} <span class="figures">{data.customer.email}</span>.
+		</p>
 		<form method="POST" action="/logout" class="out">
-			<button class="button" type="submit">Sign out</button>
+			<button class="button" type="submit">{s['login.signout']}</button>
 		</form>
 	{:else if form?.sent}
 		<p class="what intro">
-			If <span class="figures">{form.email}</span> is on the list, a sign-in link is on its way.
-			The link works once and expires.
+			{t(s, 'login.sent', { email: form.email })}
 		</p>
 	{:else}
 		<p class="what intro">
-			No password. Put in your address and a one-time link comes back by email.
+			{s['login.intro']}
 		</p>
 
 		<form
@@ -38,7 +42,7 @@
 				};
 			}}
 		>
-			<label class="mono" for="email">email</label>
+			<label class="mono" for="email">{s['login.email']}</label>
 			<input
 				id="email"
 				name="email"
@@ -48,7 +52,7 @@
 				value={form?.email ?? ''}
 			/>
 			<button class="button" type="submit" disabled={pending}>
-				{pending ? 'Sending…' : 'Send the link'}
+				{pending ? s['login.sending'] : s['login.submit']}
 			</button>
 		</form>
 

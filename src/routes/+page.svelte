@@ -1,5 +1,7 @@
 <script>
 	let { data } = $props();
+
+	const s = $derived(data.strings);
 </script>
 
 <svelte:head>
@@ -11,7 +13,7 @@
 </svelte:head>
 
 <section>
-	<h2 class="section-head">Notes</h2>
+	<h2 class="section-head">{s['section.notes']}</h2>
 	<ul class="entries">
 		{#each data.notes as note (note.slug)}
 			<li>
@@ -22,11 +24,11 @@
 			</li>
 		{/each}
 	</ul>
-	<p class="more mono"><a class="link" href="/notes">all notes</a></p>
+	<p class="more mono"><a class="link" href="/notes">{s['notes.all']}</a></p>
 </section>
 
 <section>
-	<h2 class="section-head">Work</h2>
+	<h2 class="section-head">{s['section.work']}</h2>
 	<ul class="rows">
 		{#each data.work as item (item.name)}
 			<li>

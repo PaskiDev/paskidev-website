@@ -1,5 +1,7 @@
 <script>
 	let { data } = $props();
+
+	const s = $derived(data.strings);
 </script>
 
 <svelte:head>
@@ -11,7 +13,7 @@
 </svelte:head>
 
 <section>
-	<h2 class="section-head">About me</h2>
+	<h2 class="section-head">{s['section.about']}</h2>
 
 	<div class="prose">
 		{#if data.about}
@@ -37,12 +39,14 @@
 	</div>
 
 	<dl class="facts">
-		<div><dt class="meta">Role</dt><dd>Lead full stack developer</dd></div>
-		<div><dt class="meta">Based</dt><dd>Barcelona</dd></div>
-		<div><dt class="meta">Stack</dt><dd>Rust · Go · Elixir · Svelte</dd></div>
+		<div><dt class="meta">{s['about.role.label']}</dt><dd>{s['about.role.value']}</dd></div>
+		<div><dt class="meta">{s['about.based.label']}</dt><dd>{s['about.based.value']}</dd></div>
+		<div><dt class="meta">{s['about.stack.label']}</dt><dd>{s['about.stack.value']}</dd></div>
 		<div>
-			<dt class="meta">Email</dt>
-			<dd><a class="link" href="mailto:public@paski.dev">public@paski.dev</a></dd>
+			<dt class="meta">{s['about.email.label']}</dt>
+			<dd>
+				<a class="link" href="mailto:{s['about.email.value']}">{s['about.email.value']}</a>
+			</dd>
 		</div>
 	</dl>
 </section>

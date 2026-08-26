@@ -2,6 +2,8 @@
 	import Prose from '$lib/Prose.svelte';
 
 	let { data } = $props();
+
+	const s = $derived(data.strings);
 	const note = $derived(data.note);
 </script>
 
@@ -22,13 +24,14 @@
 	{#if data.hidden}
 		<p class="hidden-note mono">
 			{data.hidden}
-			{data.hidden === 1 ? 'passage' : 'passages'} redacted · needs
+			{data.hidden === 1 ? s['redacted.one'] : s['redacted.many']}
+			{s['redacted.needs']}
 			<span class="figures">{data.needs}</span>
-			{#if !data.signedIn}· <a class="link" href="/login">sign in</a>{/if}
+			{#if !data.signedIn}· <a class="link" href="/login">{s['redacted.signin']}</a>{/if}
 		</p>
 	{/if}
 
-	<p class="mono back"><a class="link" href="/notes">back to notes</a></p>
+	<p class="mono back"><a class="link" href="/notes">{s['notes.back']}</a></p>
 </article>
 
 <style>

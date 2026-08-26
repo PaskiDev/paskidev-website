@@ -1,5 +1,7 @@
 <script>
 	let { data } = $props();
+
+	const s = $derived(data.strings);
 </script>
 
 <svelte:head>
@@ -8,9 +10,9 @@
 </svelte:head>
 
 <section>
-	<h2 class="section-head">Sign in</h2>
+	<h2 class="section-head">{s['login.title']}</h2>
 	<p class="what intro">{data.problem}</p>
-	<p class="mono again"><a class="link" href="/login">Ask for a new link</a></p>
+	<p class="mono again"><a class="link" href="/login">{s['verify.again']}</a></p>
 </section>
 
 <style>

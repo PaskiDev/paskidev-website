@@ -1,5 +1,6 @@
 import { env } from '$env/dynamic/private';
 import { NOTES as BAKED_NOTES, WORK as BAKED_WORK } from '$lib/content.js';
+import { DEFAULTS } from '$lib/strings.js';
 
 // Content comes from the svitrio CMS of this tenant. Two rules shape everything
 // below:
@@ -57,6 +58,18 @@ const newestBySlug = (nodes) => {
 
 const byOrder = (a, b) => (a.meta?.order ?? 0) - (b.meta?.order ?? 0);
 
+// The chrome's own words live in an mkt_ui block on the `ui` page. Whatever it
+// carries wins; whatever it does not carry falls through to the compiled map,
+// so a key nobody has written yet still renders.
+const stringsFrom = (nodes) => {
+	const ui = nodes.find((node) => node.slug === 'ui' && node.status === 'published');
+	const items = (ui?.blocks ?? []).find((block) => block.type === 'mkt_ui')?.data?.items ?? [];
+	const written = Object.fromEntries(
+		items.filter((item) => item?.key && item?.value).map((item) => [item.key, item.value])
+	);
+	return { ...DEFAULTS, ...written };
+};
+
 const shape = (nodes) => {
 	// `kind: 'entry'` is what separates a piece of content from the page that
 	// holds it — the section landing pages carry the same source_path as their
@@ -94,11 +107,18 @@ const shape = (nodes) => {
 		notes: notes.length ? notes : BAKED_NOTES,
 		work: work.length ? work : BAKED_WORK,
 		about: about ? { title: about.title, body: paragraphsOf(about.blocks) } : null,
+		strings: stringsFrom(nodes),
 		live: true
 	};
 };
 
-const baked = () => ({ notes: BAKED_NOTES, work: BAKED_WORK, about: null, live: false });
+const baked = () => ({
+	notes: BAKED_NOTES,
+	work: BAKED_WORK,
+	about: null,
+	strings: DEFAULTS,
+	live: false
+});
 
 /** The whole site's content, cached briefly and never allowed to fail. */
 export const content = async (fetcher = fetch) => {

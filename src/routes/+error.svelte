@@ -1,5 +1,7 @@
 <script>
 	import { page } from '$app/state';
+
+	const s = $derived(page.data.strings ?? {});
 </script>
 
 <svelte:head>
@@ -8,8 +10,8 @@
 
 <section>
 	<h2 class="section-head">{page.status}</h2>
-	<p class="what intro">{page.error?.message ?? 'That page is not here.'}</p>
-	<p class="mono home"><a class="link" href="/">Back to the front</a></p>
+	<p class="what intro">{page.error?.message ?? s['error.notHere']}</p>
+	<p class="mono home"><a class="link" href="/">{s['error.home'] ?? 'Back to the front'}</a></p>
 </section>
 
 <style>
