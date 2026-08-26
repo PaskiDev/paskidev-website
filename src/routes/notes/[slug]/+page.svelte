@@ -1,4 +1,6 @@
 <script>
+	import Prose from '$lib/Prose.svelte';
+
 	let { data } = $props();
 	const note = $derived(data.note);
 </script>
@@ -14,10 +16,17 @@
 	<p class="figures">{note.figures}</p>
 
 	<div class="body">
-		{#each note.body as paragraph, index (index)}
-			<p>{paragraph}</p>
-		{/each}
+		<Prose blocks={data.blocks} />
 	</div>
+
+	{#if data.hidden}
+		<p class="hidden-note mono">
+			{data.hidden}
+			{data.hidden === 1 ? 'passage' : 'passages'} redacted · needs
+			<span class="figures">{data.needs}</span>
+			{#if !data.signedIn}· <a class="link" href="/login">sign in</a>{/if}
+		</p>
+	{/if}
 
 	<p class="mono back"><a class="link" href="/notes">back to notes</a></p>
 </article>
@@ -52,6 +61,11 @@
 
 	.body p + p {
 		margin-top: 1rem;
+	}
+
+	.hidden-note {
+		margin-top: 1.4rem;
+		color: var(--dim);
 	}
 
 	.back {
