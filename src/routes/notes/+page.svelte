@@ -1,0 +1,53 @@
+<script>
+	import { NOTES } from '$lib/content.js';
+</script>
+
+<svelte:head>
+	<title>Notes — paski.dev</title>
+	<meta
+		name="description"
+		content="Problems that were a real fight while building database and version-control engines, and what the fixes cost."
+	/>
+</svelte:head>
+
+<section>
+	<h2 class="section-head">Notes</h2>
+	<ul class="entries">
+		{#each NOTES as note (note.slug)}
+			<li>
+				<h3><a class="link" href="/notes/{note.slug}">{note.title}</a></h3>
+				<p class="what">{note.summary}</p>
+				<p class="figures">{note.figures}</p>
+				<p class="meta">{note.tag}</p>
+			</li>
+		{/each}
+	</ul>
+</section>
+
+<style>
+	section {
+		margin-top: 3.25rem;
+	}
+
+	.entries li {
+		padding: 1.4rem 0;
+		border-bottom: 1px solid var(--rule);
+	}
+
+	.entries h3 {
+		font-weight: 500;
+	}
+
+	.entries .what {
+		max-width: 62ch;
+		margin-top: 0.35rem;
+	}
+
+	.entries .figures {
+		margin-top: 0.6rem;
+	}
+
+	.entries .meta {
+		margin-top: 0.35rem;
+	}
+</style>

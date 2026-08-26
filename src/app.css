@@ -1,0 +1,115 @@
+/*
+ * Documentation, not a landing page. Small type, tight leading, one column,
+ * hairlines instead of boxes, and numbers set in mono so they line up. Nothing
+ * here is sized to persuade — it is sized to be read and scanned.
+ */
+:root {
+	--bg: #101211;
+	--fg: #d8dbd6;
+	--dim: #7e847c;
+	--rule: #23261f;
+	--rule-lit: #343830;
+	--link: #93a886;
+
+	--sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+	--mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+	--column: 44rem;
+	--gutter: clamp(1.25rem, 5vw, 2.5rem);
+
+	color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	background: var(--bg);
+	color: var(--fg);
+	font-family: var(--sans);
+	font-size: 0.9375rem;
+	line-height: 1.55;
+	-webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+	margin: 0;
+	font-size: inherit;
+	font-weight: inherit;
+}
+
+ul {
+	padding: 0;
+	list-style: none;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+:focus-visible {
+	outline: 1px solid var(--link);
+	outline-offset: 2px;
+}
+
+::selection {
+	background: var(--rule-lit);
+}
+
+/* ---------------------------------------------------------------------------
+ * Shared furniture. These are used on every route, so they live here rather
+ * than being copied into each page's scoped block.
+ * ------------------------------------------------------------------------ */
+
+.mono {
+	font-family: var(--mono);
+	font-size: 0.8125rem;
+}
+
+/* Section headings: a label over a hairline, never a display size. */
+.section-head {
+	padding-bottom: 0.9rem;
+	border-bottom: 1px solid var(--rule);
+	color: var(--dim);
+	font-family: var(--mono);
+	font-size: 0.8125rem;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.what {
+	color: var(--dim);
+}
+
+.meta {
+	color: var(--dim);
+	font-family: var(--mono);
+	font-size: 0.8125rem;
+}
+
+/* The line that makes an entry an entry: the claim, quantified. */
+.figures {
+	color: var(--link);
+	font-family: var(--mono);
+	font-size: 0.8125rem;
+}
+
+.link {
+	color: var(--fg);
+	border-bottom: 1px solid var(--rule-lit);
+}
+
+.link:hover {
+	color: var(--link);
+	border-bottom-color: var(--link);
+}

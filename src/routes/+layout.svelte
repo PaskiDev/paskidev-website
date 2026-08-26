@@ -1,0 +1,99 @@
+<script>
+	import '../app.css';
+	import { page } from '$app/state';
+
+	let { children } = $props();
+
+	const NAV = [
+		{ href: '/notes', label: 'notes' },
+		{ href: '/work', label: 'work' },
+		{ href: '/logs', label: 'logs' },
+		{ href: '/login', label: 'sign in' }
+	];
+
+	// The home page carries the name as its own heading; everywhere else the
+	// header is just a way back.
+	const atHome = $derived(page.url.pathname === '/');
+</script>
+
+<div class="page">
+	<header>
+		{#if atHome}
+			<h1>Pasqual Peñalver</h1>
+			<p class="sub">Database and version-control engines. Rust, Go. Barcelona.</p>
+		{:else}
+			<a class="back mono" href="/">Pasqual Peñalver</a>
+		{/if}
+
+		<nav class="mono">
+			{#each NAV as item (item.href)}
+				<a href={item.href} aria-current={page.url.pathname.startsWith(item.href) ? 'page' : undefined}>
+					{item.label}
+				</a>
+			{/each}
+		</nav>
+	</header>
+
+	{@render children()}
+
+	<footer class="mono">
+		<span>paski.dev</span>
+		<a href="/notes">notes</a>
+		<a href="/login">sign in</a>
+	</footer>
+</div>
+
+<style>
+	.page {
+		max-width: var(--column);
+		margin: 0 auto;
+		padding: clamp(3rem, 10vh, 5rem) var(--gutter) 4rem;
+	}
+
+	h1 {
+		font-size: 1rem;
+		font-weight: 600;
+	}
+
+	.sub {
+		margin-top: 0.15rem;
+		color: var(--dim);
+	}
+
+	.back {
+		color: var(--fg);
+	}
+
+	.back:hover {
+		color: var(--link);
+	}
+
+	nav {
+		display: flex;
+		gap: 1.25rem;
+		margin-top: 1.4rem;
+	}
+
+	nav a {
+		color: var(--dim);
+		transition: color 120ms linear;
+	}
+
+	nav a:hover,
+	nav a[aria-current='page'] {
+		color: var(--link);
+	}
+
+	footer {
+		display: flex;
+		gap: 1.25rem;
+		margin-top: 3.25rem;
+		padding-top: 1.1rem;
+		border-top: 1px solid var(--rule);
+		color: var(--dim);
+	}
+
+	footer a:hover {
+		color: var(--link);
+	}
+</style>

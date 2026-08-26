@@ -1,0 +1,62 @@
+<script>
+	let { data } = $props();
+	const note = $derived(data.note);
+</script>
+
+<svelte:head>
+	<title>{note.title} — paski.dev</title>
+	<meta name="description" content={note.summary} />
+</svelte:head>
+
+<article>
+	<p class="meta top">{note.tag}</p>
+	<h2>{note.title}</h2>
+	<p class="figures">{note.figures}</p>
+
+	<div class="body">
+		{#each note.body as paragraph, index (index)}
+			<p>{paragraph}</p>
+		{/each}
+	</div>
+
+	<p class="mono back"><a class="link" href="/notes">back to notes</a></p>
+</article>
+
+<style>
+	article {
+		margin-top: 3.25rem;
+		padding-top: 1.6rem;
+		border-top: 1px solid var(--rule);
+	}
+
+	.top {
+		margin-bottom: 0.6rem;
+	}
+
+	h2 {
+		max-width: 34ch;
+		font-size: 1.3rem;
+		font-weight: 500;
+		line-height: 1.28;
+		letter-spacing: -0.015em;
+	}
+
+	.figures {
+		margin-top: 0.7rem;
+	}
+
+	.body {
+		max-width: 66ch;
+		margin-top: 1.8rem;
+	}
+
+	.body p + p {
+		margin-top: 1rem;
+	}
+
+	.back {
+		margin-top: 2.4rem;
+		padding-top: 1.1rem;
+		border-top: 1px solid var(--rule);
+	}
+</style>
