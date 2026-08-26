@@ -94,6 +94,16 @@ export const LOGS = [
 		figures: null,
 		body: [
 			'A queue is allowed to forget. A write-ahead log is the thing that makes forgetting safe for everybody else, which means it has exactly one consumer and that consumer is recovery.',
+			{
+				parts: [
+					'The rule that falls out of this is short: ',
+					{
+						gated: 'never fsync on the caller\u2019s thread, batch the flush behind a group commit and let the slowest writer in the batch set the latency',
+						role: 'developer'
+					},
+					'. Everything else about the log follows from that one decision.'
+				]
+			},
 			'Once the log has a second consumer it stops being a log and becomes a protocol, and every durability guarantee has to be restated for the new reader.'
 		]
 	},
@@ -152,7 +162,17 @@ export const LOGS = [
 		summary: 'Every key carries its history, so a range scan reads more than it returns. Most of that read is avoidable.',
 		figures: '1.8 ms → 240 µs · 7.5×',
 		body: [
-			'The scan was correct and slow: it walked every version of every key in the range and threw almost all of them away. Pushing the visibility check below the iterator fixed it.'
+			'The scan was correct and slow: it walked every version of every key in the range and threw almost all of them away. Pushing the visibility check below the iterator fixed it.',
+			{
+				parts: [
+					'The part that is not obvious: ',
+					{
+						gated: 'the iterator has to know the read snapshot before it seeks, not after, or it pays for the seek twice on every key with more than one live version',
+						role: 'manager'
+					},
+					'. That is the whole of the 7.5\u00d7.'
+				]
+			}
 		]
 	}
 ];
