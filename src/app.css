@@ -26,6 +26,42 @@
 	box-sizing: border-box;
 }
 
+html {
+	/* Standard properties — Firefox, and Chrome from 121. The track is the page
+	   itself, so the bar reads as a mark in the margin rather than as furniture
+	   bolted to the side of it. */
+	scrollbar-width: thin;
+	scrollbar-color: var(--rule-lit) var(--bg);
+
+	/* Reserve the gutter whether or not the page needs it: without this the
+	   content shifts sideways between a short route and a long one. */
+	scrollbar-gutter: stable;
+}
+
+/* WebKit's own model, for the versions that never got the standard properties. */
+::-webkit-scrollbar {
+	width: 10px;
+	height: 10px;
+}
+
+::-webkit-scrollbar-track {
+	background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+	background: var(--rule-lit);
+	border: 3px solid var(--bg);
+	border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: var(--dim);
+}
+
+::-webkit-scrollbar-corner {
+	background: var(--bg);
+}
+
 body {
 	margin: 0;
 	min-height: 100vh;
