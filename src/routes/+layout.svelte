@@ -12,7 +12,7 @@
 	const NAV = [
 		{ href: '/notes', label: 'notes' },
 		{ href: '/work', label: 'work' },
-		{ href: '/logs', label: 'logs' },
+		{ href: '/about', label: 'about me' },
 		{ href: '/login', label: 'sign in' }
 	];
 
@@ -45,6 +45,7 @@
 	<footer class="mono">
 		<span>paski.dev</span>
 		<a href="/notes">notes</a>
+		<a href="/about">about me</a>
 		<a href="/login">sign in</a>
 	</footer>
 </div>

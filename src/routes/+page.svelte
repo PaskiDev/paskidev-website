@@ -40,14 +40,6 @@
 	</ul>
 </section>
 
-<section>
-	<h2 class="section-head">Logs</h2>
-	<p class="what intro">
-		Video stored in the engine and squeezed by the codec written for it. Nothing published yet.
-		Each clip will carry its before, after and share.
-	</p>
-</section>
-
 <style>
 	section {
 		margin-top: 3.25rem;
@@ -90,11 +82,6 @@
 
 	.rows .meta {
 		text-align: right;
-	}
-
-	.intro {
-		max-width: 62ch;
-		margin-top: 1.1rem;
 	}
 
 	@media (max-width: 34rem) {
