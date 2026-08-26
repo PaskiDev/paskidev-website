@@ -25,7 +25,7 @@
 	<header>
 		{#if atHome}
 			<h1>PaskiDev</h1>
-			<p class="sub">Database and version-control engines. Rust, Go. Barcelona.</p>
+			<p class="sub">Pasqual Peñalver — database and version-control engines. Rust, Go. Barcelona.</p>
 		{:else}
 			<a class="back mono" href="/">PaskiDev</a>
 		{/if}
