@@ -25,7 +25,8 @@
 	<header>
 		{#if atHome}
 			<h1>PaskiDev</h1>
-			<p class="sub">Pasqual Peñalver — database and version-control engines. Rust, Go. Barcelona.</p>
+			<p class="sub">Pasqual Peñalver — lead full stack developer and AI enthusiast, in Barcelona.</p>
+			<p class="stack">Rust · Go · Elixir · Svelte</p>
 		{:else}
 			<a class="back mono" href="/">PaskiDev</a>
 		{/if}
@@ -63,6 +64,14 @@
 	.sub {
 		margin-top: 0.15rem;
 		color: var(--dim);
+	}
+
+	.stack {
+		margin-top: 0.5rem;
+		color: var(--dim);
+		font-family: var(--mono);
+		font-size: 0.8125rem;
+		letter-spacing: 0.02em;
 	}
 
 	.back {
