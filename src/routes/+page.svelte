@@ -5,7 +5,7 @@
 </script>
 
 <svelte:head>
-	<title>paski.dev — Pasqual Peñalver</title>
+	<title>PaskiDev</title>
 	<meta
 		name="description"
 		content="Pasqual Peñalver. Database and version-control engines in Rust and Go. Notes, with the numbers."

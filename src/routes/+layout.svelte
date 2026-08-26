@@ -24,10 +24,10 @@
 <div class="page">
 	<header>
 		{#if atHome}
-			<h1>Pasqual Peñalver</h1>
+			<h1>PaskiDev</h1>
 			<p class="sub">Database and version-control engines. Rust, Go. Barcelona.</p>
 		{:else}
-			<a class="back mono" href="/">Pasqual Peñalver</a>
+			<a class="back mono" href="/">PaskiDev</a>
 		{/if}
 
 		<nav class="mono">
