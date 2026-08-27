@@ -23,6 +23,7 @@
 			{/if}
 			<p class="what">{item.line}</p>
 			<p class="meta lang">{item.lang}</p>
+			<p class="meta priority">{s['work.priority.' + item.priority]}</p>
 			{#if item.host}<p class="meta host">{item.host}</p>{/if}
 			</li>
 		{/each}
@@ -56,6 +57,14 @@
 
 	.lang {
 		text-align: right;
+	}
+
+	/* Attention, stated on the row. The list is already sorted by it, so this
+	   only names what the order is already saying. */
+	.priority {
+		grid-column: 3;
+		text-align: right;
+		color: var(--rule-lit);
 	}
 
 	.host {

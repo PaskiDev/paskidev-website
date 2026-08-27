@@ -64,6 +64,14 @@ const newestBySlug = (nodes) => {
 
 const byOrder = (a, b) => (a.meta?.order ?? 0) - (b.meta?.order ?? 0);
 
+// How much attention a project gets. It is not decoration: it sorts the list,
+// so the order of the page is itself the answer.
+const PRIORITY = ['focus', 'active', 'side'];
+const rankOf = (node) => {
+	const at = PRIORITY.indexOf(node.meta?.priority);
+	return at === -1 ? PRIORITY.indexOf('active') : at;
+};
+
 // The chrome's own words live in an mkt_ui block on the `ui` page. Whatever it
 // carries wins; whatever it does not carry falls through to the compiled map,
 // so a key nobody has written yet still renders.
@@ -96,13 +104,14 @@ const shape = (nodes) => {
 		}));
 
 	const work = newestBySlug(published.filter((n) => familyOf(n) === 'work'))
-		.sort(byOrder)
+		.sort((a, b) => rankOf(a) - rankOf(b) || byOrder(a, b))
 		.map((node) => ({
 			name: node.title,
 			line: node.meta?.excerpt ?? paragraphsOf(node.blocks)[0] ?? '',
 			lang: (node.meta?.tags ?? [])[0] ?? '—',
 			host: node.meta?.host ?? null,
-			owner: node.meta?.owner ?? 'personal'
+			owner: node.meta?.owner ?? 'personal',
+			priority: PRIORITY.includes(node.meta?.priority) ? node.meta.priority : 'active'
 		}));
 
 	// Two groups, because who a thing belongs to is a real distinction and not a

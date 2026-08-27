@@ -40,7 +40,7 @@
 			<span class="mono">{item.name}</span>
 			{/if}
 			<p class="what">{item.line}</p>
-			<p class="meta">{item.lang}</p>
+			<p class="meta">{item.lang}<br /><span class="priority">{s['work.priority.' + item.priority]}</span></p>
 			</li>
 		{/each}
 		</ul>
@@ -99,6 +99,11 @@
 
 	.rows .meta {
 		text-align: right;
+		line-height: 1.35;
+	}
+
+	.priority {
+		color: var(--rule-lit);
 	}
 
 	@media (max-width: 34rem) {
