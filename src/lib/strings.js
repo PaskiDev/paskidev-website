@@ -12,6 +12,10 @@ export const DEFAULTS = {
 	'nav.work': 'work',
 	'nav.about': 'about me',
 	'nav.signin': 'sign in',
+	'theme.system': 'system',
+	'theme.light': 'light',
+	'theme.dark': 'dark',
+	'theme.label': 'Theme',
 	'footer.host': 'paski.dev',
 
 	'section.notes': 'Notes',

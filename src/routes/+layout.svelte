@@ -1,4 +1,5 @@
 <script>
+	import ThemeToggle from '$lib/ThemeToggle.svelte';
 	import '@fontsource/ibm-plex-sans/400.css';
 	import '@fontsource/ibm-plex-sans/500.css';
 	import '@fontsource/ibm-plex-sans/600.css';
@@ -10,6 +11,7 @@
 	let { children, data } = $props();
 
 	const s = $derived(data.strings);
+	const strings = $derived(data.strings);
 
 	const NAV = $derived([
 		{ href: '/notes', label: s['nav.notes'] },
@@ -39,6 +41,7 @@
 					{item.label}
 				</a>
 			{/each}
+			<ThemeToggle {strings} />
 		</nav>
 	</header>
 
@@ -91,9 +94,33 @@
 		margin-top: 1.4rem;
 	}
 
-	nav a {
+	nav a,
+	nav :global(.theme) {
 		color: var(--dim);
 		transition: color 120ms linear;
+	}
+
+	nav :global(.theme) {
+		padding: 0;
+		border: 0;
+		background: none;
+		font: inherit;
+		cursor: pointer;
+	}
+
+	nav :global(.theme::before) {
+		content: '';
+		display: inline-block;
+		width: 7px;
+		height: 7px;
+		margin-right: 0.45rem;
+		border: 1px solid currentColor;
+		border-radius: 50%;
+		vertical-align: baseline;
+	}
+
+	nav :global(.theme:hover) {
+		color: var(--link);
 	}
 
 	nav a:hover,

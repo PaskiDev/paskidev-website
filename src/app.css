@@ -3,7 +3,52 @@
  * hairlines instead of boxes, and numbers set in mono so they line up. Nothing
  * here is sized to persuade — it is sized to be read and scanned.
  */
+/* Light is the base and dark is the override, in three states: no data-theme
+ * follows the system, and an explicit one wins in either direction. Every token
+ * is defined on bare :root, so nothing can end up undefined in a mode whose
+ * block does not mention it. */
 :root {
+	--bg: #f4f5f2;
+	--fg: #1b1e19;
+	--dim: #5f665b;
+	--rule: #dfe2db;
+	--rule-lit: #c6cbc0;
+	--link: #4a5a41;
+
+	--rank-focus: #3f5233;
+	--rank-active: #5b6a50;
+	--rank-side: #6b6f66;
+
+	--sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+	--mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+	--column: 44rem;
+	--gutter: clamp(1.25rem, 5vw, 2.5rem);
+
+	color-scheme: light;
+}
+
+/* Contrast against each ground, measured rather than judged.
+   dark  — text 12.6, dim 5.2, link 7.2, ranks 9.3 / 6.5 / 4.7
+   light — text 15.4, dim 5.4, link 6.8, ranks 7.8 / 5.3 / 4.7 */
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme='light']) {
+		--bg: #101211;
+		--fg: #d8dbd6;
+		--dim: #7e847c;
+		--rule: #23261f;
+		--rule-lit: #343830;
+		--link: #93a886;
+
+		--rank-focus: #a7bd97;
+		--rank-active: #8b9d7c;
+		--rank-side: #7c8177;
+
+		color-scheme: dark;
+	}
+}
+
+:root[data-theme='dark'] {
 	--bg: #101211;
 	--fg: #d8dbd6;
 	--dim: #7e847c;
@@ -11,20 +56,9 @@
 	--rule-lit: #343830;
 	--link: #93a886;
 
-	/* Priority is an ordered magnitude, so it gets one hue at three strengths
-	   rather than three hues. The quietest step is muted by dropping its
-	   saturation toward grey rather than its lightness: darker would have taken
-	   it under the readable floor, and it is still text. Contrast against --bg,
-	   measured: 9.3, 6.5, 4.7. */
 	--rank-focus: #a7bd97;
 	--rank-active: #8b9d7c;
 	--rank-side: #7c8177;
-
-	--sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
-	--mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-
-	--column: 44rem;
-	--gutter: clamp(1.25rem, 5vw, 2.5rem);
 
 	color-scheme: dark;
 }
