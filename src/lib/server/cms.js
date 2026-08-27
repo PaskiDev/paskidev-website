@@ -35,9 +35,15 @@ const paragraphsOf = (blocks = []) =>
 		.map((line) => line.trim())
 		.filter(Boolean);
 
-// `source_path` is the only honest discriminator the export left behind: the
-// folder ids are opaque and one of them is a duplicate of another.
+// What a node is, said outright in `meta.family`. Nodes imported from the React
+// site predate that field, so `source_path` — which records where their copy
+// came from — stands in for them. New nodes should set family and nothing else:
+// source_path describes history, not shape, and leaning on it was why the first
+// entries written through the API never appeared.
 const familyOf = (node) => {
+	const declared = node.meta?.family;
+	if (declared === 'note' || declared === 'work' || declared === 'about') return declared;
+
 	const from = node.meta?.source_path ?? '';
 	if (from.includes('devlog.entries')) return 'note';
 	if (from.includes('projects.items')) return 'work';
@@ -95,8 +101,16 @@ const shape = (nodes) => {
 			name: node.title,
 			line: node.meta?.excerpt ?? paragraphsOf(node.blocks)[0] ?? '',
 			lang: (node.meta?.tags ?? [])[0] ?? '—',
-			host: node.meta?.host ?? null
+			host: node.meta?.host ?? null,
+			owner: node.meta?.owner ?? 'personal'
 		}));
+
+	// Two groups, because who a thing belongs to is a real distinction and not a
+	// tag: the Syrakon stack is the group's work, the rest carries only his name.
+	const workGroups = [
+		{ key: 'syrakon', items: work.filter((item) => item.owner === 'syrakon') },
+		{ key: 'personal', items: work.filter((item) => item.owner !== 'syrakon') }
+	].filter((group) => group.items.length);
 
 	const about =
 		newestBySlug(
@@ -106,6 +120,9 @@ const shape = (nodes) => {
 	return {
 		notes: notes.length ? notes : BAKED_NOTES,
 		work: work.length ? work : BAKED_WORK,
+		workGroups: workGroups.length
+			? workGroups
+			: [{ key: 'personal', items: BAKED_WORK }],
 		about: about ? { title: about.title, body: paragraphsOf(about.blocks) } : null,
 		strings: stringsFrom(nodes),
 		live: true
@@ -115,6 +132,7 @@ const shape = (nodes) => {
 const baked = () => ({
 	notes: BAKED_NOTES,
 	work: BAKED_WORK,
+	workGroups: [{ key: 'personal', items: BAKED_WORK }],
 	about: null,
 	strings: DEFAULTS,
 	live: false

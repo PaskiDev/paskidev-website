@@ -29,19 +29,22 @@
 
 <section>
 	<h2 class="section-head">{s['section.work']}</h2>
-	<ul class="rows">
-		{#each data.work as item (item.name)}
-			<li>
-				{#if item.host}
-					<a class="link mono" href="https://{item.host}">{item.name}</a>
-				{:else}
-					<span class="mono">{item.name}</span>
-				{/if}
-				<p class="what">{item.line}</p>
-				<p class="meta">{item.lang}</p>
-			</li>
-		{/each}
+	{#each data.workGroups as group (group.key)}
+		<h3 class="group-head">{s['work.' + group.key]}</h3>
+		<ul class="rows">
+				{#each data.work as item (item.name)}
+					<li>
+						{#if item.host}
+							<a class="link mono" href="https://{item.host}">{item.name}</a>
+						{:else}
+							<span class="mono">{item.name}</span>
+						{/if}
+						<p class="what">{item.line}</p>
+						<p class="meta">{item.lang}</p>
+					</li>
+				{/each}
 	</ul>
+	{/each}
 </section>
 
 <style>
@@ -73,6 +76,16 @@
 
 	.more {
 		margin-top: 1.1rem;
+	}
+
+	.group-head {
+		margin: 1.6rem 0 0.5rem;
+		color: var(--dim);
+		font-family: var(--mono);
+		font-size: 0.8125rem;
+		font-weight: 400;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
 	}
 
 	.rows li {

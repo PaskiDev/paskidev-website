@@ -16,6 +16,8 @@ export const DEFAULTS = {
 
 	'section.notes': 'Notes',
 	'section.work': 'Work',
+	'work.syrakon': 'With Syrakon',
+	'work.personal': 'On my own',
 	'section.about': 'About me',
 	'notes.all': 'all notes',
 	'notes.back': 'back to notes',
