@@ -35,6 +35,34 @@ const paragraphsOf = (blocks = []) =>
 		.map((line) => line.trim())
 		.filter(Boolean);
 
+// The about page is not a stack of paragraphs: it is headings with lists under
+// them, and flattening it dropped every list on the floor. This keeps the shape
+// and the links, and leaves how to set a list to the template.
+const inlineOf = (node) => {
+	const link = (node.marks ?? []).find((mark) => mark.type === 'link');
+	return { text: textOf(node), href: link?.attrs?.href ?? null };
+};
+
+const itemsOf = (list) =>
+	(list.content ?? [])
+		.flatMap((item) => item.content ?? [])
+		.flatMap((paragraph) => paragraph.content ?? [])
+		.map(inlineOf)
+		.filter((part) => part.text.trim());
+
+const richOf = (blocks = []) =>
+	blocks
+		.filter((block) => block.type === 'rich_text')
+		.flatMap((block) => block.data?.doc?.content ?? [])
+		.map((node) => {
+			if (node.type === 'heading') return { kind: 'heading', text: textOf(node) };
+			if (node.type === 'paragraph') return { kind: 'paragraph', text: textOf(node) };
+			if (node.type === 'bulletList' || node.type === 'orderedList')
+				return { kind: 'list', items: itemsOf(node) };
+			return null;
+		})
+		.filter((node) => node && (node.text?.trim() || node.items?.length));
+
 // What a node is, said outright in `meta.family`. Nodes imported from the React
 // site predate that field, so `source_path` — which records where their copy
 // came from — stands in for them. New nodes should set family and nothing else:
@@ -132,7 +160,7 @@ const shape = (nodes) => {
 		workGroups: workGroups.length
 			? workGroups
 			: [{ key: 'personal', items: BAKED_WORK }],
-		about: about ? { title: about.title, body: paragraphsOf(about.blocks) } : null,
+		about: about ? { title: about.title, doc: richOf(about.blocks) } : null,
 		strings: stringsFrom(nodes),
 		live: true
 	};
@@ -161,8 +189,11 @@ export const content = async (fetcher = fetch) => {
 		const value = shape((await response.json()).data ?? []);
 		cache = { at: now, value };
 		return value;
-	} catch {
-		// Serve a stale copy over no copy, and the bundled copy over nothing.
+	} catch (error) {
+		// Serve a stale copy over no copy, and the bundled copy over nothing — but
+		// say so. A wall this quiet hides a broken reader behind a site that still
+		// looks fine.
+		console.error('[cms] falling back:', error);
 		return cache.value ?? baked();
 	}
 };

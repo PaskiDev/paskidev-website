@@ -90,16 +90,20 @@
 
 	.rows li {
 		display: grid;
-		grid-template-columns: 8.5rem minmax(0, 1fr) 3.5rem;
+		grid-template-columns: 8.5rem minmax(0, 1fr) 4rem 5rem;
 		gap: 1rem;
 		align-items: baseline;
 		padding: 0.7rem 0;
 		border-bottom: 1px solid var(--rule);
 	}
 
-	.rows .meta {
+	.rows .lang {
 		text-align: right;
-		line-height: 1.35;
+	}
+
+	.rows .priority {
+		grid-column: 4;
+		text-align: right;
 	}
 
 
@@ -110,7 +114,9 @@
 			gap: 0.15rem;
 		}
 
-		.rows .meta {
+		.rows .lang,
+		.rows .priority {
+			grid-column: auto;
 			text-align: left;
 		}
 	}

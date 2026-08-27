@@ -15,28 +15,46 @@
 <section>
 	<h2 class="section-head">{s['section.about']}</h2>
 
-	<div class="prose">
-		{#if data.about}
-			{#each data.about.body as paragraph, index (index)}
-				<p>{paragraph}</p>
+	{#if data.about}
+		<div class="doc">
+			{#each data.about.doc as node, index (index)}
+				{#if node.kind === 'heading'}
+					<h3 class="head">{node.text}</h3>
+				{:else if node.kind === 'paragraph'}
+					<p class="what">{node.text}</p>
+				{:else if node.items.every((item) => item.text.length <= 42)}
+					<!-- Short items are a set, not a sequence: set them on one line so
+					     the eye reads the group rather than counting the members. -->
+					<p class="set">
+						{#each node.items as item, at (at)}
+							{#if at > 0}<span class="sep">·</span>{/if}
+							{#if item.href}
+								<a class="link" href={item.href}>{item.text}</a>
+							{:else}<span>{item.text}</span>{/if}
+						{/each}
+					</p>
+				{:else}
+					<ul class="rows">
+						{#each node.items as item, at (at)}
+							<li>
+								{#if item.href}
+									<a class="link" href={item.href}>{item.text}</a>
+								{:else}{item.text}{/if}
+							</li>
+						{/each}
+					</ul>
+				{/if}
 			{/each}
-		{:else}
-		<p>
-			I am Pasqual Peñalver, a lead full stack developer in Barcelona. Most of what I build sits
-			underneath other people's software: database engines, version control, and the plumbing
-			that carries one to the other.
-		</p>
-		<p>
-			I work as part of Syrakon, a group of developers making tools for developers. The public
-			projects are listed under <a class="link" href="/work">work</a>; the problems they handed
-			me are under <a class="link" href="/notes">notes</a>.
-		</p>
-		<p>
-			Rust and Go for the engines, Elixir and Svelte for the parts people touch. I follow what AI
-			tooling is doing closely and use it where it earns its place.
-		</p>
-		{/if}
-	</div>
+		</div>
+	{:else}
+		<div class="doc">
+			<p class="what">
+				I am Pasqual Peñalver, a lead full stack developer in Barcelona. Most of what I build
+				sits underneath other people's software: database engines, version control, and the
+				plumbing that carries one to the other.
+			</p>
+		</div>
+	{/if}
 
 	<dl class="facts">
 		<div><dt class="meta">{s['about.role.label']}</dt><dd>{s['about.role.value']}</dd></div>
@@ -56,14 +74,41 @@
 		margin-top: 3.25rem;
 	}
 
-	.prose {
-		max-width: 62ch;
+	.doc {
+		max-width: 66ch;
 		margin-top: 1.4rem;
-		color: var(--dim);
 	}
 
-	.prose p + p {
+	.doc .what + .what {
 		margin-top: 1rem;
+	}
+
+	.head {
+		margin: 2rem 0 0.6rem;
+		color: var(--dim);
+		font-family: var(--mono);
+		font-size: 0.8125rem;
+		font-weight: 400;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+	}
+
+	.set {
+		color: var(--fg);
+	}
+
+	.sep {
+		margin: 0 0.35rem;
+		color: var(--rule-lit);
+	}
+
+	.doc .rows {
+		display: grid;
+		gap: 0.45rem;
+	}
+
+	.doc .rows li {
+		color: var(--dim);
 	}
 
 	.facts {

@@ -50,7 +50,7 @@
 
 	.rows li {
 		display: grid;
-		grid-template-columns: 8.5rem minmax(0, 1fr) 3.5rem;
+		grid-template-columns: 8.5rem minmax(0, 1fr) 4rem 5rem;
 		gap: 0.15rem 1rem;
 		align-items: baseline;
 		padding: 0.9rem 0;
@@ -64,12 +64,12 @@
 	/* Attention, stated on the row. The list is already sorted by it, so this
 	   only names what the order is already saying. */
 	.priority {
-		grid-column: 3;
+		grid-column: 4;
 		text-align: right;
 	}
 
 	.host {
-		grid-column: 2 / 4;
+		grid-column: 2 / 5;
 	}
 
 	@media (max-width: 34rem) {
@@ -77,7 +77,9 @@
 			grid-template-columns: minmax(0, 1fr);
 		}
 
-		.lang {
+		.lang,
+		.priority {
+			grid-column: auto;
 			text-align: left;
 		}
 
