@@ -40,7 +40,7 @@
 			<span class="mono">{item.name}</span>
 			{/if}
 			<p class="what">{item.line}</p>
-			<p class="meta">{item.lang}<br /><span class="priority">{s['work.priority.' + item.priority]}</span></p>
+			<p class="meta">{item.lang}<br /><span class="priority" data-priority={item.priority}>{s['work.priority.' + item.priority]}</span></p>
 			</li>
 		{/each}
 		</ul>
@@ -102,9 +102,7 @@
 		line-height: 1.35;
 	}
 
-	.priority {
-		color: var(--rule-lit);
-	}
+
 
 	@media (max-width: 34rem) {
 		.rows li {

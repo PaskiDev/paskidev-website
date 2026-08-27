@@ -23,7 +23,9 @@
 			{/if}
 			<p class="what">{item.line}</p>
 			<p class="meta lang">{item.lang}</p>
-			<p class="meta priority">{s['work.priority.' + item.priority]}</p>
+			<p class="meta priority" data-priority={item.priority}>
+				{s['work.priority.' + item.priority]}
+			</p>
 			{#if item.host}<p class="meta host">{item.host}</p>{/if}
 			</li>
 		{/each}
@@ -64,7 +66,6 @@
 	.priority {
 		grid-column: 3;
 		text-align: right;
-		color: var(--rule-lit);
 	}
 
 	.host {

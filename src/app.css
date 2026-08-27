@@ -11,6 +11,12 @@
 	--rule-lit: #343830;
 	--link: #93a886;
 
+	/* Priority is an ordered magnitude, so it gets one hue at three strengths
+	   rather than three hues. Contrast against --bg, measured: 9.3, 6.5, 4.8. */
+	--rank-focus: #a7bd97;
+	--rank-active: #8b9d7c;
+	--rank-side: #74856a;
+
 	--sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
 	--mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
@@ -131,6 +137,18 @@ a {
 	color: var(--dim);
 	font-family: var(--mono);
 	font-size: 0.8125rem;
+}
+
+[data-priority='focus'] {
+	color: var(--rank-focus);
+}
+
+[data-priority='active'] {
+	color: var(--rank-active);
+}
+
+[data-priority='side'] {
+	color: var(--rank-side);
 }
 
 /* The line that makes an entry an entry: the claim, quantified. */
