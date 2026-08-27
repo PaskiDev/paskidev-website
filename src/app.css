@@ -12,10 +12,13 @@
 	--link: #93a886;
 
 	/* Priority is an ordered magnitude, so it gets one hue at three strengths
-	   rather than three hues. Contrast against --bg, measured: 9.3, 6.5, 4.8. */
+	   rather than three hues. The quietest step is muted by dropping its
+	   saturation toward grey rather than its lightness: darker would have taken
+	   it under the readable floor, and it is still text. Contrast against --bg,
+	   measured: 9.3, 6.5, 4.7. */
 	--rank-focus: #a7bd97;
 	--rank-active: #8b9d7c;
-	--rank-side: #74856a;
+	--rank-side: #7c8177;
 
 	--sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
 	--mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
