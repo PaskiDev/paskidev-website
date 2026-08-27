@@ -32,18 +32,18 @@
 	{#each data.workGroups as group (group.key)}
 		<h3 class="group-head">{s['work.' + group.key]}</h3>
 		<ul class="rows">
-				{#each data.work as item (item.name)}
-					<li>
-						{#if item.host}
-							<a class="link mono" href="https://{item.host}">{item.name}</a>
-						{:else}
-							<span class="mono">{item.name}</span>
-						{/if}
-						<p class="what">{item.line}</p>
-						<p class="meta">{item.lang}</p>
-					</li>
-				{/each}
-	</ul>
+		{#each group.items as item (item.name)}
+			<li>
+			{#if item.host}
+			<a class="link mono" href="https://{item.host}">{item.name}</a>
+			{:else}
+			<span class="mono">{item.name}</span>
+			{/if}
+			<p class="what">{item.line}</p>
+			<p class="meta">{item.lang}</p>
+			</li>
+		{/each}
+		</ul>
 	{/each}
 </section>
 
