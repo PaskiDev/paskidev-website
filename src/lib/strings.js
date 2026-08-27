@@ -25,14 +25,6 @@ export const DEFAULTS = {
 	'notes.all': 'all notes',
 	'notes.back': 'back to notes',
 
-	'about.role.label': 'Role',
-	'about.role.value': 'Lead full stack developer',
-	'about.based.label': 'Based',
-	'about.based.value': 'Barcelona',
-	'about.stack.label': 'Stack',
-	'about.stack.value': 'Rust · Go · Elixir · Svelte',
-	'about.email.label': 'Email',
-	'about.email.value': 'public@paski.dev',
 
 	'login.title': 'Sign in',
 	'login.intro': 'No password. Put in your address and a one-time link comes back by email.',
