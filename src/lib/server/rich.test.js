@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { paragraphsOf, richOf } from './rich.js';
+import { paragraphsOf, readingTime, richOf } from './rich.js';
 
 const doc = (...content) => [{ type: 'rich_text', data: { doc: { content } } }];
 
@@ -69,5 +69,41 @@ describe('richOf', () => {
 describe('paragraphsOf', () => {
 	it('still flattens to text, for the callers that want a line each', () => {
 		expect(paragraphsOf(doc(heading('Head'), paragraph(text('Body'))))).toEqual(['Head', 'Body']);
+	});
+});
+
+describe('readingTime', () => {
+	const words = (n) => Array.from({ length: n }, (_, i) => `w${i}`).join(' ');
+
+	it('rounds up, so a short note is one minute rather than zero', () => {
+		expect(readingTime([{ kind: 'paragraph', text: 'three little words' }])).toBe(1);
+	});
+
+	it('counts at 200 words a minute', () => {
+		expect(readingTime([{ kind: 'paragraph', text: words(400) }])).toBe(2);
+		expect(readingTime([{ kind: 'paragraph', text: words(401) }])).toBe(3);
+	});
+
+	it('counts headings and list items too', () => {
+		const body = [
+			{ kind: 'heading', text: words(100) },
+			{ kind: 'list', items: [{ text: words(100), href: null }] }
+		];
+		expect(readingTime(body)).toBe(1);
+	});
+
+	it('does not count a code block — a table of figures is not read as prose', () => {
+		const body = [{ kind: 'paragraph', text: words(200) }, { kind: 'code', text: words(4000) }];
+		expect(readingTime(body)).toBe(1);
+	});
+
+	it('reads the baked vocabulary too: bare strings and { parts }', () => {
+		expect(readingTime([words(200)])).toBe(1);
+		expect(readingTime([{ parts: [words(100), { gated: words(100), role: 'admin' }] }])).toBe(1);
+	});
+
+	it('is zero for an empty body, so nothing is rendered for one', () => {
+		expect(readingTime([])).toBe(0);
+		expect(readingTime()).toBe(0);
 	});
 });

@@ -13,7 +13,7 @@
 </svelte:head>
 
 <article>
-	<p class="meta top">{note.tag}</p>
+	<p class="meta top">{note.tag}{#if note.readtime}{note.tag ? ' · ' : ''}{note.readtime} {s['notes.readtime']}{/if}</p>
 	<h2>{note.title}</h2>
 	{#if note.figures}<p class="figures">{note.figures}</p>{/if}
 

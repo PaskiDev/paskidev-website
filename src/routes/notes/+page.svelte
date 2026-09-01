@@ -20,7 +20,7 @@
 				<h3><a class="link" href="/notes/{note.slug}">{note.title}</a></h3>
 				<p class="what">{note.summary}</p>
 				{#if note.figures}<p class="figures">{note.figures}</p>{/if}
-				<p class="meta">{note.tag}</p>
+				<p class="meta">{note.tag}{#if note.readtime}{note.tag ? ' · ' : ''}{note.readtime} {s['notes.readtime']}{/if}</p>
 			</li>
 		{/each}
 	</ul>

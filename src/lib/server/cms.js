@@ -1,7 +1,7 @@
 import { env } from '$env/dynamic/private';
 import { NOTES as BAKED_NOTES, WORK as BAKED_WORK } from '$lib/content.js';
 import { DEFAULTS } from '$lib/strings.js';
-import { paragraphsOf, richOf } from './rich.js';
+import { paragraphsOf, readingTime, richOf } from './rich.js';
 
 // Content comes from the svitrio CMS of this tenant. Two rules shape everything
 // below:
@@ -68,6 +68,10 @@ const stringsFrom = (nodes) => {
 	return { ...DEFAULTS, ...written };
 };
 
+// The baked copy is a fallback for a dead CMS, so it has to carry every field
+// the templates read — a fallback that renders half a page is not one.
+const withReadtime = (notes) => notes.map((note) => ({ ...note, readtime: readingTime(note.body) }));
+
 const shape = (nodes) => {
 	// `kind: 'entry'` is what separates a piece of content from the page that
 	// holds it — the section landing pages carry the same source_path as their
@@ -78,16 +82,20 @@ const shape = (nodes) => {
 
 	const notes = newestBySlug(published.filter((n) => familyOf(n) === 'note'))
 		.sort((a, b) => (b.meta?.date ?? '').localeCompare(a.meta?.date ?? ''))
-		.map((node) => ({
-			slug: node.slug,
-			title: node.title,
-			tag: node.meta?.date ?? '',
-			summary: node.meta?.excerpt ?? '',
-			figures: node.meta?.figures ?? null,
+		.map((node) => {
 			// Notes keep their shape — headings, lists and code — so a long piece
 			// reads as sections rather than one flat ribbon of prose.
-			body: richOf(node.blocks)
-		}));
+			const body = richOf(node.blocks);
+			return {
+				slug: node.slug,
+				title: node.title,
+				tag: node.meta?.date ?? '',
+				summary: node.meta?.excerpt ?? '',
+				figures: node.meta?.figures ?? null,
+				body,
+				readtime: readingTime(body)
+			};
+		});
 
 	const work = newestBySlug(published.filter((n) => familyOf(n) === 'work'))
 		.sort((a, b) => rankOf(a) - rankOf(b) || byOrder(a, b))
@@ -113,7 +121,7 @@ const shape = (nodes) => {
 		)[0] ?? null;
 
 	return {
-		notes: notes.length ? notes : BAKED_NOTES,
+		notes: notes.length ? notes : withReadtime(BAKED_NOTES),
 		work: work.length ? work : BAKED_WORK,
 		workGroups: workGroups.length
 			? workGroups
@@ -125,7 +133,7 @@ const shape = (nodes) => {
 };
 
 const baked = () => ({
-	notes: BAKED_NOTES,
+	notes: withReadtime(BAKED_NOTES),
 	work: BAKED_WORK,
 	workGroups: [{ key: 'personal', items: BAKED_WORK }],
 	about: null,
