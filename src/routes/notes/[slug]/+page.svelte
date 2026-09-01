@@ -62,10 +62,6 @@
 		margin-top: 1.8rem;
 	}
 
-	.body p + p {
-		margin-top: 1rem;
-	}
-
 	.hidden-note {
 		margin-top: 1.4rem;
 		color: var(--dim);

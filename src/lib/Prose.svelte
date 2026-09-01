@@ -1,25 +1,94 @@
 <script>
 	// Renders a redacted body. A hidden passage arrives here as a length and a
 	// rung — never as text — so there is nothing for the bar to leak.
+	//
+	// Every block carries a `kind`; only a paragraph carries `parts`, which is
+	// the only place a redaction can appear.
 	let { blocks } = $props();
 </script>
 
 {#each blocks as block, index (index)}
-	<p>
-		{#each block.parts as part, at (at)}
-			{#if typeof part === 'string'}{part}{:else}<span
-					class="redacted"
-					style="--chars: {part.redacted}"
-					title="Redacted — {part.role} and above"
-					aria-label="Redacted passage, {part.role} and above">&nbsp;</span
-				>{/if}
-		{/each}
-	</p>
+	{#if block.kind === 'heading'}
+		<h3>{block.text}</h3>
+	{:else if block.kind === 'list'}
+		<ul>
+			{#each block.items as item, at (at)}
+				<li>
+					{#if item.href}<a class="link" href={item.href}>{item.text}</a>{:else}{item.text}{/if}
+				</li>
+			{/each}
+		</ul>
+	{:else if block.kind === 'code'}
+		<pre><code>{block.text}</code></pre>
+	{:else}
+		<p>
+			{#each block.parts ?? [] as part, at (at)}
+				{#if typeof part === 'string'}{part}{:else}<span
+						class="redacted"
+						style="--chars: {part.redacted}"
+						title="Redacted — {part.role} and above"
+						aria-label="Redacted passage, {part.role} and above">&nbsp;</span
+					>{/if}
+			{/each}
+		</p>
+	{/if}
 {/each}
 
 <style>
 	p + p {
 		margin-top: 1rem;
+	}
+
+	/* A section head is a rule with a label on it, not a big word: the site has
+	   no large type anywhere and a note is not the place to start. */
+	h3 {
+		margin-top: 2.2rem;
+		padding-top: 0.9rem;
+		border-top: 1px solid var(--rule);
+		font-family: var(--mono);
+		font-size: 0.8rem;
+		font-weight: 500;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--dim);
+	}
+
+	h3 + p {
+		margin-top: 0.9rem;
+	}
+
+	ul {
+		margin-top: 1rem;
+		padding-left: 1.1rem;
+		list-style: none;
+	}
+
+	li {
+		position: relative;
+		margin-top: 0.45rem;
+	}
+
+	li::before {
+		position: absolute;
+		left: -1.1rem;
+		content: '—';
+		color: var(--dim);
+	}
+
+	/* A rule down the side, not a box: the site draws with rules everywhere
+	   else and a filled panel would be the only card on the page. */
+	pre {
+		margin-top: 1rem;
+		padding: 0.15rem 0 0.15rem 1rem;
+		overflow-x: auto;
+		border-left: 1px solid var(--rule-lit);
+	}
+
+	code {
+		font-family: var(--mono);
+		font-size: 0.8rem;
+		line-height: 1.65;
+		white-space: pre;
 	}
 
 	.redacted {

@@ -1,6 +1,7 @@
 import { env } from '$env/dynamic/private';
 import { NOTES as BAKED_NOTES, WORK as BAKED_WORK } from '$lib/content.js';
 import { DEFAULTS } from '$lib/strings.js';
+import { paragraphsOf, richOf } from './rich.js';
 
 // Content comes from the svitrio CMS of this tenant. Two rules shape everything
 // below:
@@ -17,51 +18,6 @@ const TTL = 30_000;
 const TIMEOUT = 2_000;
 
 let cache = { at: 0, value: null };
-
-// The blocks are TipTap documents. The site sets prose as plain paragraphs, so
-// the tree is flattened to the text of its top-level blocks and nothing else.
-const textOf = (node) => {
-	if (typeof node?.text === 'string') return node.text;
-	if (!Array.isArray(node?.content)) return '';
-	return node.content.map(textOf).join('');
-};
-
-const paragraphsOf = (blocks = []) =>
-	blocks
-		.filter((block) => block.type === 'rich_text')
-		.flatMap((block) => block.data?.doc?.content ?? [])
-		.filter((node) => node.type === 'paragraph' || node.type === 'heading')
-		.map(textOf)
-		.map((line) => line.trim())
-		.filter(Boolean);
-
-// The about page is not a stack of paragraphs: it is headings with lists under
-// them, and flattening it dropped every list on the floor. This keeps the shape
-// and the links, and leaves how to set a list to the template.
-const inlineOf = (node) => {
-	const link = (node.marks ?? []).find((mark) => mark.type === 'link');
-	return { text: textOf(node), href: link?.attrs?.href ?? null };
-};
-
-const itemsOf = (list) =>
-	(list.content ?? [])
-		.flatMap((item) => item.content ?? [])
-		.flatMap((paragraph) => paragraph.content ?? [])
-		.map(inlineOf)
-		.filter((part) => part.text.trim());
-
-const richOf = (blocks = []) =>
-	blocks
-		.filter((block) => block.type === 'rich_text')
-		.flatMap((block) => block.data?.doc?.content ?? [])
-		.map((node) => {
-			if (node.type === 'heading') return { kind: 'heading', text: textOf(node) };
-			if (node.type === 'paragraph') return { kind: 'paragraph', text: textOf(node) };
-			if (node.type === 'bulletList' || node.type === 'orderedList')
-				return { kind: 'list', items: itemsOf(node) };
-			return null;
-		})
-		.filter((node) => node && (node.text?.trim() || node.items?.length));
 
 // What a node is, said outright in `meta.family`. Nodes imported from the React
 // site predate that field, so `source_path` — which records where their copy
@@ -128,7 +84,9 @@ const shape = (nodes) => {
 			tag: node.meta?.date ?? '',
 			summary: node.meta?.excerpt ?? '',
 			figures: node.meta?.figures ?? null,
-			body: paragraphsOf(node.blocks)
+			// Notes keep their shape — headings, lists and code — so a long piece
+			// reads as sections rather than one flat ribbon of prose.
+			body: richOf(node.blocks)
 		}));
 
 	const work = newestBySlug(published.filter((n) => familyOf(n) === 'work'))
