@@ -26,18 +26,22 @@
 </script>
 
 <div class="page">
-	<header>
+	<header class:signage={atHome} class:bar={!atHome} class:pane={!atHome}>
 		{#if atHome}
 			<h1>{s['site.name']}</h1>
 			<p class="sub">{s['site.tagline']}</p>
-			<p class="stack">{s['site.stack']}</p>
+			<p class="stack mono">{s['site.stack']}</p>
 		{:else}
-			<a class="back mono" href="/">{s['site.name']}</a>
+			<a class="back" href="/">{s['site.name']}</a>
 		{/if}
 
-		<nav class="mono">
+		<nav>
 			{#each NAV as item (item.href)}
-				<a href={item.href} aria-current={page.url.pathname.startsWith(item.href) ? 'page' : undefined}>
+				<a
+					class="pill"
+					href={item.href}
+					aria-current={page.url.pathname.startsWith(item.href) ? 'page' : undefined}
+				>
 					{item.label}
 				</a>
 			{/each}
@@ -62,52 +66,114 @@
 		padding: clamp(3rem, 10vh, 5rem) var(--gutter) 4rem;
 	}
 
-	h1 {
-		font-size: 1rem;
+	/* On the front page the header is signage with real air around it: the void
+	   register. No glass — glass is for the interface, and this is a sign. */
+	.signage h1 {
+		font-size: 2.75rem;
 		font-weight: 600;
+		letter-spacing: 0.14em;
+		line-height: 1.05;
+		text-transform: uppercase;
 	}
 
-	.sub {
-		margin-top: 0.15rem;
+	.signage .sub {
+		margin-top: 1.1rem;
+		max-width: 46ch;
 		color: var(--dim);
 	}
 
-	.stack {
+	.signage .stack {
 		margin-top: 0.5rem;
 		color: var(--dim);
-		font-family: var(--mono);
-		font-size: 0.8125rem;
-		letter-spacing: 0.02em;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.signage nav {
+		margin-top: 2.6rem;
+	}
+
+	/* Everywhere else that same header is the way back, and it follows the
+	   reader down the page. */
+	.bar {
+		position: sticky;
+		top: 0;
+		z-index: 2;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem 1rem;
+		align-items: center;
+		justify-content: space-between;
+		margin: 0 calc(var(--gutter) * -0.5);
+		padding: 0.7rem calc(var(--gutter) * 0.5);
 	}
 
 	.back {
 		color: var(--fg);
+		font-size: 0.8125rem;
+		font-weight: 500;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
 	}
 
 	.back:hover {
-		color: var(--link);
+		color: var(--act);
 	}
 
 	nav {
 		display: flex;
-		gap: 1.25rem;
-		margin-top: 1.4rem;
+		flex-wrap: wrap;
+		gap: 0.35rem;
+		align-items: center;
 	}
 
-	nav a,
+	/* Glossy pills: the Aero half of the fusion, sized so they read as controls
+	   rather than as buttons shouting for a click. */
+	.pill,
 	nav :global(.theme) {
+		position: relative;
+		padding: 0.3rem 0.65rem;
+		border: 1px solid transparent;
+		border-radius: 999px;
 		color: var(--dim);
-		transition: color 120ms linear;
+		font-family: var(--sans);
+		font-size: 0.8125rem;
+		letter-spacing: 0.06em;
+		transition:
+			color 120ms linear,
+			background-color 120ms linear,
+			border-color 120ms linear;
+	}
+
+	.pill:hover,
+	nav :global(.theme:hover) {
+		background: var(--glass);
+		border-color: var(--glass-edge);
+		box-shadow: inset 0 1px 0 var(--glass-edge);
+		color: var(--act);
+	}
+
+	/* The current route carries a 2px mark beneath it, not a colour change: the
+	   colour is spoken for. */
+	.pill[aria-current='page'] {
+		color: var(--fg);
+	}
+
+	.pill[aria-current='page']::after {
+		content: '';
+		position: absolute;
+		inset: auto 0.65rem -1px 0.65rem;
+		height: 2px;
+		background: var(--act-lit);
 	}
 
 	nav :global(.theme) {
-		padding: 0;
-		border: 0;
 		background: none;
-		font: inherit;
 		cursor: pointer;
 	}
 
+	/* The dot states which of the three modes is live by its fill: hollow for
+	   system, half for light, solid for dark. */
 	nav :global(.theme::before) {
 		content: '';
 		display: inline-block;
@@ -117,19 +183,20 @@
 		border: 1px solid currentColor;
 		border-radius: 50%;
 		vertical-align: baseline;
+		background: linear-gradient(to right, currentColor 50%, transparent 50%);
 	}
 
-	nav :global(.theme:hover) {
-		color: var(--link);
+	:global(:root:not([data-theme])) nav :global(.theme::before) {
+		background: none;
 	}
 
-	nav a:hover,
-	nav a[aria-current='page'] {
-		color: var(--link);
+	:global(:root[data-theme='dark']) nav :global(.theme::before) {
+		background: currentColor;
 	}
 
 	footer {
 		display: flex;
+		flex-wrap: wrap;
 		gap: 1.25rem;
 		margin-top: 3.25rem;
 		padding-top: 1.1rem;
@@ -138,6 +205,6 @@
 	}
 
 	footer a:hover {
-		color: var(--link);
+		color: var(--act);
 	}
 </style>
