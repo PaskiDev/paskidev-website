@@ -16,7 +16,7 @@
 
 <li class="row lit" class:pane={glass}>
 	{#if index !== null}
-		<span class="count mono">{String(index).padStart(2, '0')}</span>
+		<span class="count mono" aria-hidden="true">{String(index).padStart(2, '0')}</span>
 	{/if}
 	<h3 class="title"><a class="link" href="/notes/{note.slug}">{note.title}</a></h3>
 	<p class="what">{note.summary}</p>
@@ -26,7 +26,7 @@
 
 <style>
 	.row {
-		padding: 1.4rem 0 1.4rem 1rem;
+		padding: 1.4rem 0 1.4rem var(--rail);
 		border-bottom: 1px solid var(--rule);
 	}
 
@@ -35,6 +35,7 @@
 	.row.pane {
 		padding: 1.3rem 1.2rem;
 		border-bottom: 0;
+		border-radius: 0 10px 10px 0;
 	}
 
 	.count {

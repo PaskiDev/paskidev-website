@@ -106,6 +106,16 @@
 		justify-content: space-between;
 		margin: 0 calc(var(--gutter) * -0.5);
 		padding: 0.7rem calc(var(--gutter) * 0.5);
+		border-radius: 0 0 10px 10px;
+		background:
+			linear-gradient(var(--glass), var(--glass)),
+			color-mix(in srgb, var(--bg) 85%, transparent);
+	}
+
+	@supports not (backdrop-filter: blur(1px)) {
+		.bar {
+			background: var(--surface);
+		}
 	}
 
 	.back {
@@ -114,6 +124,7 @@
 		font-weight: 500;
 		letter-spacing: 0.12em;
 		text-transform: uppercase;
+		transition: color 120ms linear;
 	}
 
 	.back:hover {
@@ -145,6 +156,12 @@
 			border-color 120ms linear;
 	}
 
+	/* The current route is told by a 2px mark beneath it, not a colour change.
+	   This sits above :hover so hover still wins on the page you are on. */
+	.pill[aria-current='page'] {
+		color: var(--fg);
+	}
+
 	.pill:hover,
 	nav :global(.theme:hover) {
 		background: var(--glass);
@@ -153,12 +170,7 @@
 		color: var(--act);
 	}
 
-	/* The current route carries a 2px mark beneath it, not a colour change: the
-	   colour is spoken for. */
-	.pill[aria-current='page'] {
-		color: var(--fg);
-	}
-
+	/* The mark itself. */
 	.pill[aria-current='page']::after {
 		content: '';
 		position: absolute;

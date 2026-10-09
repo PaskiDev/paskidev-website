@@ -113,7 +113,9 @@ describe('material', () => {
 	});
 
 	it('lights the runner rule in the signage red', () => {
-		expect(blockAfter('.lit::before')).toContain('var(--act-lit)');
+		// Leading newline: the reduced-motion block also holds a `.lit::before`, but
+		// only the definition starts a line with it at column zero.
+		expect(blockAfter('\n.lit::before {')).toContain('var(--act-lit)');
 	});
 
 	it('switches the motion off when the reader asks for less', () => {
@@ -141,6 +143,18 @@ describe('material', () => {
 		const selection = blockAfter('::selection');
 		expect(selection).toContain('var(--act)');
 		expect(selection).not.toContain('var(--act-lit)');
+	});
+
+	// The spine rule of the whole skin: red marks what the reader can act on.
+	// A heading is not an action and neither is a state, so these two files must
+	// not reach for the action colour at all. This rule leaked twice while the
+	// skin was being built, both times caught by eye rather than by the suite.
+	it.each([
+		['../lib/Signal.svelte', 'a heading is not an action'],
+		['../routes/work/+page.svelte', 'a priority is a state, not an action']
+	])('keeps the action red out of %s', (where) => {
+		const source = readFileSync(fileURLToPath(new URL(where, import.meta.url)), 'utf8');
+		expect(source).not.toContain('var(--act');
 	});
 
 	it('has retired section-head, which Signal replaced', () => {
