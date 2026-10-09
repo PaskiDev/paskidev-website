@@ -1,25 +1,39 @@
 /*
- * Documentation, not a landing page. Small type, tight leading, one column,
- * hairlines instead of boxes, and numbers set in mono so they line up. Nothing
- * here is sized to persuade — it is sized to be read and scanned.
+ * The operating system of a city of glass. Matte white concrete, large flat
+ * planes, hard-edged geometry and thin uppercase signage from Mirror's Edge;
+ * frosted glass, a gloss highlight and a 1px bevel from Frutiger Aero. Red is
+ * reserved for what you can act on, and appears nowhere else — that rule is
+ * what keeps the skin from turning into decoration.
  */
 /* Light is the base and dark is the override, in three states: no data-theme
  * follows the system, and an explicit one wins in either direction. Every token
  * is defined on bare :root, so nothing can end up undefined in a mode whose
- * block does not mention it. */
+ * block does not mention it. src/lib/palette.test.js enforces that, and every
+ * contrast ratio annotated below. */
 :root {
-	--bg: #f4f5f2;
-	--fg: #1b1e19;
-	--dim: #5f665b;
-	--rule: #dfe2db;
-	--rule-lit: #c6cbc0;
-	--link: #4a5a41;
+	--bg: #f3f4f1;
+	--surface: #ffffff;
+	--fg: #16181a;
+	--dim: #5c6166;
+	--rule: #dfe1dc;
+	--rule-lit: #c9ccc5;
 
-	--rank-focus: #3f5233;
-	--rank-active: #5b6a50;
-	--rank-side: #6b6f66;
+	/* Two reds. #e8402a is the red the game lights its world with, and it fails
+	   as text on a white ground at 3.66; --act is the text and link red, --act-lit
+	   is the signage red for 2px rules, marks and fills, where the floor for a
+	   non-text component is 3.0. */
+	--act: #cc3019;
+	--act-lit: #e8402a;
+	--act-ink: #ffffff;
 
-	--sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+	--glass: rgb(255 255 255 / 0.55);
+	--glass-edge: rgb(255 255 255 / 0.92);
+
+	--rank-focus: #2a2e33;
+	--rank-active: #5c6166;
+	--rank-side: #686e75;
+
+	--sans: 'Barlow', system-ui, -apple-system, sans-serif;
 	--mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
 	--column: 44rem;
@@ -29,36 +43,55 @@
 }
 
 /* Contrast against each ground, measured rather than judged.
-   dark  — text 12.6, dim 5.2, link 7.2, ranks 9.3 / 6.5 / 4.7
-   light — text 15.4, dim 5.4, link 6.8, ranks 7.8 / 5.3 / 4.7 */
+   light — fg 16.12, dim 5.67, act 4.75, act-lit 3.66 (component),
+           ranks 12.38 / 5.67 / 4.67, act-ink 5.24 on --act
+   dark  — fg 15.08, dim 5.79, act 5.56, ranks 12.72 / 7.05 / 5.85,
+           act-ink 5.32 on --act
+   dark, on the pane ground #232424 — fg 12.62, dim 4.84, act 4.65,
+           ranks 5.90 / 4.89. That last column is why --rank-side is #8b9198
+           and not the #787e85 that bare ground alone would have allowed. */
 @media (prefers-color-scheme: dark) {
 	:root:not([data-theme='light']) {
-		--bg: #101211;
-		--fg: #d8dbd6;
-		--dim: #7e847c;
-		--rule: #23261f;
-		--rule-lit: #343830;
-		--link: #93a886;
+		--bg: #121314;
+		--surface: #1a1c1e;
+		--fg: #e6e8e4;
+		--dim: #8b9097;
+		--rule: #24262a;
+		--rule-lit: #33363b;
 
-		--rank-focus: #a7bd97;
-		--rank-active: #8b9d7c;
-		--rank-side: #7c8177;
+		--act: #ff4a32;
+		--act-lit: #ff4a32;
+		--act-ink: #16181a;
+
+		--glass: rgb(255 255 255 / 0.07);
+		--glass-edge: rgb(255 255 255 / 0.14);
+
+		--rank-focus: #d2d6d9;
+		--rank-active: #9aa0a7;
+		--rank-side: #8b9198;
 
 		color-scheme: dark;
 	}
 }
 
 :root[data-theme='dark'] {
-	--bg: #101211;
-	--fg: #d8dbd6;
-	--dim: #7e847c;
-	--rule: #23261f;
-	--rule-lit: #343830;
-	--link: #93a886;
+	--bg: #121314;
+	--surface: #1a1c1e;
+	--fg: #e6e8e4;
+	--dim: #8b9097;
+	--rule: #24262a;
+	--rule-lit: #33363b;
 
-	--rank-focus: #a7bd97;
-	--rank-active: #8b9d7c;
-	--rank-side: #7c8177;
+	--act: #ff4a32;
+	--act-lit: #ff4a32;
+	--act-ink: #16181a;
+
+	--glass: rgb(255 255 255 / 0.07);
+	--glass-edge: rgb(255 255 255 / 0.14);
+
+	--rank-focus: #d2d6d9;
+	--rank-active: #9aa0a7;
+	--rank-side: #8b9198;
 
 	color-scheme: dark;
 }
