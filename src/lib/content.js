@@ -45,13 +45,47 @@ export const NOTES = [
 ];
 
 // Public and live. Descriptions want your own words — `inro` especially.
+//
+// `priority` is not decoration: it sorts the list, and the front page shows only
+// the `focus` items. It is carried here too because the CMS is allowed to be
+// down, and a fallback that renders half a page is not one.
 export const WORK = [
-	{ name: 'arkeion', line: 'Versioned, audited database engine', lang: 'Rust', host: 'arkeion.tech' },
-	{ name: 'svitrio', line: 'Multi-tenant business platform', lang: 'Go', host: 'svitrio.com' },
-	{ name: 'quota', line: 'Usage-based billing and quotas', lang: 'Go', host: 'quota.at' },
-	{ name: 'inro', line: 'Engine', lang: 'Rust', host: 'inro.syrakon.com' },
-	{ name: 'rumb', line: 'Logbook of a browser being built', lang: '—', host: 'rumb.net' },
-	{ name: 'ai.paski.dev', line: 'Model catalogue', lang: '—', host: 'ai.paski.dev' }
+	{
+		name: 'arkeion',
+		line: 'Versioned, audited database engine',
+		lang: 'Rust',
+		host: 'arkeion.tech',
+		priority: 'focus'
+	},
+	{
+		name: 'svitrio',
+		line: 'Multi-tenant business platform',
+		lang: 'Go',
+		host: 'svitrio.com',
+		priority: 'focus'
+	},
+	{
+		name: 'quota',
+		line: 'Usage-based billing and quotas',
+		lang: 'Go',
+		host: 'quota.at',
+		priority: 'active'
+	},
+	{ name: 'inro', line: 'Engine', lang: 'Rust', host: 'inro.syrakon.com', priority: 'active' },
+	{
+		name: 'rumb',
+		line: 'Logbook of a browser being built',
+		lang: '—',
+		host: 'rumb.net',
+		priority: 'side'
+	},
+	{
+		name: 'ai.paski.dev',
+		line: 'Model catalogue',
+		lang: '—',
+		host: 'ai.paski.dev',
+		priority: 'side'
+	}
 ];
 
 export const noteBySlug = (slug) => NOTES.find((note) => note.slug === slug);

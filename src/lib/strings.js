@@ -27,6 +27,7 @@ export const DEFAULTS = {
 	'work.priority.side': 'side',
 	'section.about': 'About me',
 	'notes.all': 'all notes',
+	'work.all': 'all work',
 	'notes.readtime': 'min read',
 	'notes.back': 'back to notes',
 
