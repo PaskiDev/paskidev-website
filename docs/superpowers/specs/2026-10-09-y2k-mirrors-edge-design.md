@@ -257,7 +257,7 @@ Class names are kept so that a rename does not touch seven routes for nothing.
 | `.figures` | mono on `--fg`, weight 500 |
 | `.link` | 1px `--rule-lit` underline; hover and focus take `--act` on both text and rule |
 | `.section-head` | removed; `Signal.svelte` takes its place, which is the one rename worth touching seven routes for |
-| `[data-priority]` | the three ink weights, plus a 6px square in `::before` whose fill steps: solid, half, hollow |
+| `[data-priority]` | moves out of `app.css` into `/work`'s scoped block, since `/work` is its only consumer. It becomes the three ink weights plus a 6px square in `::before` whose fill steps: solid, half, hollow |
 
 ### Why priority is not red
 
@@ -296,6 +296,19 @@ link to `/work` for the rest. **This moves content.** The front page carries the
 full grouped table today. Nothing is deleted; the table lives at `/work`, which
 is the page that exists for it. If the full table is wanted on the front page as
 well, that is a one-line revert of this decision.
+
+#### The baked fallback has no priority
+
+Condensing the front page to the `focus` items exposes a latent bug. `BAKED_WORK`
+in `src/lib/content.js` carries no `priority` field, and `src/lib/server/cms.js`
+only assigns one to nodes that came from the CMS. So with the CMS down, `/work`
+renders `work.priority.undefined` — the string map falls through to the key
+itself — and a front page filtered on `focus` would render an empty section.
+
+`cms.js:70-71` already states the rule this breaks: a fallback that renders half
+a page is not one. So every `BAKED_WORK` entry gains a `priority`, and the front
+page falls back to the first three work items if nothing carries `focus`. A new
+`work.all` key is added to `DEFAULTS` for the link to `/work`.
 
 ### `/notes`
 
