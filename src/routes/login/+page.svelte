@@ -1,5 +1,6 @@
 <script>
 	import { enhance } from '$app/forms';
+	import Signal from '$lib/Signal.svelte';
 	import { t } from '$lib/strings.js';
 
 	let { data, form } = $props();
@@ -13,15 +14,15 @@
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
-<section>
-	<h2 class="section-head">{s['login.title']}</h2>
+<section class="enter">
+	<Signal label={s['login.title']} />
 
 	{#if data.customer}
 		<p class="what intro">
 			{s['login.signedInAs']} <span class="figures">{data.customer.email}</span>.
 		</p>
 		<form method="POST" action="/logout" class="out">
-			<button class="button" type="submit">{s['login.signout']}</button>
+			<button class="button quiet" type="submit">{s['login.signout']}</button>
 		</form>
 	{:else if form?.sent}
 		<p class="what intro">
@@ -33,6 +34,7 @@
 		</p>
 
 		<form
+			class="pane"
 			method="POST"
 			use:enhance={() => {
 				pending = true;
@@ -79,48 +81,75 @@
 		margin-top: 1.6rem;
 	}
 
+	form.pane {
+		padding: 1.2rem;
+	}
+
 	label {
 		color: var(--dim);
 	}
 
+	/* The inner gloss is the Aero half: a 1px highlight along the top edge of
+	   the well, which is what makes a field look recessed. */
 	input {
 		height: 2.4rem;
 		padding: 0 0.6rem;
-		background: transparent;
+		background: var(--surface);
 		border: 1px solid var(--rule-lit);
+		border-radius: 6px;
+		box-shadow: inset 0 1px 0 rgb(0 0 0 / 0.05);
 		color: var(--fg);
 		font-family: var(--mono);
 		font-size: 0.8125rem;
 	}
 
 	input:focus {
-		border-color: var(--link);
+		border-color: var(--act);
 		outline: none;
 	}
 
+	/* The one filled action on the site. Measured: 5.24 in light, 5.32 in dark. */
 	.button {
 		justify-self: start;
 		height: 2.4rem;
-		padding: 0 0.9rem;
-		background: transparent;
-		border: 1px solid var(--rule-lit);
-		color: var(--fg);
-		font-family: var(--mono);
+		padding: 0 1.1rem;
+		background: var(--act);
+		border: 1px solid var(--act);
+		border-radius: 999px;
+		box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25);
+		color: var(--act-ink);
+		font-family: var(--sans);
 		font-size: 0.8125rem;
+		font-weight: 500;
+		letter-spacing: 0.06em;
 		cursor: pointer;
 		transition:
-			color 120ms linear,
-			border-color 120ms linear;
+			filter 120ms linear,
+			opacity 120ms linear;
 	}
 
 	.button:hover:not(:disabled) {
-		color: var(--link);
-		border-color: var(--link);
+		filter: brightness(1.08);
 	}
 
 	.button:disabled {
-		color: var(--dim);
+		opacity: 0.55;
 		cursor: default;
+	}
+
+	/* Signing out is not the primary action on this page, so it stays an
+	   outline and leaves the fill to the thing that matters. */
+	.button.quiet {
+		background: none;
+		border-color: var(--rule-lit);
+		box-shadow: none;
+		color: var(--fg);
+	}
+
+	.button.quiet:hover:not(:disabled) {
+		border-color: var(--act);
+		color: var(--act);
+		filter: none;
 	}
 
 	.out {
