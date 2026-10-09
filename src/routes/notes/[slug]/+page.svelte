@@ -12,7 +12,7 @@
 	<meta name="description" content={note.summary} />
 </svelte:head>
 
-<article>
+<article class="enter">
 	<p class="meta top">{note.tag}{#if note.readtime}{note.tag ? ' · ' : ''}{note.readtime} {s['notes.readtime']}{/if}</p>
 	<h2>{note.title}</h2>
 	{#if note.figures}<p class="figures">{note.figures}</p>{/if}
@@ -22,7 +22,8 @@
 	</div>
 
 	{#if data.hidden}
-		<p class="hidden-note mono">
+		<!-- This one carries an action, so it gets glass and a red rule. -->
+		<p class="hidden-note pane mono" role="note">
 			{data.hidden}
 			{data.hidden === 1 ? s['redacted.one'] : s['redacted.many']}
 			{s['redacted.needs']}
@@ -36,7 +37,7 @@
 
 <style>
 	article {
-		margin-top: 3.25rem;
+		margin-top: 2.6rem;
 		padding-top: 1.6rem;
 		border-top: 1px solid var(--rule);
 	}
@@ -47,10 +48,11 @@
 
 	h2 {
 		max-width: 34ch;
-		font-size: 1.3rem;
+		font-family: var(--sans);
+		font-size: 1.5rem;
 		font-weight: 500;
 		line-height: 1.28;
-		letter-spacing: -0.015em;
+		letter-spacing: 0.01em;
 	}
 
 	.figures {
@@ -63,7 +65,9 @@
 	}
 
 	.hidden-note {
-		margin-top: 1.4rem;
+		margin-top: 1.6rem;
+		padding: 0.9rem 1rem;
+		border-left: 2px solid var(--act-lit);
 		color: var(--dim);
 	}
 

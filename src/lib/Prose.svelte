@@ -39,16 +39,17 @@
 		margin-top: 1rem;
 	}
 
-	/* A section head is a rule with a label on it, not a big word: the site has
-	   no large type anywhere and a note is not the place to start. */
+	/* A section head is a rule with a label on it, not a big word: the body of
+	   a note is document, and the signage scale belongs to the furniture around
+	   it. */
 	h3 {
 		margin-top: 2.2rem;
 		padding-top: 0.9rem;
 		border-top: 1px solid var(--rule);
-		font-family: var(--mono);
-		font-size: 0.8rem;
+		font-family: var(--sans);
+		font-size: 0.75rem;
 		font-weight: 500;
-		letter-spacing: 0.04em;
+		letter-spacing: 0.14em;
 		text-transform: uppercase;
 		color: var(--dim);
 	}
@@ -75,8 +76,8 @@
 		color: var(--dim);
 	}
 
-	/* A rule down the side, not a box: the site draws with rules everywhere
-	   else and a filled panel would be the only card on the page. */
+	/* A rule down the side, not a panel. Glass is the interface and the hairline
+	   is the document — inside a note the hairline wins, every time. */
 	pre {
 		margin-top: 1rem;
 		padding: 0.15rem 0 0.15rem 1rem;
