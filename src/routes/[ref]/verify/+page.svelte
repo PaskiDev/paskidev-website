@@ -1,4 +1,6 @@
 <script>
+	import Signal from '$lib/Signal.svelte';
+
 	let { data } = $props();
 
 	const s = $derived(data.strings);
@@ -9,8 +11,8 @@
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
-<section>
-	<h2 class="section-head">{s['login.title']}</h2>
+<section class="enter">
+	<Signal label={s['login.title']} />
 	<p class="what intro">{data.problem}</p>
 	<p class="mono again"><a class="link" href="/login">{s['verify.again']}</a></p>
 </section>

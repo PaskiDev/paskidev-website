@@ -1,4 +1,5 @@
 <script>
+	import Signal from '$lib/Signal.svelte';
 	let { data } = $props();
 
 	const s = $derived(data.strings);
@@ -46,7 +47,7 @@
 </svelte:head>
 
 <section>
-	<h2 class="section-head">{s['section.about']}</h2>
+	<Signal label={s['section.about']} />
 
 	<div class="intro">
 		{#each sections.intro as node, index (index)}
@@ -128,11 +129,11 @@
 	}
 
 	.label {
-		font-family: var(--mono);
-		font-size: 0.8125rem;
-		font-weight: 400;
-		letter-spacing: 0.1em;
-		text-transform: lowercase;
+		font-family: var(--sans);
+		font-size: 0.75rem;
+		font-weight: 500;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
 		color: var(--dim);
 	}
 
