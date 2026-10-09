@@ -266,23 +266,13 @@ a {
 
 /* ---------------------------------------------------------------------------
  * Shared furniture. These are used on every route, so they live here rather
- * than being copied into each page's scoped block.
+ * than being copied into each page's scoped block. The signage heading that
+ * used to live here is now src/lib/Signal.svelte.
  * ------------------------------------------------------------------------ */
 
 .mono {
 	font-family: var(--mono);
 	font-size: 0.8125rem;
-}
-
-/* Section headings: a label over a hairline, never a display size. */
-.section-head {
-	padding-bottom: 0.9rem;
-	border-bottom: 1px solid var(--rule);
-	color: var(--dim);
-	font-family: var(--mono);
-	font-size: 0.8125rem;
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
 }
 
 .what {
@@ -293,18 +283,6 @@ a {
 	color: var(--dim);
 	font-family: var(--mono);
 	font-size: 0.8125rem;
-}
-
-[data-priority='focus'] {
-	color: var(--rank-focus);
-}
-
-[data-priority='active'] {
-	color: var(--rank-active);
-}
-
-[data-priority='side'] {
-	color: var(--rank-side);
 }
 
 /* The line that makes an entry an entry: the claim, quantified. It is set in

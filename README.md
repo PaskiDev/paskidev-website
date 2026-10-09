@@ -1,117 +1,104 @@
-# paskidev.com
+# paski.dev
 
-Personal site of [PaskiDev](https://paski.dev). One page, no routing — a procedurally generated 3D solar system you can talk to via an in-page console, with frosted-glass side drawers for about / projects / devlog.
+Personal site of [PaskiDev](https://paski.dev) — notes on building database and
+version-control engines, the public work, and a subscriber wall applied on the
+server.
 
 ## Stack
 
-- **Runtime/build**: Bun, Vite 7
-- **UI**: React 19, Three.js, @react-three/fiber, @react-three/drei
-- **Content**: i18next (en, es, ja, ca, zh, ar, uk) with cookie-persisted language
-- **Server**: `Bun.serve` static + `bun:sqlite` visit counter
-- **Deploy**: Multi-stage Docker (bun builder + bun runtime, non-root, healthcheck)
+- **Framework**: SvelteKit 2, Svelte 5 with runes
+- **Runtime**: Node, via `@sveltejs/adapter-node`
+- **Type**: Barlow for signage and body, IBM Plex Mono for figures, both self-hosted through `@fontsource`
+- **Content**: the svitrio CMS Delivery API, with the copy baked into the bundle as a fallback
+- **Tests**: Vitest, rendering components through `svelte/server`
+- **Version control**: [`torii`](https://gitorii.com)
 
-## Features
+## Design
 
-- Procedural solar system: single / binary / tertiary / blackhole-less variants, neutron stars with particle jets, optional nebula
-- In-page glass console (toggle with `` ` `` / `º` / `Ctrl+\`) with command history
-- Side drawers for About me / Projects / Devlog (devlog has list + article view)
-- 7 languages with sliding language switcher and full RTL support for Arabic
-- Dynamic-year copyright, cookie notice, persistent visitor counter (total + today)
-- Auto-fit orthographic camera based on system extent
+The interface is specified in
+`docs/superpowers/specs/2026-10-09-y2k-mirrors-edge-design.md`: Mirror's Edge
+structure over Frutiger Aero material, with one rule above the rest — red means
+something you can act on, and appears nowhere else. `src/lib/palette.test.js`
+parses `src/app.css` and fails if any token drops below its contrast floor.
 
-## Console commands
+## Routes
 
-```
-help               show command list
-clear              clear log
-regenerate | new   new random system
-system <type>      single | binary | tertiary | random
-comet              spawn comet now
-lang <code>        en | es | ja | ca | zh | ar | uk
-status             current system info
-```
+| Route | What it is |
+| --- | --- |
+| `/` | The void register: three notes as glass panels, the focus projects, links onward |
+| `/notes` | Every note, at reading density |
+| `/notes/[slug]` | One note. Gated passages arrive as a length and a rung, never as text |
+| `/work` | The full table, grouped by owner and sorted by priority |
+| `/about` | Bands of the about document, with the roles as a timeline |
+| `/login` | Passwordless sign-in: an address in, a one-time link back |
+| `/[ref]/verify` | Where a sign-in link lands |
+
+## Content
+
+`src/lib/server/cms.js` reads the CMS under two rules: the CMS can never take
+the site down, so every read has a 2s timeout and falls back to the copy in
+`src/lib/content.js`; and the public Delivery API serves everything published,
+so nothing gated may ever be published — gated copy stays in draft.
 
 ## Local development
 
-Requires [Bun](https://bun.sh) ≥ 1.3.
+Requires Node 22 and pnpm 11.
 
 ```bash
-bun install
-bun run dev          # vite dev server on http://localhost:5173
+pnpm install
+pnpm dev          # vite dev server on http://localhost:5173
 ```
 
 Other scripts:
 
 ```bash
-bun run build        # production build → dist/
-bun run preview      # serve dist/ via vite
-bun run lint         # eslint
-bun run server.js    # production server (bun:sqlite + SPA fallback)
+pnpm test         # vitest, once
+pnpm check        # svelte-check against jsconfig.json
+pnpm build        # production build
+pnpm preview      # serve the build
+pnpm start        # node build/index.js
 ```
 
-## Production server
+To see the site behave as it does when the CMS is unreachable, point it at a
+dead address: `CMS_URL=http://127.0.0.1:1 pnpm dev`.
 
-`server.js` runs on Bun and:
+| Env var | Default | Purpose |
+| --- | --- | --- |
+| `CMS_URL` | `http://172.20.0.1:8100` | svitrio Delivery API base |
+| `CMS_PROJECT` | `web` | Which CMS project to read |
 
-- Serves `dist/` with SPA fallback to `index.html`
-- `Cache-Control: immutable` for `/assets/*`, `no-store` for `/index.html`
-- Path traversal guard via `safeJoin`
-- `POST /api/visit` — increments visitor counter, deduped per session cookie (30 min TTL)
-- `GET /api/stats` — `{ total, today }`
-- SQLite DB at `${DATA_DIR:-./data}/visits.db`
+## Version control
 
-Env vars:
+This repo uses [`torii`](https://gitorii.com), not `git`.
 
-| Name       | Default                | Purpose                       |
-| ---------- | ---------------------- | ----------------------------- |
-| `HOST`     | `0.0.0.0`              | bind address                  |
-| `PORT`     | `3001`                 | listen port                   |
-| `DATA_DIR` | `./data`               | SQLite directory              |
+```bash
+torii status                       # what changed
+torii save <paths> -m "message"    # commit the named files
+```
+
+## Content Security Policy
+
+The policy lives in `svelte.config.js` rather than in the edge config, so
+SvelteKit can hash its own inline bootstrap into it. Served from Caddy without
+that hash the browser refuses the script and the app never hydrates — which is
+invisible on a server-rendered site until you try to use anything interactive.
 
 ## Docker
 
-Multi-stage: builder uses `oven/bun:1-alpine` to install + build, runtime stage drops to non-root `app` user, declares `VOLUME /app/data`, and exposes `3001`.
+The `Dockerfile` builds in one stage and runs `node build/index.js` in a slim
+second one, listening on port 3001.
 
 ```bash
-docker compose up -d --build
+docker build -t paskidev-website .
+docker run --rm -p 3001:3001 paskidev-website
 ```
-
-Maps host `8080` to container `3001`. Visit data persists in named volume `paskidev_data`.
-
-## Project layout
-
-```
-src/
-├── components/
-│   ├── SolarSystem.jsx     # R3F scene: stars, planets, moons, comets, nebula, eclipse detection
-│   ├── Console.jsx         # Glass console + command runner
-│   ├── Menu.jsx            # Top-right nav buttons + side drawer (about/devlog/projects)
-│   ├── LangSwitcher.jsx    # Pill switcher with sliding indicator (LTR-forced)
-│   ├── Logo.jsx            # Top-left brand mark with neon glow
-│   ├── Stack.jsx           # Bottom-right "built with" badge
-│   ├── Visitors.jsx        # Bottom-right visitor counter (calls /api/visit)
-│   ├── Copyright.jsx       # Bottom-center © with dynamic year
-│   ├── CookieNotice.jsx    # Dismissible glass banner
-│   └── Layout.jsx
-├── pages/
-│   └── SolarSystemPage.jsx # Mounts everything
-├── i18n/
-│   ├── en.js es.js ja.js ca.js zh.js ar.js uk.js
-│   └── ...                 # Translation modules (about, devlog, projects, console, etc.)
-├── i18n.js                 # Resource registration, cookie persistence, RTL handling
-├── App.jsx
-└── main.jsx
-server.js                   # Bun runtime: static serve + visit counter
-Dockerfile / docker-compose.yml / nginx.conf*
-vite.config.js              # manualChunks: three / vendor / i18n / icons / app
-```
-
-`*` `nginx.conf` is unused by the current Bun runtime; kept for reference if switching to a static-only deploy.
 
 ## License
 
-[MIT](LICENSE) — see file.
+[Apache 2.0](LICENSE).
 
 ## Author
 
-**Pasqual Peñalver Collado** ([PaskiDev](https://paski.dev)) — [GitHub](https://github.com/PaskiDev) · [GitLab](https://gitlab.com/PaskiDev) · [LinkedIn](https://www.linkedin.com/in/pasqual-penalver/)
+**Pasqual Peñalver Collado** ([PaskiDev](https://paski.dev)) —
+[GitHub](https://github.com/PaskiDev) · [GitLab](https://gitlab.com/PaskiDev) ·
+[LinkedIn](https://www.linkedin.com/in/pasqual-penalver/)

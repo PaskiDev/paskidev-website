@@ -142,4 +142,8 @@ describe('material', () => {
 		expect(selection).toContain('var(--act)');
 		expect(selection).not.toContain('var(--act-lit)');
 	});
+
+	it('has retired section-head, which Signal replaced', () => {
+		expect(css).not.toContain('.section-head');
+	});
 });
