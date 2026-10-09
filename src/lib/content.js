@@ -55,13 +55,20 @@ export const WORK = [
 		line: 'Versioned, audited database engine',
 		lang: 'Rust',
 		host: 'arkeion.tech',
-		priority: 'focus'
+		priority: 'side'
 	},
 	{
 		name: 'svitrio',
 		line: 'Multi-tenant business platform',
 		lang: 'Go',
 		host: 'svitrio.com',
+		priority: 'focus'
+	},
+	{
+		name: 'papaya',
+		line: 'Notes, mail and calendar manager',
+		lang: 'Rust',
+		host: 'papaya.zip',
 		priority: 'focus'
 	},
 	{
@@ -77,7 +84,7 @@ export const WORK = [
 		line: 'Logbook of a browser being built',
 		lang: '—',
 		host: 'rumb.net',
-		priority: 'side'
+		priority: 'active'
 	},
 	{
 		name: 'ai.paski.dev',
