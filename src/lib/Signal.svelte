@@ -28,13 +28,15 @@
 		text-transform: uppercase;
 	}
 
-	/* The mark is the only red on a heading, and it is not an action — it is the
-	   signage furniture the red lives in. 2px wide, like the runner rule. */
+	/* The mark is signage furniture, not an action, so it is ink and not red:
+	   red is reserved for what the reader can act on, and a heading is not.
+	   Three ranks of mark — ink, faint, red — keep that distinction legible.
+	   2px wide, like the runner rule. */
 	.mark {
 		flex: none;
 		width: 2px;
 		height: 0.75rem;
-		background: var(--act-lit);
+		background: var(--fg);
 	}
 
 	.signal[data-level='secondary'] {

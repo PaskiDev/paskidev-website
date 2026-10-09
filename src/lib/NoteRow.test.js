@@ -33,7 +33,7 @@ describe('NoteRow', () => {
 
 	it('draws no figures line when figures is null', () => {
 		const out = html({ ...full, figures: null });
-		expect(out).not.toMatch(/class="figures"/);
+		expect(out).not.toMatch(/class="[^"]*\bfigures\b/);
 	});
 
 	it('joins the tag and the reading time with one separator', () => {
@@ -48,7 +48,7 @@ describe('NoteRow', () => {
 
 	it('draws no meta line at all when there is neither', () => {
 		const out = html({ ...full, tag: '', readtime: null });
-		expect(out).not.toMatch(/class="meta"/);
+		expect(out).not.toMatch(/class="[^"]*\bmeta\b/);
 	});
 
 	it('zero-pads the count when it is given one, and omits it otherwise', () => {
