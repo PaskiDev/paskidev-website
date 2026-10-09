@@ -224,7 +224,10 @@ Runner vision, and nothing else.
 
 On hover or focus the 2px rule grows downward in 120ms, the title takes `--act`,
 and glass gains one step of opacity. Section contents enter once with a 6px
-upward translate and a fade over 200ms, staggered. Under
+upward translate and a fade over 200ms. The section enters as one block: an
+earlier draft of this line said "staggered", which the code never did, and the
+line is corrected rather than the code, because staggering a two-section page
+buys nothing. Under
 `prefers-reduced-motion: reduce`, both the transitions and the entrance are
 switched off; the colour change on hover remains, because it carries meaning.
 
@@ -317,8 +320,10 @@ separated by a 1px `--rule`. No glass: this is document.
 
 ### `/work`
 
-The four-column grid at `src/routes/work/+page.svelte:44` is kept exactly as it
-is, including both responsive breakpoints, with `.lit` on each row.
+The four-column grid at `src/routes/work/+page.svelte:44` is kept, including both
+responsive breakpoints, with `.lit` on each row. Its last column widens from `5rem`
+to `5.5rem`: the priority cell now carries a 6px square and a `0.4rem` gap as well
+as its word, and at `5rem` “active” wraps.
 `.group-head` becomes a secondary `Signal`. Priority adopts the stepped square.
 
 ### `/notes/[slug]`

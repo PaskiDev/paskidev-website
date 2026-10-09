@@ -12,6 +12,9 @@
 
 ## Global Constraints
 
+- **`pnpm check` has a pre-existing baseline of 124 errors and 2 warnings.** The repo
+  does not type-check clean and making it do so is not this plan's job. The bar for
+  every task is that the count does not rise.
 - **Version control is `torii`, never `git`.** Every commit step uses `torii save`. `git` is forbidden in commands, scripts and documentation.
 - **No new runtime dependency.** The only package change in the whole plan is `@fontsource/barlow` in and `@fontsource/ibm-plex-sans` out.
 - **CSS only.** No canvas, no WebGL, no skyline, no scene. The ambience comes from material, colour and type.
@@ -600,13 +603,15 @@ Create `src/lib/Signal.svelte`:
 		text-transform: uppercase;
 	}
 
-	/* The mark is the only red on a heading, and it is not an action — it is the
-	   signage furniture the red lives in. 2px wide, like the runner rule. */
+	/* The mark is signage furniture, not an action, so it is ink and not red:
+	   red is reserved for what the reader can act on, and a heading is not.
+	   Three ranks of mark — ink, faint, red — keep that distinction legible.
+	   2px wide, like the runner rule. */
 	.mark {
 		flex: none;
 		width: 2px;
 		height: 0.75rem;
-		background: var(--act-lit);
+		background: var(--fg);
 	}
 
 	.signal[data-level='secondary'] {
@@ -688,7 +693,7 @@ describe('NoteRow', () => {
 
 	it('draws no figures line when figures is null', () => {
 		const out = html({ ...full, figures: null });
-		expect(out).not.toMatch(/class="figures"/);
+		expect(out).not.toMatch(/class="[^"]*\bfigures\b/);
 	});
 
 	it('joins the tag and the reading time with one separator', () => {
@@ -703,12 +708,17 @@ describe('NoteRow', () => {
 
 	it('draws no meta line at all when there is neither', () => {
 		const out = html({ ...full, tag: '', readtime: null });
-		expect(out).not.toMatch(/class="meta"/);
+		expect(out).not.toMatch(/class="[^"]*\bmeta\b/);
 	});
 
 	it('zero-pads the count when it is given one, and omits it otherwise', () => {
 		expect(html(full, { index: 2 })).toContain('02');
 		expect(html(full)).not.toMatch(/class="[^"]*\bcount\b/);
+	});
+
+	it('wears glass only when asked', () => {
+		expect(html(full, { glass: true })).toMatch(/class="[^"]*\bpane\b/);
+		expect(html(full)).not.toMatch(/class="[^"]*\bpane\b/);
 	});
 });
 ```
@@ -727,7 +737,7 @@ Create `src/lib/NoteRow.svelte`:
 	// One note as it appears in a list. The front page and /notes carried this
 	// markup word for word; `index` is the only difference between them, and it
 	// is what turns the front page's three entries into numbered signage.
-	let { note, strings, index = null } = $props();
+	let { note, strings, index = null, glass = false } = $props();
 
 	// Built here rather than in the template so that a note with neither a tag
 	// nor a reading time renders no element at all, instead of an empty
@@ -739,7 +749,7 @@ Create `src/lib/NoteRow.svelte`:
 	);
 </script>
 
-<li class="row lit">
+<li class="row lit" class:pane={glass}>
 	{#if index !== null}
 		<span class="count mono">{String(index).padStart(2, '0')}</span>
 	{/if}
@@ -753,6 +763,13 @@ Create `src/lib/NoteRow.svelte`:
 	.row {
 		padding: 1.4rem 0 1.4rem 1rem;
 		border-bottom: 1px solid var(--rule);
+	}
+
+	/* On the front page a row is signage and wears glass, so it loses the
+	   hairline it uses as a document row. */
+	.row.pane {
+		padding: 1.3rem 1.2rem;
+		border-bottom: 0;
 	}
 
 	.count {
@@ -786,7 +803,7 @@ Create `src/lib/NoteRow.svelte`:
 - [ ] **Step 4: Run the test to verify it passes**
 
 Run: `pnpm test src/lib/NoteRow.test.js`
-Expected: PASS, eight cases.
+Expected: PASS, nine cases.
 
 - [ ] **Step 5: Commit**
 
@@ -993,7 +1010,10 @@ Replace the whole `<style>` block of `src/routes/+layout.svelte` with:
 - [ ] **Step 3: Verify the types and the markup still compile**
 
 Run: `pnpm check`
-Expected: clean. A `svelte:element` or an unknown class would surface here.
+Expected: no new problems. `svelte-check` reports 124 errors and 2 warnings on this
+repo before any of this work, almost all of them implicit-`any` and string-index
+complaints in existing routes. The bar is that the count does not rise — a
+`svelte:element` mistake or an unknown prop would surface as a new entry.
 
 - [ ] **Step 4: Look at it in a browser, at the front and at an inner route**
 
@@ -1149,7 +1169,7 @@ torii save src/lib/content.js src/lib/strings.js src/lib/content.test.js -m "fix
 - Modify: `src/routes/+page.svelte` (whole file)
 
 **Interfaces:**
-- Consumes: `Signal` from Task 4, `NoteRow` from Task 5, `WORK[].priority` from Task 7, the `work.all` string from Task 7, `.pane` and `.lit` from Task 2.
+- Consumes: `Signal` from Task 4, `NoteRow` from Task 5 with its `glass` prop, `WORK[].priority` from Task 7, the `work.all` string from Task 7, `.pane` and `.lit` from Task 2.
 - Produces: `data.focus`, an array of work items, read only by this page.
 
 - [ ] **Step 1: Narrow the load**
@@ -1202,7 +1222,7 @@ Replace `src/routes/+page.svelte` with:
 	<Signal label={s['section.notes']} />
 	<ul class="panels">
 		{#each data.notes as note, at (note.slug)}
-			<NoteRow {note} strings={s} index={at + 1} />
+			<NoteRow {note} strings={s} index={at + 1} glass />
 		{/each}
 	</ul>
 	<p class="more mono"><a class="link" href="/notes">{s['notes.all']}</a></p>
@@ -1232,27 +1252,13 @@ Replace `src/routes/+page.svelte` with:
 	}
 
 	/* The three notes are the signage of the front page, so they are the only
-	   place a note row wears glass. */
+	   place a note row wears glass. The material itself comes from NoteRow's
+	   `glass` prop, which puts `.pane` on the row — repeating the recipe here
+	   would drift from it the first time the material changes. */
 	.panels {
 		display: grid;
 		gap: 0.6rem;
 		margin-top: 1.4rem;
-	}
-
-	.panels :global(.row) {
-		padding: 1.3rem 1.2rem;
-		border-bottom: 0;
-		background: var(--glass);
-		backdrop-filter: blur(18px) saturate(1.3);
-		border-top: 1px solid var(--glass-edge);
-		border-radius: 10px;
-		box-shadow: 0 1px 0 rgb(0 0 0 / 0.06);
-	}
-
-	@supports not (backdrop-filter: blur(1px)) {
-		.panels :global(.row) {
-			background: var(--surface);
-		}
 	}
 
 	.focus {
@@ -1290,7 +1296,10 @@ Replace `src/routes/+page.svelte` with:
 - [ ] **Step 3: Verify the types**
 
 Run: `pnpm check`
-Expected: clean.
+Expected: no new problems. `svelte-check` reports 124 errors and 2 warnings on this
+repo before any of this work, almost all of them implicit-`any` and string-index
+complaints in existing routes. The bar is that the count does not rise — a
+`svelte:element` mistake or an unknown prop would surface as a new entry.
 
 - [ ] **Step 4: Prove the fallback by hand**
 
@@ -1364,7 +1373,10 @@ Replace `src/routes/notes/+page.svelte` with:
 - [ ] **Step 2: Verify the types**
 
 Run: `pnpm check`
-Expected: clean.
+Expected: no new problems. `svelte-check` reports 124 errors and 2 warnings on this
+repo before any of this work, almost all of them implicit-`any` and string-index
+complaints in existing routes. The bar is that the count does not rise — a
+`svelte:element` mistake or an unknown prop would surface as a new entry.
 
 - [ ] **Step 3: Check it renders, and that the duplication is gone**
 
@@ -1384,7 +1396,10 @@ torii save src/routes/notes/+page.svelte -m "refactor(notes): render the list th
 
 ### Task 10: `/work`
 
-The four-column grid and both breakpoints are kept exactly as they are. What changes is the heading, the row's runner rule, and how priority is stated.
+The four-column grid and both breakpoints are kept, with one deliberate change: the last
+column widens from `5rem` to `5.5rem`, because the priority cell now carries a 6px square
+and a `0.4rem` gap on top of its word, and at `5rem` “active” would wrap. What else
+changes is the heading, the row's runner rule, and how priority is stated.
 
 **Files:**
 - Modify: `src/routes/work/+page.svelte` (whole file)
@@ -1520,7 +1535,10 @@ Replace `src/routes/work/+page.svelte` with:
 - [ ] **Step 2: Verify the types**
 
 Run: `pnpm check`
-Expected: clean.
+Expected: no new problems. `svelte-check` reports 124 errors and 2 warnings on this
+repo before any of this work, almost all of them implicit-`any` and string-index
+complaints in existing routes. The bar is that the count does not rise — a
+`svelte:element` mistake or an unknown prop would surface as a new entry.
 
 - [ ] **Step 3: Check all three priorities render, with the CMS down**
 
@@ -1675,7 +1693,10 @@ Expected: PASS, including `keeps glass off the body of a note`.
 - [ ] **Step 5: Verify the types and commit**
 
 Run: `pnpm check`
-Expected: clean.
+Expected: no new problems. `svelte-check` reports 124 errors and 2 warnings on this
+repo before any of this work, almost all of them implicit-`any` and string-index
+complaints in existing routes. The bar is that the count does not rise — a
+`svelte:element` mistake or an unknown prop would surface as a new entry.
 
 ```bash
 torii save src/routes/notes/\[slug\]/+page.svelte src/lib/Prose.svelte -m "feat(notes): a note at signage scale, with the redaction notice on glass"
@@ -1828,7 +1849,10 @@ Replace `src/routes/+error.svelte` with:
 - [ ] **Step 5: Verify the types**
 
 Run: `pnpm check`
-Expected: clean.
+Expected: no new problems. `svelte-check` reports 124 errors and 2 warnings on this
+repo before any of this work, almost all of them implicit-`any` and string-index
+complaints in existing routes. The bar is that the count does not rise — a
+`svelte:element` mistake or an unknown prop would surface as a new entry.
 
 - [ ] **Step 6: Check the error page in a browser**
 
@@ -2028,7 +2052,10 @@ Replace `src/routes/login/+page.svelte` with:
 - [ ] **Step 2: Verify the types**
 
 Run: `pnpm check`
-Expected: clean.
+Expected: no new problems. `svelte-check` reports 124 errors and 2 warnings on this
+repo before any of this work, almost all of them implicit-`any` and string-index
+complaints in existing routes. The bar is that the count does not rise — a
+`svelte:element` mistake or an unknown prop would surface as a new entry.
 
 - [ ] **Step 3: Check the form by hand**
 
@@ -2135,7 +2162,7 @@ Then, in the reset section above, change the focus ring to the action colour:
 }
 
 ::selection {
-	background: var(--act-lit);
+	background: var(--act);
 	color: var(--act-ink);
 }
 ```
@@ -2203,7 +2230,7 @@ so nothing gated may ever be published — gated copy stays in draft.
 
 ## Local development
 
-Requires Node 20 or newer and pnpm 11.
+Requires Node 22 and pnpm 11.
 
 ```bash
 pnpm install
@@ -2237,13 +2264,17 @@ invisible on a server-rendered site until you try to use anything interactive.
 
 ## Docker
 
+There is no compose file; the Dockerfile is a two-stage Node 22 build that serves on
+port 3001.
+
 ```bash
-docker compose up -d --build
+docker build -t paskidev-website .
+docker run -p 3001:3001 paskidev-website
 ```
 
 ## License
 
-[MIT](LICENSE) — see file.
+[Apache 2.0](LICENSE) — see file.
 
 ## Author
 
@@ -2279,7 +2310,10 @@ Expected: PASS. `Prose.test.js` 6, `redact.test.js`, `rich.test.js`, `palette.te
 - [ ] **Step 2: Types**
 
 Run: `pnpm check`
-Expected: zero errors, zero warnings.
+Expected: 124 errors and 2 warnings or fewer — the count this repo carried before the
+work started. Task 7 should in fact remove two or three of them, because the
+`priority does not exist` errors in `src/routes/work/+page.svelte` are caused by
+`BAKED_WORK` lacking that field. A higher count is a regression and fails this step.
 
 - [ ] **Step 3: The build**
 
