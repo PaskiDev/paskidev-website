@@ -57,3 +57,4 @@ Thumbs.db
 *.db-wal
 *.db-shm
 BACKLOG.md
+.superpowers/
