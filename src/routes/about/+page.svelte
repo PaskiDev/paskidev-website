@@ -46,8 +46,8 @@
 	/>
 </svelte:head>
 
-<section>
-	<Signal label={s['section.about']} />
+<section class="enter">
+	<Signal label={s['section.about']} tag="h1" />
 
 	<div class="intro">
 		{#each sections.intro as node, index (index)}

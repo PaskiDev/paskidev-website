@@ -16,7 +16,7 @@
 </svelte:head>
 
 <section class="enter">
-	<Signal label={s['section.notes']} />
+	<Signal label={s['section.notes']} tag="h1" />
 	<ul class="entries">
 		{#each data.notes as note (note.slug)}
 			<NoteRow {note} strings={s} />

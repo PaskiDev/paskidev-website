@@ -12,12 +12,12 @@
 </svelte:head>
 
 <section class="enter">
-	<Signal label={s['section.work']} />
+	<Signal label={s['section.work']} tag="h1" />
 	{#each data.workGroups as group (group.key)}
 		<Signal label={s['work.' + group.key]} tag="h3" level="secondary" />
 		<ul class="rows">
 			{#each group.items as item (item.name)}
-				<li class="lit">
+				<li class:lit={Boolean(item.host)}>
 					{#if item.host}
 						<a class="link mono" href="https://{item.host}">{item.name}</a>
 					{:else}
@@ -45,7 +45,7 @@
 		grid-template-columns: 8.5rem minmax(0, 1fr) 4rem 5.5rem;
 		gap: 0.15rem 1rem;
 		align-items: baseline;
-		padding: 0.9rem 0 0.9rem 1rem;
+		padding: 0.9rem 0 0.9rem var(--rail);
 		border-bottom: 1px solid var(--rule);
 	}
 

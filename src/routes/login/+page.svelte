@@ -15,7 +15,7 @@
 </svelte:head>
 
 <section class="enter">
-	<Signal label={s['login.title']} />
+	<Signal label={s['login.title']} tag="h1" />
 
 	{#if data.customer}
 		<p class="what intro">
@@ -105,7 +105,6 @@
 
 	input:focus {
 		border-color: var(--act);
-		outline: none;
 	}
 
 	/* The one filled action on the site. Measured: 5.24 in light, 5.32 in dark. */

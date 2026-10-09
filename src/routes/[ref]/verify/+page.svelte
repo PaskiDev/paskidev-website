@@ -12,7 +12,7 @@
 </svelte:head>
 
 <section class="enter">
-	<Signal label={s['login.title']} />
+	<Signal label={s['login.title']} tag="h1" />
 	<p class="what intro">{data.problem}</p>
 	<p class="mono again"><a class="link" href="/login">{s['verify.again']}</a></p>
 </section>

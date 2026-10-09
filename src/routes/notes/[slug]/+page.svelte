@@ -14,7 +14,7 @@
 
 <article class="enter">
 	<p class="meta top">{note.tag}{#if note.readtime}{note.tag ? ' · ' : ''}{note.readtime} {s['notes.readtime']}{/if}</p>
-	<h2>{note.title}</h2>
+	<h1>{note.title}</h1>
 	{#if note.figures}<p class="figures">{note.figures}</p>{/if}
 
 	<div class="body">
@@ -22,8 +22,8 @@
 	</div>
 
 	{#if data.hidden}
-		<!-- This one carries an action, so it gets glass and a red rule. -->
-		<p class="hidden-note pane mono" role="note">
+		<!-- Glass always; the red rule only when the sign-in link is present. -->
+		<p class="hidden-note pane mono" class:acting={!data.signedIn} role="note">
 			{data.hidden}
 			{data.hidden === 1 ? s['redacted.one'] : s['redacted.many']}
 			{s['redacted.needs']}
@@ -46,7 +46,7 @@
 		margin-bottom: 0.6rem;
 	}
 
-	h2 {
+	h1 {
 		max-width: 34ch;
 		font-family: var(--sans);
 		font-size: 1.5rem;
@@ -67,9 +67,13 @@
 	.hidden-note {
 		margin-top: 1.6rem;
 		padding: 0.9rem 1rem;
-		border-left: 2px solid var(--act-lit);
 		border-radius: 0 10px 10px 0;
 		color: var(--dim);
+	}
+
+	/* The red rule only where the sign-in link is: red marks an action. */
+	.hidden-note.acting {
+		border-left: 2px solid var(--act-lit);
 	}
 
 	.back {

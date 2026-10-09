@@ -10,7 +10,7 @@
 
 <section class="enter">
 	<!-- A number this large is what an urban notice panel does with one. -->
-	<h2 class="status">{page.status}</h2>
+	<h1 class="status">{page.status}</h1>
 	<p class="what intro">{page.error?.message ?? s['error.notHere']}</p>
 	<p class="mono home"><a class="link" href="/">{s['error.home'] ?? 'Back to the front'}</a></p>
 </section>
