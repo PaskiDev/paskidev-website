@@ -136,4 +136,10 @@ describe('material', () => {
 	it('has no reference left to the retired --link token', () => {
 		expect(css).not.toContain('var(--link)');
 	});
+
+	it('paints selected text on the text red, not the signage red', () => {
+		const selection = blockAfter('::selection');
+		expect(selection).toContain('var(--act)');
+		expect(selection).not.toContain('var(--act-lit)');
+	});
 });

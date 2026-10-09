@@ -260,7 +260,7 @@ a {
 }
 
 ::selection {
-	background: var(--act-lit);
+	background: var(--act);
 	color: var(--act-ink);
 }
 
