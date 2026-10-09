@@ -1,4 +1,7 @@
 <script>
+	import NoteRow from '$lib/NoteRow.svelte';
+	import Signal from '$lib/Signal.svelte';
+
 	let { data } = $props();
 
 	const s = $derived(data.strings);
@@ -12,16 +15,11 @@
 	/>
 </svelte:head>
 
-<section>
-	<h2 class="section-head">{s['section.notes']}</h2>
+<section class="enter">
+	<Signal label={s['section.notes']} />
 	<ul class="entries">
 		{#each data.notes as note (note.slug)}
-			<li>
-				<h3><a class="link" href="/notes/{note.slug}">{note.title}</a></h3>
-				<p class="what">{note.summary}</p>
-				{#if note.figures}<p class="figures">{note.figures}</p>{/if}
-				<p class="meta">{note.tag}{#if note.readtime}{note.tag ? ' · ' : ''}{note.readtime} {s['notes.readtime']}{/if}</p>
-			</li>
+			<NoteRow {note} strings={s} />
 		{/each}
 	</ul>
 </section>
@@ -31,25 +29,9 @@
 		margin-top: 3.25rem;
 	}
 
-	.entries li {
-		padding: 1.4rem 0;
-		border-bottom: 1px solid var(--rule);
-	}
-
-	.entries h3 {
-		font-weight: 500;
-	}
-
-	.entries .what {
-		max-width: 62ch;
-		margin-top: 0.35rem;
-	}
-
-	.entries .figures {
+	/* No glass here. This is document: the hairlines in NoteRow do the work and
+	   the reading density is the point. */
+	.entries {
 		margin-top: 0.6rem;
-	}
-
-	.entries .meta {
-		margin-top: 0.35rem;
 	}
 </style>
