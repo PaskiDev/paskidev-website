@@ -255,12 +255,13 @@ a {
 }
 
 :focus-visible {
-	outline: 1px solid var(--link);
+	outline: 1px solid var(--act);
 	outline-offset: 2px;
 }
 
 ::selection {
-	background: var(--rule-lit);
+	background: var(--act-lit);
+	color: var(--act-ink);
 }
 
 /* ---------------------------------------------------------------------------
@@ -306,19 +307,26 @@ a {
 	color: var(--rank-side);
 }
 
-/* The line that makes an entry an entry: the claim, quantified. */
+/* The line that makes an entry an entry: the claim, quantified. It is set in
+   the body ink and not in the link colour, because a figure is the argument
+   and was never something to click. */
 .figures {
-	color: var(--link);
+	color: var(--fg);
 	font-family: var(--mono);
 	font-size: 0.8125rem;
+	font-weight: 500;
 }
 
 .link {
 	color: var(--fg);
 	border-bottom: 1px solid var(--rule-lit);
+	transition:
+		color 120ms linear,
+		border-color 120ms linear;
 }
 
-.link:hover {
-	color: var(--link);
-	border-bottom-color: var(--link);
+.link:hover,
+.link:focus-visible {
+	color: var(--act);
+	border-bottom-color: var(--act);
 }

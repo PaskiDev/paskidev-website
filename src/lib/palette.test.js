@@ -132,4 +132,8 @@ describe('material', () => {
 		// Word-bounded: a bare substring match trips on the word "panel" in a comment.
 		expect(prose).not.toMatch(/\bpane\b/);
 	});
+
+	it('has no reference left to the retired --link token', () => {
+		expect(css).not.toContain('var(--link)');
+	});
 });
