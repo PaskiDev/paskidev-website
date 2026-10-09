@@ -68,6 +68,7 @@
 		margin-top: 1.6rem;
 		padding: 0.9rem 1rem;
 		border-left: 2px solid var(--act-lit);
+		border-radius: 0 10px 10px 0;
 		color: var(--dim);
 	}
 
