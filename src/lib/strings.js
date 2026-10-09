@@ -31,7 +31,6 @@ export const DEFAULTS = {
 	'notes.readtime': 'min read',
 	'notes.back': 'back to notes',
 
-
 	'login.title': 'Sign in',
 	'login.intro': 'No password. Put in your address and a one-time link comes back by email.',
 	'login.email': 'email',

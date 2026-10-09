@@ -39,6 +39,10 @@
 	--column: 44rem;
 	--gutter: clamp(1.25rem, 5vw, 2.5rem);
 
+	/* The rail the runner rule lives in: a row's left padding has to clear the
+	   2px mark, and three files need the same number. */
+	--rail: 1rem;
+
 	color-scheme: light;
 }
 

@@ -29,7 +29,7 @@
 	<Signal label={s['section.work']} />
 	<ul class="focus">
 		{#each data.focus as item (item.name)}
-			<li class="lit">
+			<li class:lit={Boolean(item.host)}>
 				{#if item.host}
 					<a class="link name" href="https://{item.host}">{item.name}</a>
 				{:else}
@@ -65,7 +65,7 @@
 	}
 
 	.focus li {
-		padding: 0.8rem 0 0.8rem 1rem;
+		padding: 0.8rem 0 0.8rem var(--rail);
 		border-bottom: 1px solid var(--rule);
 	}
 

@@ -26,6 +26,7 @@ describe('baked content', () => {
 	});
 
 	it('gives every note the fields a list row reads', () => {
+		expect(NOTES.length).toBeGreaterThan(0);
 		for (const note of NOTES) {
 			expect(note.slug, note.title).toBeTruthy();
 			expect(note).toHaveProperty('summary');
