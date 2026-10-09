@@ -96,6 +96,91 @@
 	color-scheme: dark;
 }
 
+/* ---------------------------------------------------------------------------
+ * Material. One recipe for glass, one rule for what can be acted on.
+ * ------------------------------------------------------------------------ */
+
+/* Glass is a class and not a component because it lands on <li>, <form>,
+   <section> and <div> alike. The shadow is hard and short with no soft spread:
+   the light in the reference is hard, and a soft shadow reads as a card. */
+.pane {
+	background: var(--glass);
+	backdrop-filter: blur(18px) saturate(1.3);
+	border-top: 1px solid var(--glass-edge);
+	border-radius: 10px;
+	box-shadow: 0 1px 0 rgb(0 0 0 / 0.06);
+}
+
+/* Without this, a browser that cannot blur renders a nearly invisible
+   translucent box instead of a surface. */
+@supports not (backdrop-filter: blur(1px)) {
+	.pane {
+		background: var(--surface);
+	}
+}
+
+/* Runner vision: the 2px rule grows down the left edge of whatever you can
+   act on. It is the only moving part of the site. */
+.lit {
+	position: relative;
+	transition: background-color 120ms linear;
+}
+
+.lit::before {
+	content: '';
+	position: absolute;
+	inset: 0 auto 0 0;
+	width: 2px;
+	background: var(--act-lit);
+	transform: scaleY(0);
+	transform-origin: top;
+	transition: transform 120ms linear;
+}
+
+.lit:hover::before,
+.lit:focus-within::before {
+	transform: scaleY(1);
+}
+
+.lit:hover .link,
+.lit:focus-within .link {
+	color: var(--act);
+	border-bottom-color: var(--act);
+}
+
+/* The entrance, once, on first paint. */
+.enter {
+	animation: rise 200ms ease-out both;
+}
+
+@keyframes rise {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+}
+
+/* The colour change survives, because it carries meaning. Everything that
+   moves does not. */
+@media (prefers-reduced-motion: reduce) {
+	.lit,
+	.lit::before,
+	.enter {
+		transition: none;
+		animation: none;
+	}
+
+	.lit::before {
+		transform: scaleY(1);
+		opacity: 0;
+	}
+
+	.lit:hover::before,
+	.lit:focus-within::before {
+		opacity: 1;
+	}
+}
+
 *,
 *::before,
 *::after {
@@ -131,7 +216,7 @@ html {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-	background: var(--dim);
+	background: var(--act-lit);
 }
 
 ::-webkit-scrollbar-corner {

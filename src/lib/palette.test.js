@@ -104,3 +104,32 @@ describe('palette', () => {
 		expect(systemDark).toEqual(dark);
 	});
 });
+
+describe('material', () => {
+	it('falls back to an opaque surface where backdrop-filter is unsupported', () => {
+		const fallback = blockAfter('@supports not (backdrop-filter: blur(1px))');
+		expect(fallback).toContain('.pane');
+		expect(fallback).toContain('var(--surface)');
+	});
+
+	it('lights the runner rule in the signage red', () => {
+		expect(blockAfter('.lit::before')).toContain('var(--act-lit)');
+	});
+
+	it('switches the motion off when the reader asks for less', () => {
+		const reduced = blockAfter('@media (prefers-reduced-motion: reduce)');
+		expect(reduced).toContain('transition: none');
+		expect(reduced).toContain('.lit::before');
+	});
+
+	it('keeps glass off the body of a note', () => {
+		// Prose draws with rules, never with a panel. A .pane inside it would
+		// break the one rule that keeps the skin readable.
+		const prose = readFileSync(
+			fileURLToPath(new URL('./Prose.svelte', import.meta.url)),
+			'utf8'
+		);
+		// Word-bounded: a bare substring match trips on the word "panel" in a comment.
+		expect(prose).not.toMatch(/\bpane\b/);
+	});
+});
