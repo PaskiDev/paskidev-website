@@ -27,7 +27,7 @@
 	// Login and verify live outside the locale prefix, so they have no
 	// translated twin to switch to or point search engines at.
 	const localized = $derived(
-		!page.url.pathname.startsWith('/login') && !page.url.pathname.endsWith('/verify')
+		!page.error && page.route.id !== '/login' && page.route.id !== '/[ref]/verify'
 	);
 
 	const atHome = $derived(data.rest === '/');

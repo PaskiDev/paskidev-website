@@ -10,6 +10,7 @@
 		<a
 			href={href(rest, code)}
 			hreflang={code}
+			data-sveltekit-reload
 			lang={code}
 			aria-current={code === locale ? 'true' : undefined}>{strings[`lang.${code}`]}</a
 		>

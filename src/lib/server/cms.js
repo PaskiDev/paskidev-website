@@ -18,6 +18,7 @@ const project = () => env.CMS_PROJECT ?? 'web';
 const TTL = 30_000;
 const TIMEOUT = 2_000;
 
+const inflight = new Map(); // locale -> Promise of the fetch in progress
 const caches = new Map(); // locale -> { at, value }
 
 const localized = async (fetcher, nodes, locale) => {
@@ -153,11 +154,26 @@ const baked = () => ({
 });
 
 /** The whole site's content, cached briefly and never allowed to fail. */
-export const content = async (fetcher = fetch, locale = 'en') => {
-	const now = Date.now();
+export const content = (fetcher = fetch, locale = 'en') => {
 	const held = caches.get(locale);
-	if (held && now - held.at < TTL) return held.value;
+	if (held && Date.now() - held.at < TTL) return Promise.resolve(held.value);
 
+	// Concurrent misses (layout + page) share one fetch per locale.
+	let pending = inflight.get(locale);
+	if (!pending) {
+		pending = load(fetcher, locale, held).finally(() => inflight.delete(locale));
+		inflight.set(locale, pending);
+	}
+	return pending;
+};
+
+/**
+ * @param {typeof fetch} fetcher
+ * @param {string} locale
+ * @param {{ at: number, value: any } | undefined} held
+ */
+const load = async (fetcher, locale, held) => {
+	const now = Date.now();
 	try {
 		const response = await fetcher(`${base()}/api/p/${project()}/nodes`, {
 			signal: AbortSignal.timeout(TIMEOUT)
