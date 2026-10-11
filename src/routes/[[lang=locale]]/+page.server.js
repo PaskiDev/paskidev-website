@@ -1,7 +1,7 @@
 import { content } from '$lib/server/cms.js';
 
-export const load = async ({ fetch }) => {
-	const { notes, work, live } = await content(fetch);
+export const load = async ({ fetch, locals }) => {
+	const { notes, work, live } = await content(fetch, locals.locale);
 
 	// The front page is the void register: three notes, and only the projects
 	// that have focus. The full grouped table is /work's job. The fallback is

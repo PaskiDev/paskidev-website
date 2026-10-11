@@ -1,6 +1,7 @@
 <script>
 	import NoteRow from '$lib/NoteRow.svelte';
 	import Signal from '$lib/Signal.svelte';
+	import { href } from '$lib/locale.js';
 
 	let { data } = $props();
 
@@ -8,10 +9,10 @@
 </script>
 
 <svelte:head>
-	<title>PaskiDev</title>
+	<title>{s['head.home.title']}</title>
 	<meta
 		name="description"
-		content="Pasqual Peñalver. Database and version-control engines in Rust and Go. Notes, with the numbers."
+		content={s['head.home.description']}
 	/>
 </svelte:head>
 
@@ -19,28 +20,28 @@
 	<Signal label={s['section.notes']} />
 	<ul class="panels">
 		{#each data.notes as note, at (note.slug)}
-			<NoteRow {note} strings={s} index={at + 1} glass />
+			<NoteRow {note} strings={s} locale={data.locale} index={at + 1} glass />
 		{/each}
 	</ul>
-	<p class="more mono"><a class="link" href="/notes">{s['notes.all']}</a></p>
+	<p class="more mono"><a class="link" href={href('/notes', data.locale)}>{s['notes.all']}</a></p>
 </section>
 
 <section class="enter">
 	<Signal label={s['section.work']} />
 	<ul class="focus">
 		{#each data.focus as item (item.name)}
-			<li class:lit={Boolean(item.host)}>
+			<li lang={item.lang} class:lit={Boolean(item.host)}>
 				{#if item.host}
 					<a class="link name" href="https://{item.host}">{item.name}</a>
 				{:else}
 					<span class="name">{item.name}</span>
 				{/if}
 				<p class="what">{item.line}</p>
-				<p class="meta">{item.lang}</p>
+				<p class="meta">{item.tech}</p>
 			</li>
 		{/each}
 	</ul>
-	<p class="more mono"><a class="link" href="/work">{s['work.all']}</a></p>
+	<p class="more mono"><a class="link" href={href('/work', data.locale)}>{s['work.all']}</a></p>
 </section>
 
 <style>

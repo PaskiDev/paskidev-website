@@ -8,10 +8,10 @@
 </script>
 
 <svelte:head>
-	<title>Notes — paski.dev</title>
+	<title>{s['head.notes.title']}</title>
 	<meta
 		name="description"
-		content="Problems that were a real fight while building database and version-control engines, and what the fixes cost."
+		content={s['head.notes.description']}
 	/>
 </svelte:head>
 
@@ -19,7 +19,7 @@
 	<Signal label={s['section.notes']} tag="h1" />
 	<ul class="entries">
 		{#each data.notes as note (note.slug)}
-			<NoteRow {note} strings={s} />
+			<NoteRow {note} strings={s} locale={data.locale} />
 		{/each}
 	</ul>
 </section>

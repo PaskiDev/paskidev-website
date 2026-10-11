@@ -1,3 +1,4 @@
+import { splitPath } from '$lib/locale.js';
 import {
 	ACCESS_COOKIE,
 	REFRESH_COOKIE,
@@ -12,11 +13,16 @@ import {
 // sends up — the JWT is signed by the portal and we hold no key to check it.
 export const handle = async ({ event, resolve }) => {
 	event.locals.customer = null;
+	event.locals.locale = splitPath(event.url.pathname).locale;
+	const render = () =>
+		resolve(event, {
+			transformPageChunk: ({ html }) => html.replace('%lang%', event.locals.locale)
+		});
 
 	let access = event.cookies.get(ACCESS_COOKIE);
 	const refresh = event.cookies.get(REFRESH_COOKIE);
 
-	if (!access && !refresh) return resolve(event);
+	if (!access && !refresh) return render();
 
 	const load = async (token) => {
 		if (!token) return null;
@@ -48,5 +54,5 @@ export const handle = async ({ event, resolve }) => {
 		event.locals.customer = null;
 	}
 
-	return resolve(event);
+	return render();
 };

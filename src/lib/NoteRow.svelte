@@ -2,7 +2,9 @@
 	// One note as it appears in a list. The front page and /notes carried this
 	// markup word for word; `index` is the only difference between them, and it
 	// is what turns the front page's three entries into numbered signage.
-	let { note, strings, index = null, glass = false } = $props();
+	import { href } from './locale.js';
+
+	let { note, strings, locale = 'en', index = null, glass = false } = $props();
 
 	// Built here rather than in the template so that a note with neither a tag
 	// nor a reading time renders no element at all, instead of an empty
@@ -14,11 +16,11 @@
 	);
 </script>
 
-<li class="row lit" class:pane={glass}>
+<li class="row lit" class:pane={glass} lang={note.lang}>
 	{#if index !== null}
 		<span class="count mono" aria-hidden="true">{String(index).padStart(2, '0')}</span>
 	{/if}
-	<h3 class="title"><a class="link" href="/notes/{note.slug}">{note.title}</a></h3>
+	<h3 class="title"><a class="link" href={href('/notes/' + note.slug, locale)}>{note.title}</a></h3>
 	<p class="what">{note.summary}</p>
 	{#if note.figures}<p class="figures">{note.figures}</p>{/if}
 	{#if meta}<p class="meta">{meta}</p>{/if}

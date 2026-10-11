@@ -7,8 +7,8 @@
 </script>
 
 <svelte:head>
-	<title>Work — paski.dev</title>
-	<meta name="description" content="Public projects: engines, platforms and the sites that carry them." />
+	<title>{s['head.work.title']}</title>
+	<meta name="description" content={s['head.work.description']} />
 </svelte:head>
 
 <section class="enter">
@@ -17,14 +17,14 @@
 		<Signal label={s['work.' + group.key]} tag="h3" level="secondary" />
 		<ul class="rows">
 			{#each group.items as item (item.name)}
-				<li class:lit={Boolean(item.host)}>
+				<li lang={item.lang} class:lit={Boolean(item.host)}>
 					{#if item.host}
 						<a class="link mono" href="https://{item.host}">{item.name}</a>
 					{:else}
 						<span class="mono">{item.name}</span>
 					{/if}
 					<p class="what">{item.line}</p>
-					<p class="meta lang">{item.lang}</p>
+					<p class="meta lang">{item.tech}</p>
 					<p class="meta priority" data-priority={item.priority}>
 						{s['work.priority.' + item.priority]}
 					</p>

@@ -6,7 +6,7 @@
 	import '@fontsource/ibm-plex-mono/400.css';
 	import '@fontsource/ibm-plex-mono/500.css';
 	import '../app.css';
-	import { page } from '$app/state';
+	import { href } from '$lib/locale.js';
 
 	let { children, data } = $props();
 
@@ -14,15 +14,15 @@
 	const strings = $derived(data.strings);
 
 	const NAV = $derived([
-		{ href: '/notes', label: s['nav.notes'] },
-		{ href: '/work', label: s['nav.work'] },
-		{ href: '/about', label: s['nav.about'] },
-		{ href: '/login', label: s['nav.signin'] }
+		{ path: '/notes', href: href('/notes', data.locale), label: s['nav.notes'] },
+		{ path: '/work', href: href('/work', data.locale), label: s['nav.work'] },
+		{ path: '/about', href: href('/about', data.locale), label: s['nav.about'] },
+		{ path: '/login', href: '/login', label: s['nav.signin'] }
 	]);
 
 	// The home page carries the name as its own heading; everywhere else the
 	// header is just a way back.
-	const atHome = $derived(page.url.pathname === '/');
+	const atHome = $derived(data.rest === '/');
 </script>
 
 <div class="page">
@@ -32,7 +32,7 @@
 			<p class="sub">{s['site.tagline']}</p>
 			<p class="stack mono">{s['site.stack']}</p>
 		{:else}
-			<a class="back" href="/">{s['site.name']}</a>
+			<a class="back" href={href('/', data.locale)}>{s['site.name']}</a>
 		{/if}
 
 		<nav>
@@ -40,7 +40,7 @@
 				<a
 					class="pill"
 					href={item.href}
-					aria-current={page.url.pathname.startsWith(item.href) ? 'page' : undefined}
+					aria-current={data.rest.startsWith(item.path) ? 'page' : undefined}
 				>
 					{item.label}
 				</a>
@@ -53,8 +53,8 @@
 
 	<footer class="mono">
 		<span>{s['footer.host']}</span>
-		<a href="/notes">{s['nav.notes']}</a>
-		<a href="/about">{s['nav.about']}</a>
+		<a href={href('/notes', data.locale)}>{s['nav.notes']}</a>
+		<a href={href('/about', data.locale)}>{s['nav.about']}</a>
 		<a href="/login">{s['nav.signin']}</a>
 	</footer>
 </div>

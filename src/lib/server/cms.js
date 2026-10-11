@@ -1,6 +1,7 @@
 import { env } from '$env/dynamic/private';
 import { NOTES as BAKED_NOTES, WORK as BAKED_WORK } from '$lib/content.js';
 import { DEFAULTS } from '$lib/strings.js';
+import { familyOf, localizeNode, needsLocalizing, pathOf } from './localize.js';
 import { paragraphsOf, readingTime, richOf } from './rich.js';
 
 // Content comes from the svitrio CMS of this tenant. Two rules shape everything
@@ -17,22 +18,25 @@ const project = () => env.CMS_PROJECT ?? 'web';
 const TTL = 30_000;
 const TIMEOUT = 2_000;
 
-let cache = { at: 0, value: null };
+const caches = new Map(); // locale -> { at, value }
 
-// What a node is, said outright in `meta.family`. Nodes imported from the React
-// site predate that field, so `source_path` — which records where their copy
-// came from — stands in for them. New nodes should set family and nothing else:
-// source_path describes history, not shape, and leaning on it was why the first
-// entries written through the API never appeared.
-const familyOf = (node) => {
-	const declared = node.meta?.family;
-	if (declared === 'note' || declared === 'work' || declared === 'about') return declared;
-
-	const from = node.meta?.source_path ?? '';
-	if (from.includes('devlog.entries')) return 'note';
-	if (from.includes('projects.items')) return 'work';
-	if (from.includes('about.body')) return 'about';
-	return null;
+const localized = async (fetcher, nodes, locale) => {
+	if (locale === 'en') return nodes.map((node) => localizeNode(node, null, 'en'));
+	const byId = new Map(nodes.map((node) => [node.id, node]));
+	return Promise.all(
+		nodes.map(async (node) => {
+			if (!needsLocalizing(node)) return node;
+			try {
+				const url = `${base()}/api/p/${project()}/nodes/by-path/${pathOf(node, byId)}?locale=${locale}`;
+				const response = await fetcher(url, { signal: AbortSignal.timeout(TIMEOUT) });
+				if (!response.ok) return localizeNode(node, null, locale);
+				const body = await response.json();
+				return localizeNode(node, body.data ?? body, locale);
+			} catch {
+				return localizeNode(node, null, locale);
+			}
+		})
+	);
 };
 
 // The same slug appears under more than one folder. Newest write wins, so a
@@ -70,7 +74,12 @@ const stringsFrom = (nodes) => {
 
 // The baked copy is a fallback for a dead CMS, so it has to carry every field
 // the templates read — a fallback that renders half a page is not one.
-const withReadtime = (notes) => notes.map((note) => ({ ...note, readtime: readingTime(note.body) }));
+const withReadtime = (notes) =>
+	notes.map((note) => ({ ...note, readtime: readingTime(note.body), lang: 'en' }));
+
+// `lang` on a work item is the locale of its copy; the programming language it
+// is written in is `tech`.
+const bakedWork = () => BAKED_WORK.map(({ lang, ...x }) => ({ ...x, tech: lang, lang: 'en' }));
 
 const shape = (nodes) => {
 	// `kind: 'entry'` is what separates a piece of content from the page that
@@ -88,6 +97,7 @@ const shape = (nodes) => {
 			const body = richOf(node.blocks);
 			return {
 				slug: node.slug,
+				lang: node.lang ?? 'en',
 				title: node.title,
 				tag: node.meta?.date ?? '',
 				summary: node.meta?.excerpt ?? '',
@@ -102,7 +112,8 @@ const shape = (nodes) => {
 		.map((node) => ({
 			name: node.title,
 			line: node.meta?.excerpt ?? paragraphsOf(node.blocks)[0] ?? '',
-			lang: (node.meta?.tags ?? [])[0] ?? '—',
+			lang: node.lang ?? 'en',
+			tech: (node.meta?.tags ?? [])[0] ?? '—',
 			host: node.meta?.host ?? null,
 			owner: node.meta?.owner ?? 'personal',
 			priority: PRIORITY.includes(node.meta?.priority) ? node.meta.priority : 'active'
@@ -122,11 +133,11 @@ const shape = (nodes) => {
 
 	return {
 		notes: notes.length ? notes : withReadtime(BAKED_NOTES),
-		work: work.length ? work : BAKED_WORK,
+		work: work.length ? work : bakedWork(),
 		workGroups: workGroups.length
 			? workGroups
-			: [{ key: 'personal', items: BAKED_WORK }],
-		about: about ? { title: about.title, doc: richOf(about.blocks) } : null,
+			: [{ key: 'personal', items: bakedWork() }],
+		about: about ? { title: about.title, doc: richOf(about.blocks), lang: about.lang ?? 'en' } : null,
 		strings: stringsFrom(nodes),
 		live: true
 	};
@@ -134,17 +145,18 @@ const shape = (nodes) => {
 
 const baked = () => ({
 	notes: withReadtime(BAKED_NOTES),
-	work: BAKED_WORK,
-	workGroups: [{ key: 'personal', items: BAKED_WORK }],
+	work: bakedWork(),
+	workGroups: [{ key: 'personal', items: bakedWork() }],
 	about: null,
 	strings: DEFAULTS,
 	live: false
 });
 
 /** The whole site's content, cached briefly and never allowed to fail. */
-export const content = async (fetcher = fetch) => {
+export const content = async (fetcher = fetch, locale = 'en') => {
 	const now = Date.now();
-	if (cache.value && now - cache.at < TTL) return cache.value;
+	const held = caches.get(locale);
+	if (held && now - held.at < TTL) return held.value;
 
 	try {
 		const response = await fetcher(`${base()}/api/p/${project()}/nodes`, {
@@ -152,17 +164,18 @@ export const content = async (fetcher = fetch) => {
 		});
 		if (!response.ok) throw new Error(`cms ${response.status}`);
 
-		const value = shape((await response.json()).data ?? []);
-		cache = { at: now, value };
+		const nodes = await localized(fetcher, (await response.json()).data ?? [], locale);
+		const value = shape(nodes);
+		caches.set(locale, { at: now, value });
 		return value;
 	} catch (error) {
 		// Serve a stale copy over no copy, and the bundled copy over nothing — but
 		// say so. A wall this quiet hides a broken reader behind a site that still
 		// looks fine.
 		console.error('[cms] falling back:', error);
-		return cache.value ?? baked();
+		return held?.value ?? baked();
 	}
 };
 
-export const noteBySlug = async (slug, fetcher) =>
-	(await content(fetcher)).notes.find((note) => note.slug === slug) ?? null;
+export const noteBySlug = async (slug, fetcher, locale = 'en') =>
+	(await content(fetcher, locale)).notes.find((note) => note.slug === slug) ?? null;

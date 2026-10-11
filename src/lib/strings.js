@@ -54,7 +54,20 @@ export const DEFAULTS = {
 	'redacted.signin': 'sign in',
 
 	'error.notHere': 'That page is not here.',
-	'error.home': 'Back to the front'
+	'error.home': 'Back to the front',
+
+	'head.home.title': 'PaskiDev',
+	'head.home.description':
+		'Pasqual Peñalver. Database and version-control engines in Rust and Go. Notes, with the numbers.',
+	'head.notes.title': 'Notes — paski.dev',
+	'head.notes.description':
+		'Problems that were a real fight while building database and version-control engines, and what the fixes cost.',
+	'head.work.title': 'Work — paski.dev',
+	'head.work.description': 'Public projects: engines, platforms and the sites that carry them.',
+	'head.about.title': 'About — PaskiDev',
+	'head.about.description':
+		'Pasqual Peñalver, lead full stack developer in Barcelona. Database and version-control engines in Rust and Go, and the platforms around them.',
+	'head.error.title': '{status} — paski.dev'
 };
 
 /** Look a string up and fill its placeholders. Falls back to the compiled map,

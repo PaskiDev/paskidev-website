@@ -39,14 +39,14 @@
 </script>
 
 <svelte:head>
-	<title>About — PaskiDev</title>
+	<title>{s['head.about.title']}</title>
 	<meta
 		name="description"
-		content="Pasqual Peñalver, lead full stack developer in Barcelona. Database and version-control engines in Rust and Go, and the platforms around them."
+		content={s['head.about.description']}
 	/>
 </svelte:head>
 
-<section class="enter">
+<section class="enter" lang={data.about?.lang}>
 	<Signal label={s['section.about']} tag="h1" />
 
 	<div class="intro">

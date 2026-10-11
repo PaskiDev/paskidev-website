@@ -6,7 +6,7 @@ import { redactBody } from '$lib/redact.js';
 // the body is walked here and what the reader has not earned is dropped before
 // it is serialised.
 export const load = async ({ params, locals, fetch }) => {
-	const note = await noteBySlug(params.slug, fetch);
+	const note = await noteBySlug(params.slug, fetch, locals.locale);
 	if (!note) error(404, 'No note under that name.');
 
 	const { blocks, hidden, needs } = redactBody(note.body, locals.customer?.role ?? null);

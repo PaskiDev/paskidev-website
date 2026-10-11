@@ -1,5 +1,6 @@
 <script>
 	import Prose from '$lib/Prose.svelte';
+	import { href } from '$lib/locale.js';
 
 	let { data } = $props();
 
@@ -12,7 +13,7 @@
 	<meta name="description" content={note.summary} />
 </svelte:head>
 
-<article class="enter">
+<article class="enter" lang={note.lang}>
 	<p class="meta top">{note.tag}{#if note.readtime}{note.tag ? ' · ' : ''}{note.readtime} {s['notes.readtime']}{/if}</p>
 	<h1>{note.title}</h1>
 	{#if note.figures}<p class="figures">{note.figures}</p>{/if}
@@ -32,7 +33,7 @@
 		</p>
 	{/if}
 
-	<p class="mono back"><a class="link" href="/notes">{s['notes.back']}</a></p>
+	<p class="mono back"><a class="link" href={href('/notes', data.locale)}>{s['notes.back']}</a></p>
 </article>
 
 <style>

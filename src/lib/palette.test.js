@@ -151,7 +151,7 @@ describe('material', () => {
 	// skin was being built, both times caught by eye rather than by the suite.
 	it.each([
 		['../lib/Signal.svelte', 'a heading is not an action'],
-		['../routes/work/+page.svelte', 'a priority is a state, not an action']
+		['../routes/[[lang=locale]]/work/+page.svelte', 'a priority is a state, not an action']
 	])('keeps the action red out of %s', (where) => {
 		const source = readFileSync(fileURLToPath(new URL(where, import.meta.url)), 'utf8');
 		expect(source).not.toContain('var(--act');

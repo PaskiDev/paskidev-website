@@ -1,18 +1,19 @@
 <script>
 	import { page } from '$app/state';
+	import { href } from '$lib/locale.js';
 
 	const s = $derived(page.data.strings ?? {});
 </script>
 
 <svelte:head>
-	<title>{page.status} — paski.dev</title>
+	<title>{(s['head.error.title'] ?? '{status} — paski.dev').replace('{status}', page.status)}</title>
 </svelte:head>
 
 <section class="enter">
 	<!-- A number this large is what an urban notice panel does with one. -->
 	<h1 class="status">{page.status}</h1>
 	<p class="what intro">{page.error?.message ?? s['error.notHere']}</p>
-	<p class="mono home"><a class="link" href="/">{s['error.home'] ?? 'Back to the front'}</a></p>
+	<p class="mono home"><a class="link" href={href('/', page.data.locale ?? 'en')}>{s['error.home'] ?? 'Back to the front'}</a></p>
 </section>
 
 <style>
