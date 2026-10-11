@@ -1,12 +1,14 @@
 <script>
+	import { page } from '$app/state';
 	import ThemeToggle from '$lib/ThemeToggle.svelte';
+	import LangSwitch from '$lib/LangSwitch.svelte';
 	import '@fontsource/barlow/400.css';
 	import '@fontsource/barlow/500.css';
 	import '@fontsource/barlow/600.css';
 	import '@fontsource/ibm-plex-mono/400.css';
 	import '@fontsource/ibm-plex-mono/500.css';
 	import '../app.css';
-	import { href } from '$lib/locale.js';
+	import { href, alternates, OG_LOCALE } from '$lib/locale.js';
 
 	let { children, data } = $props();
 
@@ -22,8 +24,24 @@
 
 	// The home page carries the name as its own heading; everywhere else the
 	// header is just a way back.
+	// Login and verify live outside the locale prefix, so they have no
+	// translated twin to switch to or point search engines at.
+	const localized = $derived(
+		!page.url.pathname.startsWith('/login') && !page.url.pathname.endsWith('/verify')
+	);
+
 	const atHome = $derived(data.rest === '/');
 </script>
+
+<svelte:head>
+	{#if localized}
+		{#each alternates(data.rest, page.url.origin) as alt (alt.hreflang)}
+			<link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
+		{/each}
+		<link rel="canonical" href={page.url.origin + href(data.rest, data.locale)} />
+		<meta property="og:locale" content={OG_LOCALE[data.locale]} />
+	{/if}
+</svelte:head>
 
 <div class="page">
 	<header class:signage={atHome} class:bar={!atHome} class:pane={!atHome}>
@@ -45,6 +63,9 @@
 					{item.label}
 				</a>
 			{/each}
+			{#if localized}
+				<LangSwitch locale={data.locale} rest={data.rest} strings={s} />
+			{/if}
 			<ThemeToggle {strings} />
 		</nav>
 	</header>

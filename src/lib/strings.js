@@ -8,6 +8,11 @@ export const DEFAULTS = {
 	'site.tagline': 'Pasqual Peñalver — lead full stack developer and AI enthusiast, in Barcelona.',
 	'site.stack': 'Rust · Go · Elixir · Svelte',
 
+	'lang.label': 'Language',
+	'lang.en': 'EN',
+	'lang.es': 'ES',
+	'lang.ca': 'CA',
+
 	'nav.notes': 'notes',
 	'nav.work': 'work',
 	'nav.about': 'about me',
