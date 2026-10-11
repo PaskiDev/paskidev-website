@@ -73,8 +73,8 @@ export const WORK = [
 	},
 	{
 		name: 'quota',
-		line: 'Usage-based billing and quotas',
-		lang: 'Go',
+		line: 'Application-level rate limiting, WAF and threat intelligence',
+		lang: 'Rust',
 		host: 'quota.at',
 		priority: 'active'
 	},
