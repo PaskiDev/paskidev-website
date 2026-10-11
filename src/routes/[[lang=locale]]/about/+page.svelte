@@ -46,17 +46,17 @@
 	/>
 </svelte:head>
 
-<section class="enter" lang={data.about?.lang}>
+<section class="enter">
 	<Signal label={s['section.about']} tag="h1" />
 
-	<div class="intro">
+	<div class="intro" lang={data.about?.lang}>
 		{#each sections.intro as node, index (index)}
 			<p>{node.text}</p>
 		{/each}
 	</div>
 
 	{#each sections.sections as block (block.label)}
-		<div class="band">
+		<div class="band" lang={data.about?.lang}>
 			<h3 class="label">{block.label}</h3>
 
 			<div class="body">

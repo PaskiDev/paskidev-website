@@ -13,12 +13,12 @@
 	<meta name="description" content={note.summary} />
 </svelte:head>
 
-<article class="enter" lang={note.lang}>
+<article class="enter">
 	<p class="meta top">{note.tag}{#if note.readtime}{note.tag ? ' · ' : ''}{note.readtime} {s['notes.readtime']}{/if}</p>
-	<h1>{note.title}</h1>
-	{#if note.figures}<p class="figures">{note.figures}</p>{/if}
+	<h1 lang={note.lang}>{note.title}</h1>
+	{#if note.figures}<p class="figures" lang={note.lang}>{note.figures}</p>{/if}
 
-	<div class="body">
+	<div class="body" lang={note.lang}>
 		<Prose blocks={data.blocks} />
 	</div>
 
