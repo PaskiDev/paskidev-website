@@ -40,7 +40,25 @@
 		{/each}
 		<link rel="canonical" href={page.url.origin + href(data.rest, data.locale)} />
 		<meta property="og:locale" content={OG_LOCALE[data.locale]} />
+		<!-- Mirrors the canonical rather than the request, so a share of /es/notes
+		     does not advertise itself under two addresses. -->
+		<meta property="og:url" content={page.url.origin + href(data.rest, data.locale)} />
 	{/if}
+
+	<!-- Site-level social tags, identical on every route. Deliberately no
+	     og:title and no og:description: every route already sets its own title
+	     and description, and one site-level og:title would overwrite all of
+	     them. A scraper that finds no og:title falls back to <title>, which is
+	     the per-page string we want.
+	     The card itself is generated from /og — see README, "Social card". -->
+	<meta property="og:type" content="website" />
+	<meta property="og:site_name" content={s['site.name']} />
+	<meta property="og:image" content={page.url.origin + '/og.png'} />
+	<meta property="og:image:type" content="image/png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:alt" content={s['site.name'] + ' — ' + s['site.stack']} />
+	<meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
 
 <div class="page">

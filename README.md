@@ -76,6 +76,25 @@ torii status                       # what changed
 torii save <paths> -m "message"    # commit the named files
 ```
 
+## Social card
+
+`static/og.png` is the `og:image`, 1200x630. It is not generated at build time —
+there is no rasteriser in the toolchain and adding one for a file that changes
+twice a year is not worth the dependency. Instead the card is a route, `/og`,
+built from the same tokens and the same Barlow webfont as the site, so what you
+capture is what the site looks like.
+
+To regenerate it after the name, the stack or the palette changes:
+
+```bash
+pnpm dev          # then open http://localhost:5173/og
+```
+
+Capture the `.card` element at exactly 1200x630 and save it as `static/og.png`.
+In Chrome: devtools, pick the element, then "Capture node screenshot". The route
+is `noindex`, carries no sentence, and names only the site, the stack and the
+host, so one image serves all three locales instead of three.
+
 ## Content Security Policy
 
 The policy lives in `svelte.config.js` rather than in the edge config, so
