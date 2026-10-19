@@ -72,6 +72,13 @@ export const WORK = [
 		priority: 'focus'
 	},
 	{
+		name: 'tinta',
+		line: 'Publishing to Threads with formatting, API first',
+		lang: 'Go',
+		host: 'tinta.re',
+		priority: 'focus'
+	},
+	{
 		name: 'quota',
 		line: 'Application-level rate limiting, WAF and threat intelligence',
 		lang: 'Rust',
