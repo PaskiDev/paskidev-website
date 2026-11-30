@@ -1,0 +1,1 @@
+const a=["en","es","ca"],r=["es","ca"],c={en:"en_GB",es:"es_ES",ca:"ca_ES"},f=e=>r.includes(e),t=(e,s)=>s==="en"?e:e==="/"?`/${s}`:`/${s}${e}`,E=(e,s)=>[...a.map(n=>({hreflang:n,href:s+t(e,n)})),{hreflang:"x-default",href:s+e}];export{a as L,c as O,E as a,t as h,f as i};
