@@ -1,4 +1,4 @@
-import { env } from '$env/dynamic/private';
+import SNAPSHOT from './cms-snapshot.json';
 import { NOTES as BAKED_NOTES, WORK as BAKED_WORK } from '$lib/content.js';
 import { DEFAULTS } from '$lib/strings.js';
 import { familyOf, localizeNode, needsLocalizing, pathOf } from './localize.js';
@@ -12,8 +12,20 @@ import { paragraphsOf, readingTime, richOf } from './rich.js';
 //  2. The public Delivery API serves everything *published*, of every project.
 //     So nothing gated may ever be published — gated copy stays in `draft` and
 //     is read with the Admin API instead. Nothing here reads drafts yet.
-const base = () => (env.CMS_URL ?? 'http://172.20.0.1:8100').replace(/\/+$/, '');
-const project = () => env.CMS_PROJECT ?? 'web';
+//
+// Desde 2026-11-30 la web es estática y el CMS de este inquilino se retira: las
+// respuestas del CMS salen de cms-snapshot.json (scripts/snapshot-cms.mjs), con
+// la misma forma que daba la Delivery API, así que el resto de este fichero no
+// cambia.
+const base = () => '';
+const project = () => 'web';
+const snapshotFetch = async (url) => {
+	const at = url.match(/\/nodes\/by-path\/(.+)\?locale=(\w+)$/);
+	const body = at ? SNAPSHOT.byPath[at[2]]?.[at[1]] : url.endsWith('/nodes') ? { data: SNAPSHOT.nodes } : null;
+	return body
+		? { ok: true, json: async () => body }
+		: { ok: false, status: 404, json: async () => ({}) };
+};
 
 const TTL = 30_000;
 const TIMEOUT = 2_000;
@@ -154,7 +166,8 @@ const baked = () => ({
 });
 
 /** The whole site's content, cached briefly and never allowed to fail. */
-export const content = (fetcher = fetch, locale = 'en') => {
+export const content = (_fetcher = fetch, locale = 'en') => {
+	const fetcher = snapshotFetch;
 	const held = caches.get(locale);
 	if (held && Date.now() - held.at < TTL) return Promise.resolve(held.value);
 

@@ -18,17 +18,12 @@
 	const NAV = $derived([
 		{ path: '/notes', href: href('/notes', data.locale), label: s['nav.notes'] },
 		{ path: '/work', href: href('/work', data.locale), label: s['nav.work'] },
-		{ path: '/about', href: href('/about', data.locale), label: s['nav.about'] },
-		{ path: '/login', href: '/login', label: s['nav.signin'] }
+		{ path: '/about', href: href('/about', data.locale), label: s['nav.about'] }
 	]);
 
 	// The home page carries the name as its own heading; everywhere else the
 	// header is just a way back.
-	// Login and verify live outside the locale prefix, so they have no
-	// translated twin to switch to or point search engines at.
-	const localized = $derived(
-		!page.error && page.route.id !== '/login' && page.route.id !== '/[ref]/verify'
-	);
+	const localized = $derived(!page.error);
 
 	const atHome = $derived(data.rest === '/');
 </script>
@@ -94,7 +89,6 @@
 		<span>{s['footer.host']}</span>
 		<a href={href('/notes', data.locale)}>{s['nav.notes']}</a>
 		<a href={href('/about', data.locale)}>{s['nav.about']}</a>
-		<a href="/login">{s['nav.signin']}</a>
 	</footer>
 </div>
 

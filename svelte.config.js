@@ -1,4 +1,4 @@
-import adapter from '@sveltejs/adapter-node';
+import adapter from '@sveltejs/adapter-static';
 
 /** @type {import('@sveltejs/kit').Config} */
 export default {
@@ -25,8 +25,9 @@ export default {
 			}
 		},
 
-		// adapter-node, not static: the subscriber wall is applied on the server,
-		// so gated blocks never reach a browser that is not entitled to them.
-		adapter: adapter()
+		// Estática desde 2026-11-30 (GitHub Pages): sin login ni muro de
+		// suscriptores; lo restringido nunca se publica (redact lo quita al generar).
+		adapter: adapter({ fallback: '404.html' }),
+		prerender: { handleHttpError: 'warn' }
 	}
 };

@@ -22,16 +22,6 @@
 		<Prose blocks={data.blocks} />
 	</div>
 
-	{#if data.hidden}
-		<!-- Glass always; the red rule only when the sign-in link is present. -->
-		<p class="hidden-note pane mono" class:acting={!data.signedIn} role="note">
-			{data.hidden}
-			{data.hidden === 1 ? s['redacted.one'] : s['redacted.many']}
-			{s['redacted.needs']}
-			<span class="figures">{data.needs}</span>
-			{#if !data.signedIn}· <a class="link" href="/login">{s['redacted.signin']}</a>{/if}
-		</p>
-	{/if}
 
 	<p class="mono back"><a class="link" href={href('/notes', data.locale)}>{s['notes.back']}</a></p>
 </article>
@@ -65,17 +55,8 @@
 		margin-top: 1.8rem;
 	}
 
-	.hidden-note {
-		margin-top: 1.6rem;
-		padding: 0.9rem 1rem;
-		border-radius: 0 10px 10px 0;
-		color: var(--dim);
-	}
 
 	/* The red rule only where the sign-in link is: red marks an action. */
-	.hidden-note.acting {
-		border-left: 2px solid var(--act-lit);
-	}
 
 	.back {
 		margin-top: 2.4rem;
