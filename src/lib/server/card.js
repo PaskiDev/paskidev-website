@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { SITE_CARD } from '$lib/share.js';
 import CARDS from './note-cards.json';
 
 // One social card per note and language, drawn by scripts/note-cards.mjs and
@@ -6,6 +7,9 @@ import CARDS from './note-cards.json';
 // so a test can tell when a title changed and its card did not.
 export const WIDTH = 1200;
 export const HEIGHT = 630;
+// The site's night palette, the same as the /og card. Part of what the hash
+// covers, so switching it redraws every card.
+export const THEME = 'dark';
 
 const escape = (text) =>
 	text.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -28,7 +32,7 @@ export const CARD_CSS = `
 `;
 
 export const cardHtml = ({ title, tag, lang }) =>
-	`<div class="card" lang="${lang}"><p class="row"><span class="mark">PaskiDev</span><span class="date">${escape(tag)}</span></p>` +
+	`<div class="card" data-theme="${THEME}" lang="${lang}"><p class="row"><span class="mark">PaskiDev</span><span class="date">${escape(tag)}</span></p>` +
 	`<p class="title" style="font-size:${sizeOf(title)}px">${escape(title)}</p><p class="host">paski.dev</p></div>`;
 
 export const cardHash = (note) =>
@@ -38,5 +42,5 @@ export const cardHash = (note) =>
 // note with no card yet shares the site's own.
 export const cardPath = (slug, locale, cards = CARDS) => {
 	const hash = cards[`${locale}/${slug}`];
-	return hash ? `/og/${locale}/${slug}.png?v=${hash}` : '/og.png';
+	return hash ? `/og/${locale}/${slug}.png?v=${hash}` : SITE_CARD;
 };

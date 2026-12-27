@@ -10,7 +10,7 @@
 	import '../app.css';
 	import { href, alternates, OG_LOCALE } from '$lib/locale.js';
 	import { SOCIAL } from '$lib/social.js';
-	import { FEDIVERSE, X_HANDLE } from '$lib/share.js';
+	import { FEDIVERSE, SITE_CARD, X_HANDLE } from '$lib/share.js';
 
 	let { children, data } = $props();
 
@@ -51,7 +51,7 @@
 	     scripts/note-cards.mjs — see README, "Social card". -->
 	<meta property="og:type" content={page.data.note ? 'article' : 'website'} />
 	<meta property="og:site_name" content={s['site.name']} />
-	<meta property="og:image" content={page.url.origin + (page.data.card ?? '/og.png')} />
+	<meta property="og:image" content={page.url.origin + (page.data.card ?? SITE_CARD)} />
 	<meta property="og:image:type" content="image/png" />
 	<meta property="og:image:width" content="1200" />
 	<meta property="og:image:height" content="630" />

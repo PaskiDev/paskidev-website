@@ -16,9 +16,10 @@
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
-<!-- Forced to the day palette: a social card is read on someone else's
-     timeline, and it must not follow the capturer's system theme. -->
-<div class="card" data-theme="light">
+<!-- Forced to the night palette, like the cards of the notes: a social card is
+     read on someone else's timeline, and it must not follow the capturer's
+     system theme. -->
+<div class="card" data-theme="dark">
 	<p class="mark">{s['site.name']}</p>
 
 	<div class="stack pane">

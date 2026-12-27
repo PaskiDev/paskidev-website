@@ -78,7 +78,9 @@
 	}
 }
 
-:root[data-theme='dark'] {
+/* Also on any element that carries the attribute, for the /og card. */
+:root[data-theme='dark'],
+[data-theme='dark'] {
 	--bg: #121314;
 	--surface: #1a1c1e;
 	--fg: #e6e8e4;

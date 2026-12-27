@@ -6,11 +6,13 @@ import { SOCIAL } from './social.js';
 // the domain under its author attribution settings.
 export const FEDIVERSE = '@paskidev@mastodon.social';
 export const X_HANDLE = '@paskidev';
+// Networks cache a card by its address: change the suffix with the picture.
+export const SITE_CARD = '/og.png?v=dark';
 export const AUTHOR = 'Pasqual Peñalver';
 
 // Search engines read this one, not social networks. `sameAs` ties the author
 // to the same profiles the footer links.
-export const noteJsonLd = (note, origin, locale, card = '/og.png') => {
+export const noteJsonLd = (note, origin, locale, card = SITE_CARD) => {
 	const url = origin + href(`/notes/${note.slug}`, locale);
 	return {
 		'@context': 'https://schema.org',

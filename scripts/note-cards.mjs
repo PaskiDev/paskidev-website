@@ -24,7 +24,7 @@ const vite = await createServer({ root, server: { middlewareMode: true }, appTyp
 const temp = await mkdtemp(join(tmpdir(), 'note-cards-'));
 try {
 	const { content } = await vite.ssrLoadModule('/src/lib/server/cms.js');
-	const { CARD_CSS, HEIGHT, WIDTH, cardHash, cardHtml } = await vite.ssrLoadModule('/src/lib/server/card.js');
+	const { CARD_CSS, HEIGHT, THEME, WIDTH, cardHash, cardHtml } = await vite.ssrLoadModule('/src/lib/server/card.js');
 	const { LOCALES } = await vite.ssrLoadModule('/src/lib/locale.js');
 
 	const before = JSON.parse(await readFile(MANIFEST, 'utf8'));
@@ -55,7 +55,7 @@ try {
 			const shot = join(temp, `${i}.png`);
 			await writeFile(
 				html,
-				`<!doctype html><html data-theme="light"><meta charset="utf-8">${styles}<style>${CARD_CSS}</style>${page.map((c) => c.html).join('')}`
+				`<!doctype html><html data-theme="${THEME}"><meta charset="utf-8">${styles}<style>${CARD_CSS}</style>${page.map((c) => c.html).join('')}`
 			);
 			// Headless Chrome takes some of the window for itself, hence the slack.
 			await run('google-chrome-stable', [
