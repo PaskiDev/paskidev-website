@@ -17,7 +17,7 @@
 	<meta property="og:title" content={note.title} />
 	<meta property="og:description" content={note.summary} />
 	{#if note.tag}<meta property="article:published_time" content={note.tag} />{/if}
-	{@html jsonLdTag(noteJsonLd(note, page.url.origin, data.locale))}
+	{@html jsonLdTag(noteJsonLd(note, page.url.origin, data.locale, data.card))}
 </svelte:head>
 
 <article class="enter">

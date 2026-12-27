@@ -10,7 +10,7 @@ export const AUTHOR = 'Pasqual Peñalver';
 
 // Search engines read this one, not social networks. `sameAs` ties the author
 // to the same profiles the footer links.
-export const noteJsonLd = (note, origin, locale) => {
+export const noteJsonLd = (note, origin, locale, card = '/og.png') => {
 	const url = origin + href(`/notes/${note.slug}`, locale);
 	return {
 		'@context': 'https://schema.org',
@@ -21,7 +21,7 @@ export const noteJsonLd = (note, origin, locale) => {
 		inLanguage: note.lang,
 		url,
 		mainEntityOfPage: url,
-		image: `${origin}/og.png`,
+		image: origin + card,
 		author: {
 			'@type': 'Person',
 			name: AUTHOR,

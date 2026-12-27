@@ -95,6 +95,20 @@ In Chrome: devtools, pick the element, then "Capture node screenshot". The route
 is `noindex`, carries no sentence, and names only the site, the stack and the
 host, so one image serves all three locales instead of three.
 
+### Note cards
+
+Each note has its own card in each language, with its title and date, under
+`static/og/<locale>/<slug>.png`. After adding a note or changing a title or a
+date, draw the missing ones and commit them:
+
+```bash
+pnpm cards            # only what changed
+pnpm cards --force    # all of them, after changing the palette or the fonts
+```
+
+It needs `google-chrome-stable` and ImageMagick. `pnpm test` fails when a card is
+missing or out of date. The layout lives in `src/lib/server/card.js`.
+
 ## Content Security Policy
 
 The policy lives in `svelte.config.js` rather than in the edge config, so

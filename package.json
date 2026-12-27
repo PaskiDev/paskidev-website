@@ -9,6 +9,7 @@
 		"preview": "vite preview",
 		"start": "node build/index.js",
 		"test": "vitest run",
+		"cards": "node scripts/note-cards.mjs",
 		"check": "svelte-check --tsconfig ./jsconfig.json"
 	},
 	"devDependencies": {

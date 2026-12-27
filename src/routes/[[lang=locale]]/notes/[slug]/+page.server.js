@@ -1,4 +1,5 @@
 import { error } from '@sveltejs/kit';
+import { cardPath } from '$lib/server/card.js';
 import { noteBySlug } from '$lib/server/cms.js';
 import { redactBody } from '$lib/redact.js';
 
@@ -12,5 +13,7 @@ export const load = async ({ params, locals, fetch }) => {
 	const { blocks, hidden, needs } = redactBody(note.body, locals.customer?.role ?? null);
 	const { body, ...rest } = note;
 
-	return { note: rest, blocks, hidden, needs, signedIn: Boolean(locals.customer) };
+	const card = cardPath(params.slug, locals.locale);
+
+	return { note: rest, card, blocks, hidden, needs, signedIn: Boolean(locals.customer) };
 };
