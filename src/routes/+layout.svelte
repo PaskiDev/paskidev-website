@@ -9,6 +9,7 @@
 	import '@fontsource/ibm-plex-mono/500.css';
 	import '../app.css';
 	import { href, alternates, OG_LOCALE } from '$lib/locale.js';
+	import { SOCIAL } from '$lib/social.js';
 
 	let { children, data } = $props();
 
@@ -89,6 +90,15 @@
 		<span>{s['footer.host']}</span>
 		<a href={href('/notes', data.locale)}>{s['nav.notes']}</a>
 		<a href={href('/about', data.locale)}>{s['nav.about']}</a>
+		<span class="social">
+			{#each SOCIAL as { name, href, icon } (name)}
+				<a rel="me" {href} aria-label={name} title={name}>
+					<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+						<path d={icon} />
+					</svg>
+				</a>
+			{/each}
+		</span>
 	</footer>
 </div>
 
@@ -242,11 +252,24 @@
 	footer {
 		display: flex;
 		flex-wrap: wrap;
+		align-items: center;
 		gap: 1.25rem;
 		margin-top: 3.25rem;
 		padding-top: 1.1rem;
 		border-top: 1px solid var(--rule);
 		color: var(--dim);
+	}
+
+	.social {
+		display: flex;
+		gap: 0.5rem;
+		margin-left: auto;
+	}
+
+	/* Padding widens the target to 26px without making the icon any larger. */
+	.social a {
+		display: inline-flex;
+		padding: 4px;
 	}
 
 	footer a:hover {
