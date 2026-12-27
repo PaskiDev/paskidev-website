@@ -4512,6 +4512,684 @@
 			},
 			"created_at": "2026-09-01T23:17:33.697Z",
 			"updated_at": "2026-09-01T23:31:38.156Z"
+		},
+		{
+			"id": "01MAVW00P1214X4ABHYCYDSADT",
+			"project_id": "01KX8KBMHWRHAGQV1MW8CVG5NX",
+			"parent_id": "01KYAAMJ3XWZ4VKR4HSJ8DP36W",
+			"slug": "the-free-plan-that-could-not-load-a-screen",
+			"type": "page",
+			"title": "The free plan that could not load a screen",
+			"status": "published",
+			"kind": "entry",
+			"blocks": [
+				{
+					"id": "01MAVW00P1FQ45JSYC6BGZ9TEP",
+					"type": "rich_text",
+					"order": 0,
+					"data": {
+						"doc": {
+							"type": "doc",
+							"content": [
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "Quota is the rate limiter I build at Syrakon: a node of your own that stands in front of your API and decides who gets through. At the end of November it got a Free plan. Today I widened it, because the first version did not work for the people it was meant for."
+										}
+									]
+								},
+								{
+									"type": "heading",
+									"attrs": {
+										"level": 2
+									},
+									"content": [
+										{
+											"type": "text",
+											"text": "What was wrong"
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "The first Free plan allowed 5 requests a minute per visitor, 3 at the same time, and 2,500 a month. Beside the paid plans those numbers looked like a sensible first step. Next to a real app they did not."
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "An ordinary app makes several calls when a screen opens: the session, the profile, a list, some counters. Take four. With 3 allowed at the same time, the fourth came back as a 503. One visitor, one screen, no abuse anywhere, and the page was already broken."
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "The month had the same problem. At four calls a screen, 2,500 requests are 625 screens. That is a demo, not a side project."
+										}
+									]
+								},
+								{
+									"type": "heading",
+									"attrs": {
+										"level": 2
+									},
+									"content": [
+										{
+											"type": "text",
+											"text": "What changed"
+										}
+									]
+								},
+								{
+									"type": "codeBlock",
+									"attrs": {
+										"language": null
+									},
+									"content": [
+										{
+											"type": "text",
+											"text": "                               before      now\nrequests/minute, per visitor        5       20\nat the same time, per visitor       3        6\nrequests/month                  2,500   50,000\nend date                     6 months     none"
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "The full minute can be spent at once, so a visitor can open five of those four-call screens in a row and then gets another one every 12 seconds. The month is now 12,500 screens. In a local test with four calls per screen, the new limits served 30 visitors in 30 seconds. The old ones did not complete a single screen."
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "Micro, the first paid plan, moved too, so that paying still gives more: from 20 to 30 requests a minute per visitor, and from 200,000 to 500,000 a month, for the same 19 euros."
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "There is also a new test in the code. It fails if any plan, free or paid, allows fewer than four calls at the same time."
+										}
+									]
+								},
+								{
+									"type": "heading",
+									"attrs": {
+										"level": 2
+									},
+									"content": [
+										{
+											"type": "text",
+											"text": "What it does for a small API"
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "There is nothing to install. You point your API's hostname at the node with a DNS record. Before a free node forwards anything you have to prove that the backend is yours, because otherwise anyone could put a node in front of somebody else's service."
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "From then on, a script hammering your login gets a 429 at the node and your server never sees it. What the node stops does not count towards the month: only the requests that reach your backend do."
+										}
+									]
+								},
+								{
+									"type": "heading",
+									"attrs": {
+										"level": 2
+									},
+									"content": [
+										{
+											"type": "text",
+											"text": "What it does not give"
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "You get one rate-limit rule and one firewall rule. The live view of the traffic and blocking a single visitor start on Starter. When the 50,000 requests are spent, the node answers 429 until the first of the next month. It does not charge you, and it does not move you to another plan."
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "It is free while you use it, which is not the same as forever. Places are limited, so a node that goes 60 days without traffic may get an email and, 14 days later, lose its place to someone else."
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "And a node in front of your API is one more thing that can fail. If an attack takes the node down, your API is unreachable until it recovers. The roadmap says so too."
+										}
+									]
+								},
+								{
+									"type": "heading",
+									"attrs": {
+										"level": 2
+									},
+									"content": [
+										{
+											"type": "text",
+											"text": "What I take from it"
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "A limit is not a number in a pricing table. It is the moment somebody's app stops working, and the way to choose it is to open the app and count the calls. The first version of the plan does not pass that check. This one does."
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "If you have an API with nothing in front of it, the plan is at quota.at. It asks for no card."
+										}
+									]
+								}
+							]
+						}
+					}
+				}
+			],
+			"meta": {
+				"date": "2026-12-24",
+				"excerpt": "Quota opened its Free plan in November with limits that looked reasonable in a table. An app that makes four calls per screen could not load one in full. What changed, and what the plan still does not give.",
+				"family": "note",
+				"figures": "5 → 20 req/min · 2,500 → 50,000 req/month",
+				"order": 6
+			},
+			"created_at": "2026-12-27T13:45:43.000Z",
+			"updated_at": "2026-12-27T13:48:06.000Z"
+		},
+		{
+			"id": "01MAVW3T7FA9Q81JD8DPVDF263",
+			"project_id": "01KX8KBMHWRHAGQV1MW8CVG5NX",
+			"parent_id": "01KYAAMJ3XWZ4VKR4HSJ8DP36W",
+			"slug": "rumb-can-be-installed",
+			"type": "page",
+			"title": "rumb can be installed",
+			"status": "published",
+			"kind": "entry",
+			"blocks": [
+				{
+					"id": "01MAVW3T7FXY83TQ1AT6NWRJ2T",
+					"type": "rich_text",
+					"order": 0,
+					"data": {
+						"doc": {
+							"type": "doc",
+							"content": [
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "Until this week rumb was something you could read about. Its logbook at rumb.net starts on 11 May, with a window and a web page painted into it by the least clever route available. On 19 December version 0.7.0 came out, the first one anybody can install. Today it is 0.7.1, and it runs on three systems."
+										}
+									]
+								},
+								{
+									"type": "heading",
+									"attrs": {
+										"level": 2
+									},
+									"content": [
+										{
+											"type": "text",
+											"text": "Where it runs"
+										}
+									]
+								},
+								{
+									"type": "codeBlock",
+									"attrs": {
+										"language": null
+									},
+									"content": [
+										{
+											"type": "text",
+											"text": "Linux     x86_64, Wayland      updates itself\nmacOS     13 or later, Intel   beta\nWindows   10 and 11, 64-bit    beta"
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "On Linux it is one line in a terminal, and it never asks for root:"
+										}
+									]
+								},
+								{
+									"type": "codeBlock",
+									"attrs": {
+										"language": null
+									},
+									"content": [
+										{
+											"type": "text",
+											"text": "curl -fsSL https://rumb.net/install.sh | bash"
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "The installer checks the signature of the release against the keys it carries, and installs nothing if none of them signed it. From then on rumb looks for new signed versions by itself, uses them the next time it starts, and can go back to the one before."
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "The macOS and Windows lines are at rumb.net/install."
+										}
+									]
+								},
+								{
+									"type": "heading",
+									"attrs": {
+										"level": 2
+									},
+									"content": [
+										{
+											"type": "text",
+											"text": "What is inside"
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "The idea is that you do not have to add anything. Tabs go in groups, in several bars on any edge of the window, and several pages can sit side by side. Ads and trackers are blocked by cuirassat, our own blocker. There is a password vault with passkeys and one-time codes, a feed reader, and a PDF viewer you can write on. Spaces keep separate sessions, and the timed ones disappear when their time is up."
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "Pages are rendered by Servo, from our fork, and the window is drawn with GPUI. On Linux and macOS each site runs in a sandboxed process of its own."
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "There is also a way to talk to us. If a page breaks, you right-click it, say what happened, and the answer comes back to the same box inside rumb. No account and no email."
+										}
+									]
+								},
+								{
+									"type": "heading",
+									"attrs": {
+										"level": 2
+									},
+									"content": [
+										{
+											"type": "text",
+											"text": "What does not work yet"
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "Plenty of sites still break. Servo is not Chromium, and modern CSS is where it shows most."
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "Nothing behind DRM plays, and there are no video calls, no extensions and no sync. There is one window only."
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "On Windows, web pages do not run in a sandbox yet, so it is there to try rumb, not for sites you do not trust. On macOS it has not been tried on Apple silicon. Neither of the two updates itself: you run the same line again. On Linux it needs Wayland, and so far it has only been tried on NVIDIA."
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "It is an early version. If you use the vault, keep a copy of your passwords; it can export them encrypted."
+										}
+									]
+								},
+								{
+									"type": "heading",
+									"attrs": {
+										"level": 2
+									},
+									"content": [
+										{
+											"type": "text",
+											"text": "Why now"
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "There is a case for waiting until the list above is shorter. The case against it is that the list is mine. It has the sites I open and the machines I have. A page that breaks on your computer is not on it, and the support box exists so that it can be."
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "rumb is free. It is at rumb.net."
+										}
+									]
+								}
+							]
+						}
+					}
+				}
+			],
+			"meta": {
+				"date": "2026-12-22",
+				"excerpt": "Since May, rumb has been a logbook about a browser. Now it is also a browser: one line in a terminal on Linux, and betas for macOS and Windows. What works, and what does not yet.",
+				"family": "note",
+				"figures": "0.7.1 · Linux · macOS (beta) · Windows (beta)",
+				"order": 7
+			},
+			"created_at": "2026-12-27T13:47:48.000Z",
+			"updated_at": "2026-12-27T13:48:06.000Z"
+		},
+		{
+			"id": "01MAVW3T7FTYT2FCS70Z3TW7S1",
+			"project_id": "01KX8KBMHWRHAGQV1MW8CVG5NX",
+			"parent_id": "01KYAAMJ3XWZ4VKR4HSJ8DP36W",
+			"slug": "2026-what-came-out",
+			"type": "page",
+			"title": "2026: what came out, and what did not",
+			"status": "published",
+			"kind": "entry",
+			"blocks": [
+				{
+					"id": "01MAVW3T7FYN618BYG9QDKDY5C",
+					"type": "rich_text",
+					"order": 0,
+					"data": {
+						"doc": {
+							"type": "doc",
+							"content": [
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "Most of this year went into things that take long to show. These are the dates, taken from the release records and not from memory."
+										}
+									]
+								},
+								{
+									"type": "heading",
+									"attrs": {
+										"level": 2
+									},
+									"content": [
+										{
+											"type": "text",
+											"text": "What came out"
+										}
+									]
+								},
+								{
+									"type": "codeBlock",
+									"attrs": {
+										"language": null
+									},
+									"content": [
+										{
+											"type": "text",
+											"text": "April      gitorii on crates.io\nMay        rumb, first pixels on screen\nJune       gitorii goes MIT OR Apache-2.0, arkeion 0.10.0\nAugust     inro 0.1.0, and Quota's first node in Europe\nSeptember  papaya moves its store to inro\nOctober    tinta starts\nNovember   Quota's new panel, live traffic view and Free plan\nDecember   rumb can be installed, and Quota widens Free"
+										}
+									]
+								},
+								{
+									"type": "heading",
+									"attrs": {
+										"level": 2
+									},
+									"content": [
+										{
+											"type": "text",
+											"text": "The two that people can use now"
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "rumb went from a window with a page painted into it, on 11 May, to a browser you install with one line, on 19 December. On Linux it updates itself, and it is in beta on macOS and Windows. In between it learned to play YouTube, got a blocker and a password vault, and put each site in a process of its own."
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "Quota got its first node in August, in France. It ends the year with a panel that shows the traffic live, a defense mode that acts before you do, an API, and a free plan that was too small when it opened and had to be widened a month later."
+										}
+									]
+								},
+								{
+									"type": "heading",
+									"attrs": {
+										"level": 2
+									},
+									"content": [
+										{
+											"type": "text",
+											"text": "The ones underneath"
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "inro published nine versions, from 0.1.0 in August to 0.9.1 yesterday. It is the store under Quota and papaya, and it now has an experimental layer with tables, indexes and joins on top."
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "gitorii reached 0.18.0, with 75 versions published since April. arkeion got to 0.13.0 in July, and has had no release since."
+										}
+									]
+								},
+								{
+									"type": "heading",
+									"attrs": {
+										"level": 2
+									},
+									"content": [
+										{
+											"type": "text",
+											"text": "What did not happen"
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "In June I wrote that gitorii 1.0 was realistic between September and October. It did not come out. The last release is 0.18.0, from October, and 1.0 has no new date."
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "Quota's Pro plan is still a waitlist. Quoxy, the tunnel that will let a backend stay on a private network, is still being built."
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "tinta's hosted product does not exist yet."
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "rumb still has no extensions, no video calls and nothing that needs DRM, and plenty of sites break in it."
+										}
+									]
+								},
+								{
+									"type": "heading",
+									"attrs": {
+										"level": 2
+									},
+									"content": [
+										{
+											"type": "text",
+											"text": "What is next"
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "For rumb, several windows, and macOS and Windows leaving beta. For Quota, Quoxy and then Pro. These are the next things in line, not dates: the last date I gave is in the section above."
+										}
+									]
+								},
+								{
+									"type": "heading",
+									"attrs": {
+										"level": 2
+									},
+									"content": [
+										{
+											"type": "text",
+											"text": "The thread"
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "In October I wrote that these projects share one idea: take something you could rent and build the part that matters. By December the question had changed. Building the part is one job. Letting somebody else install it, and finding out what breaks, is another, and that is where the year ended."
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "If you try any of them and something breaks, tell me. That helps more than anything else."
+										}
+									]
+								}
+							]
+						}
+					}
+				}
+			],
+			"meta": {
+				"date": "2026-12-27",
+				"excerpt": "A year of a browser, a rate limiter, two storage engines, a Git client and a desktop app. What reached people, what I said would happen and did not, and what is next.",
+				"family": "note",
+				"figures": "rumb 0.7.1 · gitorii 0.18.0 · inro 0.9.1 · arkeion 0.13.0",
+				"order": 8
+			},
+			"created_at": "2026-12-27T13:47:48.000Z",
+			"updated_at": "2026-12-27T13:48:06.000Z"
 		}
 	],
 	"byPath": {
@@ -8653,6 +9331,654 @@
 						"description": "Dimensionar un almacén versionado por número de filas da una respuesta equivocada. La unidad que cuesta es el commit, y a partir de cierto tamaño de tabla deja de encarecerse."
 					}
 				}
+			},
+			"devlog/the-free-plan-that-could-not-load-a-screen": {
+				"data": {
+					"translated": true,
+					"title": "El plan gratuito que no podía cargar una pantalla",
+					"blocks": [
+						{
+							"id": "01MAVW00P1FQ45JSYC6BGZ9TEP",
+							"type": "rich_text",
+							"order": 0,
+							"data": {
+								"doc": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Quota es el limitador de peticiones que hago en Syrakon: un nodo propio que se pone delante de tu API y decide quién pasa. A finales de noviembre estrenó un plan Free. Hoy lo he ampliado, porque la primera versión no les servía a quienes iba dirigida."
+												}
+											]
+										},
+										{
+											"type": "heading",
+											"attrs": {
+												"level": 2
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "Qué fallaba"
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "El primer Free permitía 5 peticiones por minuto y visitante, 3 a la vez, y 2.500 al mes. Al lado de los planes de pago, esos números parecían un primer escalón sensato. Al lado de una app de verdad, no."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Una app normal hace varias llamadas al abrir una pantalla: la sesión, el perfil, una lista, unos contadores. Pongamos cuatro. Con 3 permitidas a la vez, la cuarta volvía con un 503. Un visitante, una pantalla, ningún abuso, y la página ya estaba rota."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Con el mes pasaba lo mismo. A cuatro llamadas por pantalla, 2.500 peticiones son 625 pantallas. Eso es una demo, no un proyecto personal."
+												}
+											]
+										},
+										{
+											"type": "heading",
+											"attrs": {
+												"level": 2
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "Qué ha cambiado"
+												}
+											]
+										},
+										{
+											"type": "codeBlock",
+											"attrs": {
+												"language": null
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "                               antes    ahora\npeticiones/minuto, por visitante   5       20\na la vez, por visitante            3        6\npeticiones/mes                 2.500   50.000\nfecha de fin                 6 meses  ninguna"
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "El minuto entero se puede gastar de golpe, así que un visitante puede abrir cinco de esas pantallas de cuatro llamadas seguidas y después tiene otra cada 12 segundos. El mes son ahora 12.500 pantallas. En una prueba en local, con cuatro llamadas por pantalla, los límites nuevos atendieron a 30 visitantes en 30 segundos. Los antiguos no completaron ni una pantalla."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Micro, el primer plan de pago, también ha subido, para que pagar siga dando más: de 20 a 30 peticiones por minuto y visitante, y de 200.000 a 500.000 al mes, por los mismos 19 euros."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "También hay una prueba nueva en el código. Falla si algún plan, gratuito o de pago, permite menos de cuatro llamadas a la vez."
+												}
+											]
+										},
+										{
+											"type": "heading",
+											"attrs": {
+												"level": 2
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "Qué hace por una API pequeña"
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "No hay nada que instalar. Apuntas el nombre de tu API al nodo con un registro DNS. Antes de que un nodo gratuito reenvíe nada tienes que demostrar que el backend es tuyo, porque si no cualquiera podría poner un nodo delante del servicio de otro."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "A partir de ahí, un script que machaca tu login recibe un 429 en el nodo y tu servidor ni se entera. Lo que el nodo para no gasta el mes: solo cuentan las peticiones que llegan a tu backend."
+												}
+											]
+										},
+										{
+											"type": "heading",
+											"attrs": {
+												"level": 2
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "Qué no da"
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Tienes una regla de límite y una de firewall. La vista del tráfico en directo y el bloqueo de un visitante concreto empiezan en Starter. Cuando se acaban las 50.000 peticiones, el nodo responde 429 hasta el día 1 del mes siguiente. No te cobra ni te cambia de plan."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Es gratis mientras lo uses, que no es lo mismo que para siempre. Las plazas son limitadas, así que un nodo que pase 60 días sin tráfico puede recibir un correo y, 14 días después, perder su plaza en favor de otra persona."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Y un nodo delante de tu API es una cosa más que puede fallar. Si un ataque tumba el nodo, tu API queda inaccesible hasta que se recupere. La hoja de ruta también lo dice."
+												}
+											]
+										},
+										{
+											"type": "heading",
+											"attrs": {
+												"level": 2
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "Con qué me quedo"
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Un límite no es un número en una tabla de precios. Es el momento en que la app de alguien deja de funcionar, y la forma de elegirlo es abrir la app y contar las llamadas. La primera versión del plan no pasa esa prueba. Esta sí."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Si tienes una API sin nada delante, el plan está en quota.at. No pide tarjeta."
+												}
+											]
+										}
+									]
+								}
+							}
+						}
+					],
+					"seo": {
+						"description": "Quota abrió su plan Free en noviembre con unos límites que en una tabla parecían razonables. Una app que hace cuatro llamadas por pantalla no podía cargar ni una entera. Qué ha cambiado y qué sigue sin dar el plan."
+					}
+				}
+			},
+			"devlog/rumb-can-be-installed": {
+				"data": {
+					"translated": true,
+					"title": "rumb ya se puede instalar",
+					"blocks": [
+						{
+							"id": "01MAVW3T7FXY83TQ1AT6NWRJ2T",
+							"type": "rich_text",
+							"order": 0,
+							"data": {
+								"doc": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Hasta esta semana, rumb era algo sobre lo que se podía leer. Su bitácora en rumb.net empieza el 11 de mayo, con una ventana y una página web pintada dentro por el camino menos ingenioso posible. El 19 de diciembre salió la versión 0.7.0, la primera que puede instalar cualquiera. Hoy va por la 0.7.1 y funciona en tres sistemas."
+												}
+											]
+										},
+										{
+											"type": "heading",
+											"attrs": {
+												"level": 2
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "Dónde funciona"
+												}
+											]
+										},
+										{
+											"type": "codeBlock",
+											"attrs": {
+												"language": null
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "Linux     x86_64, Wayland         se actualiza solo\nmacOS     13 o posterior, Intel   beta\nWindows   10 y 11, 64 bits        beta"
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "En Linux es una línea en la terminal, y nunca pide permisos de root:"
+												}
+											]
+										},
+										{
+											"type": "codeBlock",
+											"attrs": {
+												"language": null
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "curl -fsSL https://rumb.net/install.sh | bash"
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "El instalador comprueba la firma de la versión con las claves que lleva dentro, y si no la ha firmado ninguna no instala nada. A partir de ahí rumb busca solo las versiones nuevas firmadas, las usa la próxima vez que arranca y puede volver a la anterior."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Las líneas para macOS y Windows están en rumb.net/install."
+												}
+											]
+										},
+										{
+											"type": "heading",
+											"attrs": {
+												"level": 2
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "Qué lleva dentro"
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "La idea es que no tengas que añadir nada. Las pestañas van en grupos, en varias barras en cualquier borde de la ventana, y se pueden ver varias páginas a la vez. Los anuncios y rastreadores los bloquea cuirassat, nuestro propio bloqueador. Hay una bóveda de contraseñas con passkeys y códigos de un solo uso, un lector de feeds y un visor de PDF en el que se puede escribir. Los Spaces separan sesiones, y los temporales desaparecen cuando se les acaba el tiempo."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Las páginas las pinta Servo, desde nuestro fork, y la ventana está dibujada con GPUI. En Linux y macOS cada sitio va en un proceso propio y aislado."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "También hay una forma de hablar con nosotros. Si una página falla, haces clic derecho, cuentas qué ha pasado y la respuesta llega a la misma ventana, dentro de rumb. Sin cuenta y sin correo."
+												}
+											]
+										},
+										{
+											"type": "heading",
+											"attrs": {
+												"level": 2
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "Qué no funciona todavía"
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Muchos sitios aún se ven mal. Servo no es Chromium, y donde más se nota es en el CSS moderno."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "No se reproduce nada que lleve DRM, y no hay videollamadas, ni extensiones, ni sincronización. Solo hay una ventana."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "En Windows las páginas todavía no van aisladas, así que sirve para probar rumb, no para sitios de los que no te fíes. En macOS no se ha probado en Apple silicon. Ninguno de los dos se actualiza solo: hay que volver a ejecutar la misma línea. En Linux necesita Wayland, y por ahora solo se ha probado con NVIDIA."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Es una versión temprana. Si usas la bóveda, guarda una copia de tus contraseñas; se pueden exportar cifradas."
+												}
+											]
+										},
+										{
+											"type": "heading",
+											"attrs": {
+												"level": 2
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "Por qué ahora"
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Hay motivos para esperar a que la lista de arriba sea más corta. El motivo para no hacerlo es que esa lista es mía. Tiene los sitios que abro yo y los equipos que tengo yo. Una página que falla en tu ordenador no está en ella, y para eso existe la ventana de soporte."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "rumb es gratis. Está en rumb.net."
+												}
+											]
+										}
+									]
+								}
+							}
+						}
+					],
+					"seo": {
+						"description": "Desde mayo, rumb ha sido una bitácora sobre un navegador. Ahora también es un navegador: una línea en la terminal en Linux, y betas para macOS y Windows. Qué funciona y qué no todavía."
+					}
+				}
+			},
+			"devlog/2026-what-came-out": {
+				"data": {
+					"translated": true,
+					"title": "2026: lo que salió y lo que no",
+					"blocks": [
+						{
+							"id": "01MAVW3T7FYN618BYG9QDKDY5C",
+							"type": "rich_text",
+							"order": 0,
+							"data": {
+								"doc": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Casi todo este año se ha ido en cosas que tardan en verse. Estas son las fechas, sacadas de los registros de publicación y no de la memoria."
+												}
+											]
+										},
+										{
+											"type": "heading",
+											"attrs": {
+												"level": 2
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "Lo que salió"
+												}
+											]
+										},
+										{
+											"type": "codeBlock",
+											"attrs": {
+												"language": null
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "abril       gitorii en crates.io\nmayo        rumb, primeros píxeles en pantalla\njunio       gitorii pasa a MIT OR Apache-2.0, arkeion 0.10.0\nagosto      inro 0.1.0, y el primer nodo de Quota en Europa\nseptiembre  papaya pasa su almacén a inro\noctubre     empieza tinta\nnoviembre   panel nuevo, tráfico en directo y plan Free en Quota\ndiciembre   rumb se puede instalar, y Quota amplía Free"
+												}
+											]
+										},
+										{
+											"type": "heading",
+											"attrs": {
+												"level": 2
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "Los dos que ya se pueden usar"
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "rumb pasó de ser una ventana con una página pintada dentro, el 11 de mayo, a un navegador que se instala con una línea, el 19 de diciembre. En Linux se actualiza solo, y en macOS y Windows está en beta. Por el camino aprendió a reproducir YouTube, tuvo un bloqueador y una bóveda de contraseñas, y puso cada sitio en un proceso propio."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Quota estrenó su primer nodo en agosto, en Francia. Acaba el año con un panel que enseña el tráfico en directo, un modo defensa que actúa antes que tú, una API y un plan gratuito que se quedó corto al abrir y hubo que ampliar un mes después."
+												}
+											]
+										},
+										{
+											"type": "heading",
+											"attrs": {
+												"level": 2
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "Los que van debajo"
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "inro publicó nueve versiones, de la 0.1.0 en agosto a la 0.9.1 ayer. Es el almacén que hay debajo de Quota y de papaya, y ahora lleva encima una capa experimental con tablas, índices y joins."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "gitorii llegó a la 0.18.0, con 75 versiones publicadas desde abril. arkeion llegó a la 0.13.0 en julio, y desde entonces no ha tenido ninguna más."
+												}
+											]
+										},
+										{
+											"type": "heading",
+											"attrs": {
+												"level": 2
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "Lo que no pasó"
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "En junio escribí que gitorii 1.0 era realista entre septiembre y octubre. No salió. La última versión es la 0.18.0, de octubre, y la 1.0 no tiene fecha nueva."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "El plan Pro de Quota sigue en lista de espera. Quoxy, el túnel que permitirá que un backend se quede en una red privada, sigue en construcción."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "El producto alojado de tinta todavía no existe."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "rumb sigue sin extensiones, sin videollamadas y sin nada que necesite DRM, y muchos sitios se ven mal en él."
+												}
+											]
+										},
+										{
+											"type": "heading",
+											"attrs": {
+												"level": 2
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "Qué viene"
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Para rumb, varias ventanas, y que macOS y Windows dejen de ser beta. Para Quota, Quoxy y después Pro. Es lo siguiente en la cola, no son fechas: la última que di está en el apartado de arriba."
+												}
+											]
+										},
+										{
+											"type": "heading",
+											"attrs": {
+												"level": 2
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "El hilo"
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "En octubre escribí que estos proyectos comparten una idea: coger algo que podrías alquilar y construir la parte que importa. En diciembre la pregunta ya era otra. Construir la parte es un trabajo. Dejar que otra persona la instale, y descubrir qué se rompe, es otro, y ahí es donde ha acabado el año."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Si pruebas alguno y algo falla, cuéntamelo. Es lo que más ayuda."
+												}
+											]
+										}
+									]
+								}
+							}
+						}
+					],
+					"seo": {
+						"description": "Un año de un navegador, un limitador de peticiones, dos motores de almacenamiento, un cliente de Git y una app de escritorio. Qué llegó a la gente, qué dije que pasaría y no pasó, y qué viene."
+					}
+				}
 			}
 		},
 		"ca": {
@@ -12791,6 +14117,654 @@
 					],
 					"seo": {
 						"description": "Dimensionar un magatzem versionat pel nombre de files dona una resposta equivocada. La unitat que costa és el commit, i a partir d'una certa mida de taula deixa d'encarir-se."
+					}
+				}
+			},
+			"devlog/the-free-plan-that-could-not-load-a-screen": {
+				"data": {
+					"translated": true,
+					"title": "El pla gratuït que no podia carregar una pantalla",
+					"blocks": [
+						{
+							"id": "01MAVW00P1FQ45JSYC6BGZ9TEP",
+							"type": "rich_text",
+							"order": 0,
+							"data": {
+								"doc": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Quota és el limitador de peticions que faig a Syrakon: un node propi que es posa davant de la teva API i decideix qui passa. A finals de novembre va estrenar un pla Free. Avui l’he ampliat, perquè la primera versió no servia a la gent a qui anava dirigida."
+												}
+											]
+										},
+										{
+											"type": "heading",
+											"attrs": {
+												"level": 2
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "Què fallava"
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "El primer Free permetia 5 peticions per minut i visitant, 3 alhora, i 2.500 al mes. Al costat dels plans de pagament, aquests números semblaven un primer esglaó assenyat. Al costat d’una app de veritat, no."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Una app normal fa diverses crides en obrir una pantalla: la sessió, el perfil, una llista, uns comptadors. Posem-ne quatre. Amb 3 de permeses alhora, la quarta tornava amb un 503. Un visitant, una pantalla, cap abús, i la pàgina ja estava trencada."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Amb el mes passava el mateix. A quatre crides per pantalla, 2.500 peticions són 625 pantalles. Això és una demo, no un projecte personal."
+												}
+											]
+										},
+										{
+											"type": "heading",
+											"attrs": {
+												"level": 2
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "Què ha canviat"
+												}
+											]
+										},
+										{
+											"type": "codeBlock",
+											"attrs": {
+												"language": null
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "                               abans      ara\npeticions/minut, per visitant      5       20\nalhora, per visitant               3        6\npeticions/mes                  2.500   50.000\ndata de fi                   6 mesos      cap"
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "El minut sencer es pot gastar de cop, així que un visitant pot obrir cinc d’aquestes pantalles de quatre crides seguides i després en té una altra cada 12 segons. El mes són ara 12.500 pantalles. En una prova en local, amb quatre crides per pantalla, els límits nous van atendre 30 visitants en 30 segons. Els antics no van completar ni una pantalla."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Micro, el primer pla de pagament, també ha pujat, perquè pagar continuï donant més: de 20 a 30 peticions per minut i visitant, i de 200.000 a 500.000 al mes, pels mateixos 19 euros."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "També hi ha una prova nova al codi. Falla si algun pla, gratuït o de pagament, permet menys de quatre crides alhora."
+												}
+											]
+										},
+										{
+											"type": "heading",
+											"attrs": {
+												"level": 2
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "Què fa per una API petita"
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "No hi ha res a instal·lar. Apuntes el nom de la teva API al node amb un registre DNS. Abans que un node gratuït reenviï res has de demostrar que el backend és teu, perquè si no qualsevol podria posar un node davant del servei d’un altre."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "A partir d’aquí, un script que martelleja el teu login rep un 429 al node i el teu servidor ni se n’assabenta. El que el node atura no gasta el mes: només compten les peticions que arriben al teu backend."
+												}
+											]
+										},
+										{
+											"type": "heading",
+											"attrs": {
+												"level": 2
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "Què no dona"
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Tens una regla de límit i una de firewall. La vista del trànsit en directe i el bloqueig d’un visitant concret comencen a Starter. Quan s’acaben les 50.000 peticions, el node respon 429 fins al dia 1 del mes següent. No et cobra ni et canvia de pla."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "És gratis mentre el facis servir, que no és el mateix que per sempre. Les places són limitades, així que un node que passi 60 dies sense trànsit pot rebre un correu i, 14 dies després, perdre la plaça en favor d’una altra persona."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "I un node davant de la teva API és una cosa més que pot fallar. Si un atac tomba el node, la teva API queda inaccessible fins que es recuperi. El full de ruta també ho diu."
+												}
+											]
+										},
+										{
+											"type": "heading",
+											"attrs": {
+												"level": 2
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "Amb què em quedo"
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Un límit no és un número en una taula de preus. És el moment en què l’app d’algú deixa de funcionar, i la manera de triar-lo és obrir l’app i comptar les crides. La primera versió del pla no passa aquesta prova. Aquesta sí."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Si tens una API sense res al davant, el pla és a quota.at. No demana targeta."
+												}
+											]
+										}
+									]
+								}
+							}
+						}
+					],
+					"seo": {
+						"description": "Quota va obrir el pla Free al novembre amb uns límits que en una taula semblaven raonables. Una app que fa quatre crides per pantalla no en podia carregar ni una de sencera. Què ha canviat i què continua sense donar el pla."
+					}
+				}
+			},
+			"devlog/rumb-can-be-installed": {
+				"data": {
+					"translated": true,
+					"title": "rumb ja es pot instal·lar",
+					"blocks": [
+						{
+							"id": "01MAVW3T7FXY83TQ1AT6NWRJ2T",
+							"type": "rich_text",
+							"order": 0,
+							"data": {
+								"doc": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Fins aquesta setmana, rumb era una cosa sobre la qual es podia llegir. La seva bitàcola a rumb.net comença l’11 de maig, amb una finestra i una pàgina web pintada a dins pel camí menys enginyós possible. El 19 de desembre va sortir la versió 0.7.0, la primera que pot instal·lar qualsevol. Avui va per la 0.7.1 i funciona en tres sistemes."
+												}
+											]
+										},
+										{
+											"type": "heading",
+											"attrs": {
+												"level": 2
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "On funciona"
+												}
+											]
+										},
+										{
+											"type": "codeBlock",
+											"attrs": {
+												"language": null
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "Linux     x86_64, Wayland         s’actualitza sol\nmacOS     13 o posterior, Intel   beta\nWindows   10 i 11, 64 bits        beta"
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "A Linux és una línia al terminal, i mai no demana permisos de root:"
+												}
+											]
+										},
+										{
+											"type": "codeBlock",
+											"attrs": {
+												"language": null
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "curl -fsSL https://rumb.net/install.sh | bash"
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "L’instal·lador comprova la signatura de la versió amb les claus que porta a dins, i si no l’ha signada cap no instal·la res. A partir d’aquí rumb busca sol les versions noves signades, les fa servir la propera vegada que arrenca i pot tornar a l’anterior."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Les línies per a macOS i Windows són a rumb.net/install."
+												}
+											]
+										},
+										{
+											"type": "heading",
+											"attrs": {
+												"level": 2
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "Què porta a dins"
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "La idea és que no hagis d’afegir res. Les pestanyes van en grups, en diverses barres a qualsevol vora de la finestra, i es poden veure diverses pàgines alhora. Els anuncis i rastrejadors els bloqueja cuirassat, el nostre propi bloquejador. Hi ha una cripta de contrasenyes amb passkeys i codis d’un sol ús, un lector de feeds i un visor de PDF on es pot escriure. Els Spaces separen sessions, i els temporals desapareixen quan se’ls acaba el temps."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Les pàgines les pinta Servo, des del nostre fork, i la finestra està dibuixada amb GPUI. A Linux i macOS cada lloc va en un procés propi i aïllat."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "També hi ha una manera de parlar amb nosaltres. Si una pàgina falla, fas clic dret, expliques què ha passat i la resposta arriba a la mateixa finestra, dins de rumb. Sense compte i sense correu."
+												}
+											]
+										},
+										{
+											"type": "heading",
+											"attrs": {
+												"level": 2
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "Què encara no funciona"
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Molts llocs encara es veuen malament. Servo no és Chromium, i on més es nota és en el CSS modern."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "No es reprodueix res que porti DRM, i no hi ha videotrucades, ni extensions, ni sincronització. Només hi ha una finestra."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "A Windows les pàgines encara no van aïllades, així que serveix per provar rumb, no per a llocs de què no et refiïs. A macOS no s’ha provat en Apple silicon. Cap dels dos no s’actualitza sol: cal tornar a executar la mateixa línia. A Linux necessita Wayland, i de moment només s’ha provat amb NVIDIA."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "És una versió primerenca. Si fas servir la cripta, guarda una còpia de les teves contrasenyes; es poden exportar xifrades."
+												}
+											]
+										},
+										{
+											"type": "heading",
+											"attrs": {
+												"level": 2
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "Per què ara"
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Hi ha motius per esperar que la llista de dalt sigui més curta. El motiu per no fer-ho és que aquesta llista és meva. Té els llocs que obro jo i els equips que tinc jo. Una pàgina que falla al teu ordinador no hi és, i per això existeix la finestra de suport."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "rumb és gratis. És a rumb.net."
+												}
+											]
+										}
+									]
+								}
+							}
+						}
+					],
+					"seo": {
+						"description": "Des del maig, rumb ha estat una bitàcola sobre un navegador. Ara també és un navegador: una línia al terminal a Linux, i betes per a macOS i Windows. Què funciona i què encara no."
+					}
+				}
+			},
+			"devlog/2026-what-came-out": {
+				"data": {
+					"translated": true,
+					"title": "2026: el que va sortir i el que no",
+					"blocks": [
+						{
+							"id": "01MAVW3T7FYN618BYG9QDKDY5C",
+							"type": "rich_text",
+							"order": 0,
+							"data": {
+								"doc": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Gairebé tot aquest any se n’ha anat en coses que tarden a veure’s. Aquestes són les dates, tretes dels registres de publicació i no de la memòria."
+												}
+											]
+										},
+										{
+											"type": "heading",
+											"attrs": {
+												"level": 2
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "El que va sortir"
+												}
+											]
+										},
+										{
+											"type": "codeBlock",
+											"attrs": {
+												"language": null
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "abril     gitorii a crates.io\nmaig      rumb, primers píxels en pantalla\njuny      gitorii passa a MIT OR Apache-2.0, arkeion 0.10.0\nagost     inro 0.1.0, i el primer node de Quota a Europa\nsetembre  papaya passa el magatzem a inro\noctubre   comença tinta\nnovembre  panell nou, trànsit en directe i pla Free a Quota\ndesembre  rumb es pot instal·lar, i Quota amplia Free"
+												}
+											]
+										},
+										{
+											"type": "heading",
+											"attrs": {
+												"level": 2
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "Els dos que ja es poden fer servir"
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "rumb va passar de ser una finestra amb una pàgina pintada a dins, l’11 de maig, a un navegador que s’instal·la amb una línia, el 19 de desembre. A Linux s’actualitza sol, i a macOS i Windows està en beta. Pel camí va aprendre a reproduir YouTube, va tenir un bloquejador i una cripta de contrasenyes, i va posar cada lloc en un procés propi."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Quota va estrenar el primer node a l’agost, a França. Acaba l’any amb un panell que ensenya el trànsit en directe, un mode defensa que actua abans que tu, una API i un pla gratuït que va quedar curt en obrir i es va haver d’ampliar un mes després."
+												}
+											]
+										},
+										{
+											"type": "heading",
+											"attrs": {
+												"level": 2
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "Els que van a sota"
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "inro va publicar nou versions, de la 0.1.0 a l’agost a la 0.9.1 ahir. És el magatzem que hi ha a sota de Quota i de papaya, i ara porta a sobre una capa experimental amb taules, índexs i joins."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "gitorii va arribar a la 0.18.0, amb 75 versions publicades des de l’abril. arkeion va arribar a la 0.13.0 al juliol, i des d’aleshores no n’ha tingut cap més."
+												}
+											]
+										},
+										{
+											"type": "heading",
+											"attrs": {
+												"level": 2
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "El que no va passar"
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Al juny vaig escriure que gitorii 1.0 era realista entre setembre i octubre. No va sortir. L’última versió és la 0.18.0, d’octubre, i la 1.0 no té data nova."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "El pla Pro de Quota continua en llista d’espera. Quoxy, el túnel que permetrà que un backend es quedi en una xarxa privada, encara s’està construint."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "El producte allotjat de tinta encara no existeix."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "rumb continua sense extensions, sense videotrucades i sense res que necessiti DRM, i molts llocs s’hi veuen malament."
+												}
+											]
+										},
+										{
+											"type": "heading",
+											"attrs": {
+												"level": 2
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "Què ve"
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Per a rumb, diverses finestres, i que macOS i Windows deixin de ser beta. Per a Quota, Quoxy i després Pro. És el que toca a continuació, no són dates: l’última que vaig donar és a l’apartat de dalt."
+												}
+											]
+										},
+										{
+											"type": "heading",
+											"attrs": {
+												"level": 2
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "El fil"
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "A l’octubre vaig escriure que aquests projectes comparteixen una idea: agafar una cosa que podries llogar i construir la part que importa. Al desembre la pregunta ja era una altra. Construir la part és una feina. Deixar que una altra persona la instal·li, i descobrir què es trenca, n’és una altra, i és aquí on ha acabat l’any."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Si en proves algun i alguna cosa falla, explica-m’ho. És el que més ajuda."
+												}
+											]
+										}
+									]
+								}
+							}
+						}
+					],
+					"seo": {
+						"description": "Un any d’un navegador, un limitador de peticions, dos motors d’emmagatzematge, un client de Git i una app d’escriptori. Què va arribar a la gent, què vaig dir que passaria i no va passar, i què ve."
 					}
 				}
 			}
