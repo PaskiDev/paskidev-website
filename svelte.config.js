@@ -28,6 +28,8 @@ export default {
 		// Estática desde 2026-11-30 (GitHub Pages): sin login ni muro de
 		// suscriptores; lo restringido nunca se publica (redact lo quita al generar).
 		adapter: adapter({ fallback: '404.html' }),
-		prerender: { handleHttpError: 'warn' }
+		// Without an origin the canonical, hreflang and og: URLs come out as
+		// http://sveltekit-prerender.
+		prerender: { origin: 'https://paski.dev', handleHttpError: 'warn' }
 	}
 };
