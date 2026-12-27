@@ -1267,7 +1267,7 @@
 				}
 			],
 			"meta": {
-				"excerpt": "A public logbook of a browser being built, in English, Spanish and Catalan.",
+				"excerpt": "A browser built on Servo, with a blocker, a password vault and support inside. For Linux, and in beta for macOS and Windows.",
 				"family": "work",
 				"host": "rumb.net",
 				"order": 1,
@@ -6316,7 +6316,7 @@
 						}
 					],
 					"seo": {
-						"description": "Una bitácora pública de la construcción de un navegador, en inglés, español y catalán."
+						"description": "Un navegador hecho sobre Servo, con bloqueador, bóveda de contraseñas y soporte dentro. Para Linux, y en beta para macOS y Windows."
 					}
 				}
 			},
@@ -11104,7 +11104,7 @@
 						}
 					],
 					"seo": {
-						"description": "Una bitàcola pública de la construcció d'un navegador, en anglès, castellà i català."
+						"description": "Un navegador fet sobre Servo, amb bloquejador, cripta de contrasenyes i suport a dins. Per a Linux, i en beta per a macOS i Windows."
 					}
 				}
 			},

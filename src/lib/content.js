@@ -88,7 +88,7 @@ export const WORK = [
 	{ name: 'inro', line: 'Engine', lang: 'Rust', host: 'inro.syrakon.com', priority: 'active' },
 	{
 		name: 'rumb',
-		line: 'Logbook of a browser being built',
+		line: 'A browser built on Servo',
 		lang: '—',
 		host: 'rumb.net',
 		priority: 'active'
