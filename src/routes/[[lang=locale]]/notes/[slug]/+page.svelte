@@ -1,6 +1,8 @@
 <script>
+	import { page } from '$app/state';
 	import Prose from '$lib/Prose.svelte';
 	import { href } from '$lib/locale.js';
+	import { AUTHOR, jsonLdTag, noteJsonLd } from '$lib/share.js';
 
 	let { data } = $props();
 
@@ -11,6 +13,11 @@
 <svelte:head>
 	<title>{note.title} — paski.dev</title>
 	<meta name="description" content={note.summary} />
+	<meta name="author" content={AUTHOR} />
+	<meta property="og:title" content={note.title} />
+	<meta property="og:description" content={note.summary} />
+	{#if note.tag}<meta property="article:published_time" content={note.tag} />{/if}
+	{@html jsonLdTag(noteJsonLd(note, page.url.origin, data.locale))}
 </svelte:head>
 
 <article class="enter">
