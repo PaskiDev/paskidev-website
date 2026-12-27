@@ -28,6 +28,16 @@ describe('Prose', () => {
 		expect(out).toContain('plain');
 	});
 
+	it('renders a list of one link as a call to action', () => {
+		const out = html([{ kind: 'list', items: [{ text: 'See it', href: 'https://quota.at' }] }]);
+		expect(out).not.toContain('<ul');
+		expect(out).toMatch(/<a[^>]*href="https:\/\/quota.at"[^>]*>See it →<\/a>/);
+	});
+
+	it('keeps a list of one plain item as a list', () => {
+		expect(html([{ kind: 'list', items: [{ text: 'plain', href: null }] }])).toMatch(/<ul[^>]*>/);
+	});
+
 	it('renders a paragraph from its parts', () => {
 		expect(html([{ kind: 'paragraph', parts: ['one ', 'two'] }])).toMatch(/<p[^>]*>one two<\/p>/);
 	});

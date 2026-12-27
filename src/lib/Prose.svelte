@@ -10,6 +10,9 @@
 {#each blocks as block, index (index)}
 	{#if block.kind === 'heading'}
 		<h3>{block.text}</h3>
+	{:else if block.kind === 'list' && block.items.length === 1 && block.items[0].href}
+		<!-- A list of one link is a call to action, not a list. -->
+		<p class="action"><a href={block.items[0].href}>{block.items[0].text} →</a></p>
 	{:else if block.kind === 'list'}
 		<ul>
 			{#each block.items as item, at (at)}
@@ -35,7 +38,8 @@
 {/each}
 
 <style>
-	p + p {
+	p + p,
+	ul + p {
 		margin-top: 1rem;
 	}
 
@@ -56,6 +60,23 @@
 
 	h3 + p {
 		margin-top: 0.9rem;
+	}
+
+	.action {
+		margin-block: 1.6rem;
+	}
+
+	.action a {
+		display: inline-block;
+		padding: 0.6rem 1rem;
+		border: 1px solid var(--rule-lit);
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.action a:hover,
+	.action a:focus-visible {
+		border-color: currentColor;
 	}
 
 	ul {

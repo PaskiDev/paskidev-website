@@ -5190,6 +5190,287 @@
 			},
 			"created_at": "2026-12-27T13:47:48.000Z",
 			"updated_at": "2026-12-27T13:48:06.000Z"
+		},
+		{
+			"id": "01MAVWEEKJG99794WCG2KGR5XF",
+			"project_id": "01KX8KBMHWRHAGQV1MW8CVG5NX",
+			"parent_id": "01KYAAMJ3XWZ4VKR4HSJ8DP36W",
+			"slug": "we-changed-the-quota-interface",
+			"type": "page",
+			"title": "We changed the Quota interface. Come in and tell us what is wrong",
+			"status": "published",
+			"kind": "entry",
+			"blocks": [
+				{
+					"id": "01MAVWEEKJQQNWWGX6KQS6RNNJ",
+					"type": "rich_text",
+					"order": 0,
+					"data": {
+						"doc": {
+							"type": "doc",
+							"content": [
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "Quota is the rate limiter we build at Syrakon: a node of your own that stands in front of your API and decides who gets through. The panel is where you watch that traffic and set the limits. In November we rebuilt it in two steps."
+										}
+									]
+								},
+								{
+									"type": "heading",
+									"attrs": {
+										"level": 2
+									},
+									"content": [
+										{
+											"type": "text",
+											"text": "First, order"
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "The panel had grown one feature at a time: firewall, limits, usage, reports. It had filled up with cards and tabs, on top of a glass effect."
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "The version that went in on 12 November removed almost all of that. The fleet became a table, usage lost its tabs, and the menu was grouped into fleet, control, data and account. Boxes were kept for the things you can operate."
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "We also settled what each colour means. Blue is what passes; orange is what gets stopped. They are the two colours of the logo, and in the panel they stopped being decoration."
+										}
+									]
+								},
+								{
+									"type": "heading",
+									"attrs": {
+										"level": 2
+									},
+									"content": [
+										{
+											"type": "text",
+											"text": "Then, the terminal"
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "The current look arrived on 25 November: monospaced type, square corners, dotted lines, and a prompt at the top with the path you are on."
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "The reason is who it is for. Whoever puts Quota in front of their API is a developer, and spends the day among routes, status codes and hostnames. Those read better in columns than in cards. Realtime, the live view of the traffic, now fits in the window without scrolling the page. It starts on the Starter plan; if you only want to see what it looks like, there are screenshots in the logbook at quota.at."
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "The terminal is the shape, not the way you use it: there are no commands to learn. Buttons are still buttons."
+										}
+									]
+								},
+								{
+									"type": "heading",
+									"attrs": {
+										"level": 2
+									},
+									"content": [
+										{
+											"type": "text",
+											"text": "Where it did not work"
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "We wanted to take the same look to quota.at, so that site and panel would read as one product. We designed it, tried it and dropped it: it was harder to read."
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "A panel is something you consult. A front page is read once, top to bottom, often by someone who does not know yet what Quota is. The site kept its type, and we changed something else: four sections in a row with three columns each, which looked like a template."
+										}
+									]
+								},
+								{
+									"type": "heading",
+									"attrs": {
+										"level": 2
+									},
+									"content": [
+										{
+											"type": "text",
+											"text": "Now it is your turn"
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "We look at the panel every day, and that is why we no longer see what grates. You will."
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "Go to quota.at and create an account. The Free plan asks for no card. Look around, and check three things:"
+										}
+									]
+								},
+								{
+									"type": "bulletList",
+									"content": [
+										{
+											"type": "listItem",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Can you find where to set a limit without hunting for it?"
+														}
+													]
+												}
+											]
+										},
+										{
+											"type": "listItem",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Is the monospaced type easy to read, on a phone too?"
+														}
+													]
+												}
+											]
+										},
+										{
+											"type": "listItem",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "Does anything look like a button and turn out not to be one, or the other way round?"
+														}
+													]
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "Tell us from the panel itself, in Support, under the category “Suggestion”. “I don’t understand this” is as useful to us as an idea."
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "And if you have an API with nothing in front of it, give it a node: your own traffic is the best way to judge a panel."
+										}
+									]
+								},
+								{
+									"type": "bulletList",
+									"content": [
+										{
+											"type": "listItem",
+											"content": [
+												{
+													"type": "paragraph",
+													"content": [
+														{
+															"type": "text",
+															"text": "See the panel at quota.at",
+															"marks": [
+																{
+																	"type": "link",
+																	"attrs": {
+																		"href": "https://quota.at"
+																	}
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "paragraph",
+									"content": [
+										{
+											"type": "text",
+											"text": "Extended on 27 December with what happened on the site and with the Free plan, which opened a few days after this change."
+										}
+									]
+								}
+							]
+						}
+					}
+				}
+			],
+			"meta": {
+				"date": "2026-11-25",
+				"excerpt": "Quota’s panel changed twice in November: first we put the screens in order, then we gave them the look of a terminal. Here is why. You can see it from the inside for free, with no card, and we want to know what you think.",
+				"family": "note",
+				"figures": "panel v2 → v3 · 12 → 25 Nov",
+				"order": 6
+			},
+			"created_at": "2026-12-27T13:53:36.000Z",
+			"updated_at": "2026-12-27T13:53:55.000Z"
 		}
 	],
 	"byPath": {
@@ -9979,6 +10260,277 @@
 						"description": "Un año de un navegador, un limitador de peticiones, dos motores de almacenamiento, un cliente de Git y una app de escritorio. Qué llegó a la gente, qué dije que pasaría y no pasó, y qué viene."
 					}
 				}
+			},
+			"devlog/we-changed-the-quota-interface": {
+				"data": {
+					"translated": true,
+					"title": "Cambiamos la interfaz de Quota. Entra y dinos qué falla",
+					"blocks": [
+						{
+							"id": "01MAVWEEKJQQNWWGX6KQS6RNNJ",
+							"type": "rich_text",
+							"order": 0,
+							"data": {
+								"doc": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Quota es el limitador de peticiones que hacemos en Syrakon: un nodo propio que se pone delante de tu API y decide quién pasa. El panel es donde ves ese tráfico y pones los límites. En noviembre lo rehicimos en dos pasos."
+												}
+											]
+										},
+										{
+											"type": "heading",
+											"attrs": {
+												"level": 2
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "Primero, el orden"
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "El panel había crecido función a función: cortafuegos, límites, consumo, informes. Se había llenado de tarjetas y pestañas, sobre un fondo de efecto cristal."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "La versión que entró el 12 de noviembre quitó casi todo eso. La flota pasó a una tabla, el consumo perdió las pestañas y el menú se agrupó en flota, control, datos y cuenta. El recuadro quedó para lo que se puede tocar."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "También fijamos qué significa cada color. Azul es lo que pasa; naranja, lo que se frena. Son los dos colores del logo, y en el panel dejaron de ser decoración."
+												}
+											]
+										},
+										{
+											"type": "heading",
+											"attrs": {
+												"level": 2
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "Después, la terminal"
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "El 25 de noviembre llegó el aspecto actual: letra monoespaciada, esquinas rectas, líneas de puntos y un prompt arriba con la ruta en la que estás."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "La razón es para quién es. Quien pone Quota delante de su API es desarrollador, y pasa el día entre rutas, códigos de estado y nombres de host. Eso se lee mejor en columnas que en tarjetas. Realtime, la vista del tráfico en directo, cabe ahora en la ventana sin desplazar la página. Viene a partir del plan Starter; si solo quieres ver cómo es, hay capturas en el logbook de quota.at."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "La terminal es la forma, no el modo de uso: no hay que aprenderse ningún comando. Los botones siguen siendo botones."
+												}
+											]
+										},
+										{
+											"type": "heading",
+											"attrs": {
+												"level": 2
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "Donde no funcionó"
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Quisimos llevar lo mismo a quota.at, para que web y panel se leyeran como un solo producto. Lo diseñamos, lo probamos y lo descartamos: se leía peor."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Un panel se consulta; una portada se lee una vez, de arriba abajo, y a menudo sin saber aún qué es Quota. La web se quedó con su letra, y cambiamos otra cosa: cuatro secciones seguidas en tres columnas, que parecían una plantilla."
+												}
+											]
+										},
+										{
+											"type": "heading",
+											"attrs": {
+												"level": 2
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "Ahora te toca a ti"
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Nosotros vemos el panel todos los días, y por eso ya no vemos lo que chirría. Tú sí."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Entra en quota.at y crea una cuenta. El plan Free no pide tarjeta. Date una vuelta y fíjate en tres cosas:"
+												}
+											]
+										},
+										{
+											"type": "bulletList",
+											"content": [
+												{
+													"type": "listItem",
+													"content": [
+														{
+															"type": "paragraph",
+															"content": [
+																{
+																	"type": "text",
+																	"text": "¿Encuentras dónde se pone un límite sin buscarlo?"
+																}
+															]
+														}
+													]
+												},
+												{
+													"type": "listItem",
+													"content": [
+														{
+															"type": "paragraph",
+															"content": [
+																{
+																	"type": "text",
+																	"text": "¿Se lee bien la letra monoespaciada, también en el móvil?"
+																}
+															]
+														}
+													]
+												},
+												{
+													"type": "listItem",
+													"content": [
+														{
+															"type": "paragraph",
+															"content": [
+																{
+																	"type": "text",
+																	"text": "¿Hay algo que parezca un botón y no lo sea, o al revés?"
+																}
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Cuéntanoslo desde el propio panel, en Soporte, con la categoría «Sugerencia». Un «esto no lo entiendo» nos sirve tanto como una idea."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Y si tienes una API sin nada delante, ponle un nodo: con tu propio tráfico es como mejor se juzga un panel."
+												}
+											]
+										},
+										{
+											"type": "bulletList",
+											"content": [
+												{
+													"type": "listItem",
+													"content": [
+														{
+															"type": "paragraph",
+															"content": [
+																{
+																	"type": "text",
+																	"text": "Ver el panel en quota.at",
+																	"marks": [
+																		{
+																			"type": "link",
+																			"attrs": {
+																				"href": "https://quota.at/es/"
+																			}
+																		}
+																	]
+																}
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Ampliado el 27 de diciembre con lo que pasó en la web y con el plan Free, que abrió unos días después de este cambio."
+												}
+											]
+										}
+									]
+								}
+							}
+						}
+					],
+					"seo": {
+						"description": "En noviembre el panel de Quota cambió dos veces: primero ordenamos las pantallas y después les dimos aspecto de terminal. Aquí está el porqué. Puedes verlo por dentro gratis y sin tarjeta, y queremos saber qué te parece."
+					}
+				}
 			}
 		},
 		"ca": {
@@ -14765,6 +15317,277 @@
 					],
 					"seo": {
 						"description": "Un any d’un navegador, un limitador de peticions, dos motors d’emmagatzematge, un client de Git i una app d’escriptori. Què va arribar a la gent, què vaig dir que passaria i no va passar, i què ve."
+					}
+				}
+			},
+			"devlog/we-changed-the-quota-interface": {
+				"data": {
+					"translated": true,
+					"title": "Hem canviat la interfície de Quota. Entra i digues-nos què falla",
+					"blocks": [
+						{
+							"id": "01MAVWEEKJQQNWWGX6KQS6RNNJ",
+							"type": "rich_text",
+							"order": 0,
+							"data": {
+								"doc": {
+									"type": "doc",
+									"content": [
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Quota és el limitador de peticions que fem a Syrakon: un node propi que es posa davant de la teva API i decideix qui passa. El panell és on veus aquest trànsit i poses els límits. Al novembre el vam refer en dos passos."
+												}
+											]
+										},
+										{
+											"type": "heading",
+											"attrs": {
+												"level": 2
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "Primer, l’ordre"
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "El panell havia crescut funció a funció: tallafoc, límits, consum, informes. S’havia omplert de targetes i pestanyes, sobre un fons d’efecte vidre."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "La versió que va entrar el 12 de novembre va treure gairebé tot això. La flota va passar a una taula, el consum va perdre les pestanyes i el menú es va agrupar en flota, control, dades i compte. El requadre va quedar per al que es pot tocar."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "També vam fixar què significa cada color. Blau és el que passa; taronja, el que es frena. Són els dos colors del logo, i al panell van deixar de ser decoració."
+												}
+											]
+										},
+										{
+											"type": "heading",
+											"attrs": {
+												"level": 2
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "Després, la terminal"
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "El 25 de novembre va arribar l’aspecte actual: lletra monoespaiada, cantonades rectes, línies de punts i un prompt a dalt amb la ruta on ets."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "La raó és per a qui és. Qui posa Quota davant de la seva API és desenvolupador, i passa el dia entre rutes, codis d’estat i noms de host. Això es llegeix millor en columnes que en targetes. Realtime, la vista del trànsit en directe, ara cap a la finestra sense desplaçar la pàgina. Ve a partir del pla Starter; si només vols veure com és, hi ha captures al logbook de quota.at."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "La terminal és la forma, no la manera de fer-lo servir: no cal aprendre cap ordre. Els botons continuen sent botons."
+												}
+											]
+										},
+										{
+											"type": "heading",
+											"attrs": {
+												"level": 2
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "On no va funcionar"
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Volíem portar el mateix a quota.at, perquè web i panell es llegissin com un sol producte. Ho vam dissenyar, ho vam provar i ho vam descartar: es llegia pitjor."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Un panell es consulta; una portada es llegeix una vegada, de dalt a baix, i sovint sense saber encara què és Quota. El web es va quedar amb la seva lletra, i vam canviar una altra cosa: quatre seccions seguides en tres columnes, que semblaven una plantilla."
+												}
+											]
+										},
+										{
+											"type": "heading",
+											"attrs": {
+												"level": 2
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "Ara et toca a tu"
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Nosaltres veiem el panell cada dia, i per això ja no veiem el que grinyola. Tu sí."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Entra a quota.at i crea un compte. El pla Free no demana targeta. Fes-hi una volta i fixa’t en tres coses:"
+												}
+											]
+										},
+										{
+											"type": "bulletList",
+											"content": [
+												{
+													"type": "listItem",
+													"content": [
+														{
+															"type": "paragraph",
+															"content": [
+																{
+																	"type": "text",
+																	"text": "Trobes on es posa un límit sense buscar-ho?"
+																}
+															]
+														}
+													]
+												},
+												{
+													"type": "listItem",
+													"content": [
+														{
+															"type": "paragraph",
+															"content": [
+																{
+																	"type": "text",
+																	"text": "Es llegeix bé la lletra monoespaiada, també al mòbil?"
+																}
+															]
+														}
+													]
+												},
+												{
+													"type": "listItem",
+													"content": [
+														{
+															"type": "paragraph",
+															"content": [
+																{
+																	"type": "text",
+																	"text": "Hi ha res que sembli un botó i no ho sigui, o al revés?"
+																}
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Explica’ns-ho des del mateix panell, a Suport, amb la categoria «Suggeriment». Un «això no ho entenc» ens serveix tant com una idea."
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "I si tens una API sense res al davant, posa-li un node: amb el teu propi trànsit és com millor es jutja un panell."
+												}
+											]
+										},
+										{
+											"type": "bulletList",
+											"content": [
+												{
+													"type": "listItem",
+													"content": [
+														{
+															"type": "paragraph",
+															"content": [
+																{
+																	"type": "text",
+																	"text": "Veure el panell a quota.at",
+																	"marks": [
+																		{
+																			"type": "link",
+																			"attrs": {
+																				"href": "https://quota.at/ca/"
+																			}
+																		}
+																	]
+																}
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"type": "paragraph",
+											"content": [
+												{
+													"type": "text",
+													"text": "Ampliat el 27 de desembre amb el que va passar al web i amb el pla Free, que va obrir uns dies després d’aquest canvi."
+												}
+											]
+										}
+									]
+								}
+							}
+						}
+					],
+					"seo": {
+						"description": "Al novembre el panell de Quota va canviar dues vegades: primer vam ordenar les pantalles i després els vam donar aspecte de terminal. Aquí tens el perquè. Pots veure’l per dins gratis i sense targeta, i volem saber què et sembla."
 					}
 				}
 			}
